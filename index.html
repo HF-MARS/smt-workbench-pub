@@ -1479,6 +1479,13 @@ zh: {
   appSrvDown:'本地服务没连上 —— 现在看的是浏览器离线缓存，不一定是磁盘上的最新版。双击文件夹里的「启动工作台.bat」重开，再按 Ctrl+F5 强制刷新',
   appDataSep:'提醒：双击 HTML（file://）和 http://localhost 是两个独立存储，数据互不相通。换地址前先在「工具与备份」导出 JSON，到新地址再导入一次。',
   appMigrateTitle:'这个地址还没有数据',
+  lanTitle:'局域网共享（多人看同一份）',
+  lanDesc:'本机导入/编辑后自动发布到内网共享库，同一内网的同事打开本地址即可看到同一份最新数据；数据只留在公司内网，不上公网。',
+  lanHost:'发布端（本机）', lanClient:'查看端（同事）', lanRoleLabel:'角色',
+  lanPushBtn:'立即发布到共享', lanPullBtn:'立即拉取最新',
+  lanFileMode:'双击打开模式不支持局域网共享，请用「启动工作台-无黑窗.vbs」启动后访问',
+  lanWait:'尚未连接共享库', lanSynced:'已同步', lanErr:'共享库连接失败，请确认本机服务已启动',
+  lanPushed:'已发布到局域网共享', lanPulled:'已拉取最新共享数据', lanRoleSet:'角色已切换',
   appMigrate:'http://localhost 与双击打开的 HTML 是两个独立存储。把数据搬过来：在旧地址「工具与备份」点 JSON 导出，回这里「导入 JSON」——指标、任务、目标、链接一起带过来。',
   appCopy:'复制地址',
   appCopied:'地址已复制',
@@ -1891,6 +1898,13 @@ en: {
   appSrvDown:'Local server is not reachable — this page comes from the browser offline cache and may not be the newest file. Start the workbench again, then press Ctrl+F5.',
   appDataSep:'Note: opening the HTML directly (file://) and http://localhost are two separate storages — data is NOT shared. Before switching, export JSON in Tools & Backup, then import it at the new address.',
   appMigrateTitle:'This address has no data yet',
+  lanTitle:'LAN Share (same data for everyone)',
+  lanDesc:'Edits on the host auto-publish to the LAN shared copy; colleagues on the same network open this address to see the same latest data. Data stays on the company LAN, never on the public internet.',
+  lanHost:'Host (this PC)', lanClient:'Viewer (colleague)', lanRoleLabel:'Role',
+  lanPushBtn:'Publish now', lanPullBtn:'Pull latest now',
+  lanFileMode:'LAN share needs the local server. Launch via 启动工作台-无黑窗.vbs and open the http address.',
+  lanWait:'Not connected to shared copy', lanSynced:'Synced', lanErr:'Cannot reach shared copy — check the local server is running',
+  lanPushed:'Published to LAN share', lanPulled:'Pulled latest shared data', lanRoleSet:'Role switched',
   appMigrate:'http://localhost and the double-clicked HTML file are two separate storages. Export JSON at the old address, then import it here — metrics, tasks, targets and links all come across.',
   appCopy:'Copy address',
   appCopied:'Address copied',
@@ -2303,6 +2317,13 @@ vi: {
   appSrvDown:'Không kết nối được máy chủ cục bộ — trang này lấy từ bộ nhớ đệm ngoại tuyến, có thể không phải bản mới nhất. Hãy chạy lại 启动工作台.bat rồi nhấn Ctrl+F5.',
   appDataSep:'Lưu ý: mở tệp HTML trực tiếp (file://) và http://localhost là hai vùng lưu trữ riêng — dữ liệu KHÔNG dùng chung. Trước khi đổi, hãy xuất JSON ở Công cụ & Sao lưu rồi nhập lại ở địa chỉ mới.',
   appMigrateTitle:'Địa chỉ này chưa có dữ liệu',
+  lanTitle:'Chia sẻ LAN (cùng một dữ liệu)',
+  lanDesc:'Dữ liệu nhập/sửa trên máy chủ tự động đăng lên bản chia sẻ nội bộ; đồng nghiệp cùng mạng mở địa chỉ này sẽ thấy cùng một dữ liệu mới nhất. Dữ liệu chỉ nằm trong mạng nội bộ, không lên Internet.',
+  lanHost:'Máy phát (máy này)', lanClient:'Máy xem (đồng nghiệp)', lanRoleLabel:'Vai trò',
+  lanPushBtn:'Đăng ngay', lanPullBtn:'Lấy mới nhất',
+  lanFileMode:'Chia sẻ LAN cần máy chủ local. Hãy chạy 启动工作台-无黑窗.vbs rồi mở địa chỉ http.',
+  lanWait:'Chưa kết nối bản chia sẻ', lanSynced:'Đã đồng bộ', lanErr:'Không kết nối được bản chia sẻ — kiểm tra máy chủ local',
+  lanPushed:'Đã đăng lên chia sẻ LAN', lanPulled:'Đã lấy dữ liệu mới nhất', lanRoleSet:'Đã đổi vai trò',
   appMigrate:'http://localhost và tệp HTML mở trực tiếp là hai vùng lưu trữ riêng. Hãy xuất JSON ở địa chỉ cũ rồi nhập lại ở đây — số liệu, công việc, mục tiêu và liên kết đều đi kèm.',
   appCopy:'Sao chép địa chỉ',
   appCopied:'Đã sao chép địa chỉ',
@@ -3219,6 +3240,7 @@ function saveDB(silent){
   try {
     localStorage.setItem(KEY, JSON.stringify(DB));
     if (!silent) flashSync();
+    lanOnSave(silent);
     return true;
   } catch(e){
     toast('保存失败：浏览器存储空间不足');
@@ -10338,10 +10360,10 @@ function download(filename, text, mime){
   a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 300);
 }
-function exportJSON(){
-  /* version 2：整库备份。BI 良率（FPY 分母）、参照站、物料类型映射、SPI 率标志位全都带上，
-     这样在 file:// 与 http://localhost 之间换地址时，数据能整份搬过去，不会缺口径。 */
-  var data = { app:'SMT工作台', version:2, exportedAt:new Date().toISOString(),
+/* v2 整库快照：BI 良率（FPY 分母）、参照站、物料类型映射、SPI 率标志位全都带上，
+   导出备份 / 局域网共享发布共用同一份口径，换地址或多人共用都不会缺字段。 */
+function dbSnapshot(){
+  return { app:'SMT工作台', version:2, exportedAt:new Date().toISOString(),
     metrics:DB.metrics, tasks:DB.tasks, settings:DB.settings,
     bi:DB.bi || [], biSeeded:!!DB.biSeeded, biVer:DB.biVer || 0,
     ref:DB.ref || [], refSeeded:!!DB.refSeeded, refVer:DB.refVer || 0,
@@ -10350,12 +10372,14 @@ function exportJSON(){
     spiTrack:DB.spiTrack || [], spiTrackSeeded:!!DB.spiTrackSeeded, spiTrackVer:DB.spiTrackVer || 0,
     spiRateSeeded:!!DB.spiRateSeeded, spiRateVer:DB.spiRateVer || 0,
     matTypeMap:DB.matTypeMap || null,
-    openLine:DB.openLine || {},
+    openLine:DB.openLine || {}, oven:DB.oven || {lines:{}},
     docFiles:normDocFiles(DB.docFiles),
     docPcbaSeeded:!!DB.docPcbaSeeded, docPcbaVer:DB.docPcbaVer || 0,
     docIpcSeeded:!!DB.docIpcSeeded, docIpcVer:DB.docIpcVer || 0,
     flExc:DB.flExc || [], fpyDet:DB.fpyDet || [] };
-  download('SMT工作台备份_' + todayStr() + '.json', JSON.stringify(data, null, 2), 'application/json');
+}
+function exportJSON(){
+  download('SMT工作台备份_' + todayStr() + '.json', JSON.stringify(dbSnapshot(), null, 2), 'application/json');
   toast(T('saveOk'));
 }
 function exportCSV(){
@@ -10388,57 +10412,7 @@ function handleImport(file){
       return;
     }
     try {
-      var ms = Array.isArray(o.metrics) ? o.metrics : (Array.isArray(o) ? o : null);
-      if (!ms) throw new Error('bad');
-      DB.metrics = ms.filter(function(r){ return r && r.type && METRICS[r.type] && r.date; })
-        .map(function(r){ if (!r.shift) r.shift = 'day'; return r; });
-      if (Array.isArray(o.tasks)) DB.tasks = o.tasks.filter(function(t){ return t && t.title; });
-      if (Array.isArray(o.flExc)){
-        DB.flExc = o.flExc.filter(function(r){ return r && r.line; });
-        FL_CACHE = {};
-      }
-      if (Array.isArray(o.fpyDet)) DB.fpyDet = o.fpyDet.filter(function(r){ return r && r.date; });
-      if (o.openLine && typeof o.openLine === 'object' && !Array.isArray(o.openLine)){
-        var olIn = {};
-        Object.keys(o.openLine).forEach(function(d){
-          var v = o.openLine[d];
-          if (v && /^\d{4}-\d{2}-\d{2}$/.test(d)) olIn[d] = v;
-        });
-        DB.openLine = olIn;
-      }
-      if (o.docFiles) DB.docFiles = normDocFiles(o.docFiles);
-      DB.docPcbaSeeded = !!o.docPcbaSeeded;
-      DB.docPcbaVer = o.docPcbaVer || 0;
-      DB.docIpcSeeded = !!o.docIpcSeeded;
-      DB.docIpcVer = o.docIpcVer || 0;
-      /* v2 整库备份：BI 良率 / 参照站 / 物料类型映射 / SPI 率，有就一起还原（老备份没有这些字段，跳过） */
-      if (Array.isArray(o.bi) && o.bi.length){
-        DB.bi = o.bi.filter(function(r){ return r && r.d; });
-        DB.biSeeded = true;
-        DB.biVer = o.biVer || (typeof BI_VER !== 'undefined' ? BI_VER : 1);
-      }
-      if (Array.isArray(o.ref) && o.ref.length){
-        DB.ref = o.ref.filter(function(r){ return r && r.date; });
-        DB.refSeeded = true;
-        DB.refVer = o.refVer || (typeof REF_VER !== 'undefined' ? REF_VER : 1);
-      }
-      if (o.refIsn && o.refIsn.days){
-        DB.refIsn = o.refIsn;
-      }
-      if (Array.isArray(o.spiTrack) && o.spiTrack.length){
-        DB.spiTrack = o.spiTrack;
-        DB.spiTrackSeeded = true;
-        DB.spiTrackVer = o.spiTrackVer || 1;
-      }
-      if (o.spiRateSeeded){
-        DB.spiRateSeeded = true;
-        DB.spiRateVer = o.spiRateVer || 1;
-      }
-      if (o.matTypeMap && typeof o.matTypeMap === 'object' && !Array.isArray(o.matTypeMap)){
-        DB.matTypeMap = o.matTypeMap;
-      }
-      if (o.settings) DB.settings = migrateLinks(normSettings(o.settings));
-      DB.seeded = true;
+      applyBackupObject(o);
       saveDB();
       toast(T('importOk'));
       refreshAll();
@@ -10447,6 +10421,61 @@ function handleImport(file){
     }
   };
   fr.readAsText(file);
+}
+/* 把 v2 整库备份对象还原进 DB（导出导入 / 局域网共享共用同一口径） */
+function applyBackupObject(o){
+  var ms = Array.isArray(o.metrics) ? o.metrics : (Array.isArray(o) ? o : null);
+  if (!ms) throw new Error('bad');
+  DB.metrics = ms.filter(function(r){ return r && r.type && METRICS[r.type] && r.date; })
+    .map(function(r){ if (!r.shift) r.shift = 'day'; return r; });
+  if (Array.isArray(o.tasks)) DB.tasks = o.tasks.filter(function(t){ return t && t.title; });
+  if (Array.isArray(o.flExc)){
+    DB.flExc = o.flExc.filter(function(r){ return r && r.line; });
+    FL_CACHE = {};
+  }
+  if (Array.isArray(o.fpyDet)) DB.fpyDet = o.fpyDet.filter(function(r){ return r && r.date; });
+  if (o.openLine && typeof o.openLine === 'object' && !Array.isArray(o.openLine)){
+    var olIn = {};
+    Object.keys(o.openLine).forEach(function(d){
+      var v = o.openLine[d];
+      if (v && /^\d{4}-\d{2}-\d{2}$/.test(d)) olIn[d] = v;
+    });
+    DB.openLine = olIn;
+  }
+  if (o.docFiles) DB.docFiles = normDocFiles(o.docFiles);
+  DB.docPcbaSeeded = !!o.docPcbaSeeded;
+  DB.docPcbaVer = o.docPcbaVer || 0;
+  DB.docIpcSeeded = !!o.docIpcSeeded;
+  DB.docIpcVer = o.docIpcVer || 0;
+  /* v2 整库备份：BI 良率 / 参照站 / 物料类型映射 / SPI 率，有就一起还原（老备份没有这些字段，跳过） */
+  if (Array.isArray(o.bi) && o.bi.length){
+    DB.bi = o.bi.filter(function(r){ return r && r.d; });
+    DB.biSeeded = true;
+    DB.biVer = o.biVer || (typeof BI_VER !== 'undefined' ? BI_VER : 1);
+  }
+  if (Array.isArray(o.ref) && o.ref.length){
+    DB.ref = o.ref.filter(function(r){ return r && r.date; });
+    DB.refSeeded = true;
+    DB.refVer = o.refVer || (typeof REF_VER !== 'undefined' ? REF_VER : 1);
+  }
+  if (o.refIsn && o.refIsn.days){
+    DB.refIsn = o.refIsn;
+  }
+  if (Array.isArray(o.spiTrack) && o.spiTrack.length){
+    DB.spiTrack = o.spiTrack;
+    DB.spiTrackSeeded = true;
+    DB.spiTrackVer = o.spiTrackVer || 1;
+  }
+  if (o.spiRateSeeded){
+    DB.spiRateSeeded = true;
+    DB.spiRateVer = o.spiRateVer || 1;
+  }
+  if (o.matTypeMap && typeof o.matTypeMap === 'object' && !Array.isArray(o.matTypeMap)){
+    DB.matTypeMap = o.matTypeMap;
+  }
+  if (o.oven && o.oven.lines && typeof o.oven.lines === 'object') DB.oven = o.oven;
+  if (o.settings) DB.settings = migrateLinks(normSettings(o.settings));
+  DB.seeded = true;
 }
 function linkSummary(kind){
   var a = linksOf(kind);
@@ -10475,6 +10504,7 @@ function viewTools(){
 
   return migHint + hint
     + impListCardHtml()
+    + lanCardHtml()
     + '<div class="sec-title">' + esc(T('toolsTitle')) + '</div>'
     + '<div class="grid" style="grid-template-columns:1fr;gap:.6rem">'
     +   '<div class="link-card" data-goto="mes"><div class="link-ico">' + ico('mes') + '</div>'
@@ -11034,6 +11064,14 @@ function viewPhase2(p){
 /* ================= 19. 全局事件委托 ================= */
 function handleGlobalClick(e){
   if (!e.target || !e.target.closest) return;
+  /* 局域网共享：发布 / 拉取 / 角色切换 */
+  if (e.target.closest('[data-lan]')){
+    var la = e.target.closest('[data-lan]').getAttribute('data-lan');
+    if (la === 'push') lanPush(false);
+    else if (la === 'pull') lanPull(false);
+    else if (la === 'host' || la === 'client') lanSetRole(la);
+    return;
+  }
   var el = e.target.closest('[data-page],[data-goto],[data-done],[data-add],[data-del-rec],[data-del-fdet],[data-del-task],[data-edit-task],[data-edit-rec],[data-edit-fdet],[data-set],[data-close],[data-openlink],[data-tab-period],[data-ref-period],[data-core-period],[data-core-step],[data-core-now],[data-mperiod],[data-mstep],[data-mnow],[data-mtab],[data-filter],[data-cleardemo],[data-cleartbl],[data-imp],[data-impfile],[data-dsgo],[data-link-add],[data-link-edit],[data-link-del],[data-bi],[data-pic],[data-picnav],[data-fpic],[data-fpicnav],[data-fdet],[data-mattype],[data-floor],[data-exc],[data-goal-reset],[data-cat],[data-timp],[data-remind],[data-refresh],[data-install],[data-copyapp],[data-dtfs],[data-opensync],[data-openstep],[data-wxsync],[data-dsimport],[data-dsrefresh],[data-imp-add],[data-imp-edit],[data-imp-del],[data-imp-reset],[data-imp-save],[data-imp-url],[data-imp-cfg],[data-imp-upd],[data-imp-updsave],[data-badperiod],[data-docimp],[data-docact],[data-docclear],[data-docjump],[data-docdel],[data-oven]');
   if (!el) return;
 
@@ -12817,6 +12855,7 @@ function init(){
     refreshAll();
   });
   $('btnFootBackup').addEventListener('click', exportJSON);
+  lanStart();           /* 局域网共享：主机改动自动发布，客户端打开即拉取并定时跟随 */
   startAutoRefresh();   /* 每天 08:45 / 14:45 / 20:45 / 02:45 各刷一次 */
   /* 开线线体：打开页面先静默捞一次 DPS 表（5 分钟内不重复打共享盘），
      捞到新数据 refreshAll 里自己重绘 */
@@ -12959,7 +12998,7 @@ function init(){
 var APP_MODE = (location.protocol === 'http:' || location.protocol === 'https:') ? 'http' : 'file';
 /* 构建版本：每次改完页面手动改这里。设置页会拿它和服务器上文件的大小/时间对比，
    页面是旧的立刻能看出来（配合 SW v2 的强制刷新）。 */
-var APP_BUILD = 'PUBLIC-2026-12-26';
+var APP_BUILD = 'PUBLIC-2026-12-26b';
 var APP_INFO = null;
 var APP_SRV_DOWN = false;   /* http 模式下连不上本地服务（正在看离线缓存） */
 var SW_REG = null;
@@ -12967,6 +13006,88 @@ var SW_RELOADED = false;
 var DEFERRED_INSTALL = null;
 
 function isHttpMode(){ return APP_MODE === 'http'; }
+
+/* ================= 局域网共享（本机更新 → 内网同事看同一份） =================
+   服务端 /api/shared 存一份共享库在磁盘 _shared/db.json（不进静态白名单、不上公网）。
+   角色：host（本机 localhost/127.0.0.1，或手动指定）每次改动自动发布；
+         client（内网其它 IP）打开即拉取、每 15 秒跟随刷新，只读不回写。
+   file:// 双击打开时整套逻辑不启用，按需导出/导入 JSON 搬数据。 */
+var LAN_SHARE = { role:'auto', at:0, by:'', lastSync:0, err:'', applying:false, pushTimer:null, pollTimer:null };
+function lanRole(){
+  var r = (DB.settings && DB.settings.lanRole) || 'auto';
+  if (r === 'host' || r === 'client') return r;
+  var h = String((location && location.hostname) || '').toLowerCase();
+  return (h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]') ? 'host' : 'client';
+}
+function lanHostLabel(){ return lanRole() === 'host' ? T('lanHost') : T('lanClient'); }
+function lanStatusText(){
+  if (!isHttpMode()) return T('lanFileMode');
+  if (LAN_SHARE.err) return LAN_SHARE.err;
+  if (!LAN_SHARE.at) return T('lanWait');
+  var ts = LAN_SHARE.lastSync ? new Date(LAN_SHARE.lastSync).toLocaleTimeString() : '';
+  return T('lanSynced') + (ts ? ' · ' + ts : '');
+}
+function lanPull(silent){
+  if (!isHttpMode()) return Promise.resolve(null);
+  return fetch('/api/shared', { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(o){
+    if (!o || !o.ok) throw new Error('bad');
+    LAN_SHARE.err = '';
+    if (o.data && typeof o.data === 'object' && o.updatedAt > LAN_SHARE.at){
+      LAN_SHARE.applying = true;
+      try { applyBackupObject(o.data); }
+      finally { LAN_SHARE.applying = false; }
+      saveDB(true);              /* 静默存本地缓存，绝不触发再发布 */
+      LAN_SHARE.at = o.updatedAt;
+      LAN_SHARE.by = o.by || '';
+      LAN_SHARE.lastSync = Date.now();
+      refreshAll();
+      if (!silent) toast(T('lanPulled'));
+      return o.updatedAt;
+    }
+    LAN_SHARE.lastSync = Date.now();
+    return o.updatedAt || 0;
+  }).catch(function(e){
+    LAN_SHARE.err = T('lanErr');
+    if (!silent) toast(T('lanErr'));
+    return null;
+  });
+}
+function lanPush(silent){
+  if (!isHttpMode()) return Promise.resolve(false);
+  if (LAN_SHARE.applying) return Promise.resolve(false);
+  return fetch('/api/shared', {
+    method:'POST', headers:{ 'Content-Type':'application/json' },
+    body: JSON.stringify({ by: lanRole(), data: dbSnapshot() })
+  }).then(function(r){ return r.json(); }).then(function(o){
+    if (!o || !o.ok) throw new Error('bad');
+    LAN_SHARE.at = o.updatedAt;
+    LAN_SHARE.lastSync = Date.now();
+    LAN_SHARE.err = '';
+    if (!silent) toast(T('lanPushed'));
+    return true;
+  }).catch(function(e){
+    LAN_SHARE.err = T('lanErr');
+    if (!silent) toast(T('lanErr'));
+    return false;
+  });
+}
+/* 每次非静默保存（用户导入/编辑/改目标等）→ 主机 debounce 发布 */
+function lanOnSave(silent){
+  if (!isHttpMode() || silent || LAN_SHARE.applying || lanRole() !== 'host') return;
+  if (LAN_SHARE.pushTimer) clearTimeout(LAN_SHARE.pushTimer);
+  LAN_SHARE.pushTimer = setTimeout(function(){ lanPush(true); }, 1200);
+}
+function lanStart(){ /* 公网静态版：无 /api/shared，跳过局域网共享同步 */ }
+function lanSetRole(role){
+  DB.settings.lanRole = role;
+  saveDB();
+  if (LAN_SHARE.pollTimer){ clearInterval(LAN_SHARE.pollTimer); LAN_SHARE.pollTimer = null; }
+  LAN_SHARE.at = 0;
+  refreshAll();
+  lanStart();
+  toast(T('lanRoleSet'));
+}
+function lanCardHtml(){ return ''; /* 公网静态版：不显示局域网共享卡片 */ }
 
 function registerSW(){
   if (!isHttpMode() || !('serviceWorker' in navigator)) return;
