@@ -13055,6 +13055,8 @@ function lanPull(silent){
 function lanPush(silent){
   if (!isHttpMode()) return Promise.resolve(false);
   if (LAN_SHARE.applying) return Promise.resolve(false);
+  /* 查看端只读：只有发布端能写共享库，防止同事在手机上误点/绕过前端覆盖真实数据 */
+  if (lanRole() !== 'host') return Promise.resolve(false);
   return fetch('/api/shared', {
     method:'POST', headers:{ 'Content-Type':'application/json' },
     body: JSON.stringify({ by: lanRole(), data: dbSnapshot() })
