@@ -12997,7 +12997,7 @@ function init(){
 var APP_MODE = (location.protocol === 'http:' || location.protocol === 'https:') ? 'http' : 'file';
 /* 构建版本：每次改完页面手动改这里。设置页会拿它和服务器上文件的大小/时间对比，
    页面是旧的立刻能看出来（配合 SW v2 的强制刷新）。 */
-var APP_BUILD = 'PUBLIC-2026-12-26c';
+var APP_BUILD = 'PUBLIC-2026-12-26d';
 var APP_INFO = null;
 var APP_SRV_DOWN = false;   /* http 模式下连不上本地服务（正在看离线缓存） */
 var SW_REG = null;
@@ -13077,6 +13077,17 @@ function lanOnSave(silent){
   if (!isHttpMode() || silent || LAN_SHARE.applying || lanRole() !== 'host') return;
   if (LAN_SHARE.pushTimer) clearTimeout(LAN_SHARE.pushTimer);
   LAN_SHARE.pushTimer = setTimeout(function(){ lanPush(true); }, 1200);
+}
+/* 本机是否存在「真实数据」（非内置 demo 示例）：示例库/空壳返回 false */
+function lanLocalHasData(){
+  try {
+    var ms = DB.metrics || [];
+    for (var i = 0; i < ms.length; i++) if (ms[i] && !ms[i].demo) return true;
+    var ts = DB.tasks || [];
+    for (var j = 0; j < ts.length; j++) if (ts[j] && !ts[j].demo) return true;
+    if ((DB.fpyDet || []).length || (DB.flExc || []).length) return true;
+    return false;
+  } catch(e){ return false; }
 }
 function lanStart(){ /* 公网静态版：无 /api/shared，跳过局域网共享同步 */ }
 function lanSetRole(role){
