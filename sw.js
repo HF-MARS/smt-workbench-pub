@@ -11,7 +11,7 @@
    ============================================================ */
 'use strict';
 
-const VER = 'smt-wb-pub-v1';
+const VER = 'smt-wb-pub-v2';  /* 同步主文件新增代码，老缓存自动换代 */
 const PRECACHE = [
   './',
   './index.html',
