@@ -11,7 +11,7 @@
    ============================================================ */
 'use strict';
 
-const VER = 'smt-wb-pub-v4';  /* 同步主机启动守卫，老缓存自动换代 */
+const VER = 'smt-wb-pub-v5';  /* 同步主机启动守卫，老缓存自动换代 */
 const PRECACHE = [
   './',
   './index.html',
