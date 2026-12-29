@@ -80,27 +80,31 @@ html[data-skin="ngx"][data-theme="dark"]:not([data-scene="deep"]) .topbar{backgr
 html[data-scene="deep"]{
   /* 深蓝大屏：圆角锁定为原值，避免外观主题 2 的方正圆角影响仪表盘/车间 */
   --r:16px;--r-sm:10px;--r-lg:20px;
-  --bg:#103d58;--card:#1e5674;--card-2:#205e80;
-  --text:#dceaf5;--text-2:#bcd9e9;--text-3:#93b8d0;
-  --line:#32789a;--line-2:#2b6482;
-  --blue:#22d3ee;--blue-600:#22d3ee;--blue-700:#0891b2;
-  --blue-50:#266483;--blue-100:#13445a;--blue-200:#34829f;--blue-lite:#67e8f9;
-  --red:#ff6b6b;--red-50:#3a1c22;--green:#4ade80;--green-50:#123026;
-  --amber:#ffd166;--amber-50:#3a2e15;--purple:#a78bfa;
-  --sh:0 1px 2px rgba(0,0,0,.35),0 6px 22px rgba(0,0,0,.3);
-  --sh-hover:0 2px 8px rgba(0,0,0,.42),0 14px 34px rgba(0,0,0,.4);
+  --bg:#02366d;--card:#033972;--card-2:#033972;
+  --text:#eaf6ff;--text-2:#b5dcf8;--text-3:#8fc6f0;
+  --line:rgba(40,160,255,.42);--line-2:rgba(40,160,255,.26);
+  --blue:#00e5ff;--blue-600:#00e5ff;--blue-700:#0090d6;
+  --blue-50:#033972;--blue-100:#033972;--blue-200:#176bc0;--blue-lite:#7df0ff;
+  --red:#ff6270;--red-50:#3a1c22;--green:#35f0a0;--green-50:#063d3a;
+  --amber:#ffd93d;--amber-50:#3a2e15;--purple:#7fb2f0;
+  --sh:0 1px 2px rgba(0,20,60,.35),0 6px 22px rgba(0,20,60,.3),inset 0 0 22px rgba(0,190,255,.06);
+  --sh-hover:0 2px 8px rgba(0,20,60,.42),0 14px 34px rgba(0,20,60,.4),inset 0 0 26px rgba(0,210,255,.10);
 }
-html[data-scene="deep"] body{background:radial-gradient(1100px 520px at 50% -8%,#2a6988 0%,#103d58 62%)}
-html[data-scene="deep"] .topbar{background:rgba(24,74,111,.96);border-bottom-color:#32789a}
-html[data-scene="deep"] .drawer{background:#153c55;border-right-color:#32789a;box-shadow:4px 0 28px rgba(0,0,0,.35)}
-html[data-scene="deep"] .drawer-foot{border-top-color:#32789a}
-html[data-scene="deep"] .nav-item:hover{background:#2d6f91;color:#eaf7ff}
-html[data-scene="deep"] .nav-item.active{background:#2d6f91;color:#67e8f9}
-html[data-scene="deep"] .nav-item.active::before{background:#22d3ee}
-html[data-scene="deep"] .nav-item.active svg{stroke:#22d3ee}
+html[data-scene="deep"] body{
+  background:#02366d;
+}
+html[data-gate="1"][data-scene="deep"] body{background:#02366d}
+html[data-gate="1"] .main{padding:.6rem}
+html[data-scene="deep"] .topbar{background:rgba(2,45,94,.96);border-bottom-color:rgba(40,160,255,.42)}
+html[data-scene="deep"] .drawer{background:#033972;border-right-color:rgba(40,160,255,.42);box-shadow:4px 0 28px rgba(0,0,0,.35)}
+html[data-scene="deep"] .drawer-foot{border-top-color:rgba(40,160,255,.42)}
+html[data-scene="deep"] .nav-item:hover{background:#033972;color:#eaf6ff}
+html[data-scene="deep"] .nav-item.active{background:#033972;color:#7df0ff}
+html[data-scene="deep"] .nav-item.active::before{background:#00e5ff}
+html[data-scene="deep"] .nav-item.active svg{stroke:#00e5ff}
 html[data-scene="deep"] .brand-name,
-html[data-scene="deep"] .topbar-title h1{color:#eaf7ff}
-html[data-scene="deep"] .sync-pill{background:#123026;color:#4ade80;border-color:#34829f}
+html[data-scene="deep"] .topbar-title h1{color:#eaf6ff}
+html[data-scene="deep"] .sync-pill{background:#063d3a;color:#35f0a0;border-color:#176bc0}
 /* 外观主题在「仪表盘 / SMT 车间」大屏下的侧栏：跟随外观主题变化。
    大屏内容区（body / 卡片 / 图表 / 顶栏）仍保持原来的青蓝配色，只有左侧导航抽屉随主题切换。
    选择器用 [data-skin]+[data-scene] 双属性，优先级高于上方 deep 块的侧栏锁定规则；
@@ -680,78 +684,78 @@ tbody tr:hover td{background:var(--blue-50)}
 
 /* ===== 仪表盘：深色科技大屏（作用域 .dt-screen，仅仪表盘页生效，其它页零影响） ===== */
 .dt-screen{
-  --card:#1e5674;--card-2:#205e80;
-  --text:#dceaf5;--text-2:#bcd9e9;--text-3:#93b8d0;
-  --line:#32789a;--line-2:#2b6482;
-  --blue:#22d3ee;--blue-600:#22d3ee;--blue-700:#0891b2;
-  --blue-50:#266483;--blue-100:#13445a;--blue-200:#34829f;--blue-lite:#67e8f9;
-  --red:#ff6b6b;--red-50:#3a1c22;--green:#4ade80;--green-50:#123026;
-  --amber:#ffd166;--amber-50:#3a2e15;--purple:#a78bfa;
+  --card:#033972;--card-2:#033972;
+  --text:#eaf6ff;--text-2:#b5dcf8;--text-3:#8fc6f0;
+  --line:rgba(40,160,255,.42);--line-2:rgba(40,160,255,.26);
+  --blue:#00e5ff;--blue-600:#00e5ff;--blue-700:#0090d6;
+  --blue-50:#033972;--blue-100:#033972;--blue-200:#176bc0;--blue-lite:#7df0ff;
+  --red:#ff6270;--red-50:#3a1c22;--green:#35f0a0;--green-50:#063d3a;
+  --amber:#ffd93d;--amber-50:#3a2e15;--purple:#7fb2f0;
   --r:2px;--r-sm:2px;--r-lg:2px;--sh:none;--sh-hover:none;
-  background:radial-gradient(1100px 520px at 50% -8%,#2a6988 0%,#103d58 62%);
-  color:var(--text);border:1px solid #32789a;padding:.75rem;
+  background:#02366d;
+  color:var(--text);border:1px solid rgba(40,160,255,.42);padding:.75rem;
 }
 .dt-topbar{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;position:relative;
-  padding:.6rem .9rem;margin-bottom:.85rem;background:linear-gradient(90deg,#22607f,#205e80 55%,#1d5473);
-  border:1px solid #35829f}
+  padding:.6rem .9rem;margin-bottom:.85rem;background:#033972;
+  border:1px solid #176bc0}
 .dt-topbar::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:.3rem;
-  background:linear-gradient(180deg,#67e8f9,#0891b2)}
-.dt-title{font-size:1.22rem;font-weight:800;letter-spacing:.08em;color:#eaf7ff;text-shadow:0 0 12px rgba(34,211,238,.4)}
-.dt-sub{font-size:var(--fs-ui);color:#bcd9e9;margin-left:.55rem;font-weight:600}
+  background:linear-gradient(180deg,#7df0ff,#0090d6)}
+.dt-title{font-size:1.22rem;font-weight:800;letter-spacing:.08em;color:#eaf6ff;text-shadow:0 0 12px rgba(0,229,255,.4)}
+.dt-sub{font-size:var(--fs-ui);color:#b5dcf8;margin-left:.55rem;font-weight:600}
 .dt-spacer{flex:1}
 .dt-screen .tabs{background:none;padding:0;gap:.35rem}
 .dt-screen .tab{clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
-  background:#2d6f91;color:#cbe2f0;border:0;padding:.45rem 1.2rem;min-height:2.3rem;
+  background:#033972;color:#d6ecff;border:0;padding:.45rem 1.2rem;min-height:2.3rem;
   font-size:var(--fs-ui);font-weight:700;letter-spacing:.1em;border-radius:0}
-.dt-screen .tab:hover{background:#33809f;color:#eaf7ff}
-.dt-screen .tab.on{background:linear-gradient(135deg,#22d3ee,#0891b2);color:#103c55;box-shadow:none}
-.dt-screen .datebar .dbtn{background:#2d6f91;border-color:#35829f;color:#cbe2f0;border-radius:0}
-.dt-screen .datebar .dbtn:hover{color:#eaf7ff;border-color:#22d3ee}
-.dt-screen .datebar .dinput,.dt-screen .datebar .dselect{background:#1d5473;border-color:#35829f;color:#dceaf5;border-radius:0}
+.dt-screen .tab:hover{background:#176bc0;color:#eaf6ff}
+.dt-screen .tab.on{background:linear-gradient(135deg,#00e5ff,#0090d6);color:#022e63;box-shadow:none}
+.dt-screen .datebar .dbtn{background:#033972;border-color:#176bc0;color:#d6ecff;border-radius:0}
+.dt-screen .datebar .dbtn:hover{color:#eaf6ff;border-color:#00e5ff}
+.dt-screen .datebar .dinput,.dt-screen .datebar .dselect{background:#033972;border-color:#176bc0;color:#eaf6ff;border-radius:0}
 /* 三列两行固定布局：铺满整屏、模块等高、窗口缩放不重排（宽度不足时整块横向滚动，版式恒定） */
 .dt-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .dt-grid{display:grid;grid-template-columns:.78fr 1.55fr 1fr;grid-template-rows:21rem 42rem;
   gap:.7rem;min-width:940px}
 .dt-col{min-width:0}
-.dt-panel{position:relative;background:linear-gradient(160deg,rgba(30,92,124,.96),rgba(24,74,111,.96));
-  border:1px solid #32789a;padding:.65rem;height:100%;min-height:0;min-width:0;margin-bottom:0;
+.dt-panel{position:relative;background:#033972;
+  border:1px solid rgba(40,160,255,.42);padding:.65rem;height:100%;min-height:0;min-width:0;margin-bottom:0;
   display:flex;flex-direction:column;overflow:hidden}
 .dt-pbody{flex:1;min-height:0;min-width:0;overflow:auto}
 .dt-clock{display:flex;align-items:center;gap:.45rem;font-variant-numeric:tabular-nums}
-.dt-clock b{font-size:var(--fs-ui);color:#67e8f9;font-weight:700}
+.dt-clock b{font-size:var(--fs-ui);color:#7df0ff;font-weight:700}
 .dt-clock i{font-size:var(--fs-ui);color:#dceef8;font-style:normal;font-weight:700;letter-spacing:.04em}
 /* 趋势：4 个图从上到下（FPY / 漏失率 / SPI / 物料），四行等分面板高度 */
 .dt-trend{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));
   gap:.35rem;flex:1;min-height:0;min-width:0;padding-bottom:.12rem}
 .dt-trend .wide{min-height:0}
 .dt-trend-box{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-.dt-trend-box .cap{flex:none;font-size:var(--fs-ui);color:#bcd9e9;font-weight:700;margin-bottom:.1rem}
+.dt-trend-box .cap{flex:none;font-size:var(--fs-ui);color:#b5dcf8;font-weight:700;margin-bottom:.1rem}
 /* 图填满格子：保持比例居中，不变形也不溢出 */
 .dt-trend-box svg{flex:1;min-height:0;width:100%;height:100%;display:block}
 /* 趋势格里的空态图标要小，否则被 flex 拉成巨图 */
 .dt-trend-box .empty{font-size:var(--fs-ui);padding:.2rem 0}
 .dt-trend-box .empty svg{width:1.5rem;height:1.5rem}
-.dt-trend-box .cap em{font-style:normal;color:#67e8f9}
-.dt-taskbox{border-top:1px solid #32789a;margin-top:.5rem;padding-top:.5rem}
-.dt-taskline{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;font-size:var(--fs-ui);color:#bcd9e9}
-.dt-taskline b{font-size:1.35rem;color:#eaf7ff;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.dt-trend-box .cap em{font-style:normal;color:#7df0ff}
+.dt-taskbox{border-top:1px solid rgba(40,160,255,.42);margin-top:.5rem;padding-top:.5rem}
+.dt-taskline{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;font-size:var(--fs-ui);color:#b5dcf8}
+.dt-taskline b{font-size:1.35rem;color:#eaf6ff;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .dt-panel::before{content:"";position:absolute;left:-1px;top:-1px;width:1.1rem;height:1.1rem;
-  border-left:2px solid #22d3ee;border-top:2px solid #22d3ee}
+  border-left:2px solid #00e5ff;border-top:2px solid #00e5ff}
 .dt-panel::after{content:"";position:absolute;right:-1px;bottom:-1px;width:1.1rem;height:1.1rem;
-  border-right:2px solid #22d3ee;border-bottom:2px solid #22d3ee}
-.dt-ph{display:flex;align-items:center;gap:.4rem;font-size:var(--fs-ui);font-weight:700;color:#eaf7ff;
-  letter-spacing:.05em;padding-bottom:.5rem;margin-bottom:.6rem;border-bottom:1px solid #32789a}
-.dt-ph::before{content:"»";color:#22d3ee;font-weight:800}
+  border-right:2px solid #00e5ff;border-bottom:2px solid #00e5ff}
+.dt-ph{display:flex;align-items:center;gap:.4rem;font-size:var(--fs-ui);font-weight:700;color:#eaf6ff;
+  letter-spacing:.05em;padding-bottom:.5rem;margin-bottom:.6rem;border-bottom:1px solid rgba(40,160,255,.42)}
+.dt-ph::before{content:"»";color:#00e5ff;font-weight:800}
 .dt-ph .sp{flex:1}
-.dt-ph .sm{font-size:var(--fs-ui);color:#bcd9e9;font-weight:600}
+.dt-ph .sm{font-size:var(--fs-ui);color:#b5dcf8;font-weight:600}
 /* 模块全屏（核心指标 / 趋势盘）：卡头右上角小方块，点一下铺满整屏，再点还原 */
 .dt-exp{flex:none;width:1.55rem;height:1.55rem;display:grid;place-items:center;padding:0;cursor:pointer;
-  background:#2d6f91;border:1px solid #35829f;color:#cbe2f0;border-radius:2px;transition:.16s}
+  background:#033972;border:1px solid #176bc0;color:#d6ecff;border-radius:2px;transition:.16s}
 .dt-exp svg{width:.92rem;height:.92rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dt-exp:hover{color:#eaf7ff;border-color:#22d3ee;background:#33809f}
-.dt-exp.on{background:linear-gradient(135deg,#22d3ee,#0891b2);color:#103c55;border-color:#0891b2}
+.dt-exp:hover{color:#eaf6ff;border-color:#00e5ff;background:#176bc0}
+.dt-exp.on{background:linear-gradient(135deg,#00e5ff,#0090d6);color:#022e63;border-color:#0090d6}
 .dt-panel.dt-fs{position:fixed;left:.5rem;top:.5rem;right:.5rem;bottom:.5rem;z-index:85;
-  background:linear-gradient(160deg,#226080,#113e59);border:1px solid #22d3ee;padding:.85rem 1rem;
+  background:#033972;border:1px solid #00e5ff;padding:.85rem 1rem;
   box-shadow:0 26px 80px rgba(0,0,0,.72)}
 .dt-panel.dt-fs .dt-ph{font-size:1rem;margin-bottom:.7rem}
 .dt-panel.dt-fs .dt-pbody{display:flex;flex-direction:column}
@@ -767,7 +771,7 @@ tbody tr:hover td{background:var(--blue-50)}
 .dt-panel.dt-fs .dt-trend-box .cap{font-size:.95rem;margin-bottom:.2rem}
 body.dt-fs-on{overflow:hidden}
 /* 全屏时把后面的仪表盘压暗，只留当前模块 */
-body.dt-fs-on::before{content:"";position:fixed;inset:0;background:#0d3449;z-index:84}
+body.dt-fs-on::before{content:"";position:fixed;inset:0;background:#02366d;z-index:84}
 @media (max-width:760px){
   .dt-panel.dt-fs{left:0;top:0;right:0;bottom:0;padding:.5rem}
   .dt-panel.dt-fs .dt-trend{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}
@@ -779,176 +783,174 @@ body.dt-fs-on::before{content:"";position:fixed;inset:0;background:#0d3449;z-ind
   .dt-panel.dt-fs .dt-kpi-row .k-spark{width:4.4rem;height:1.8rem;margin-top:.5rem}
 }
 .dt-stat{display:flex;align-items:center;gap:.7rem;padding:.45rem .2rem}
-.dt-stat .num{font-size:1.75rem;font-weight:800;color:#eaf7ff;line-height:1;text-shadow:0 0 10px rgba(34,211,238,.35);font-variant-numeric:tabular-nums}
-.dt-stat .lbl{font-size:var(--fs-ui);color:#bcd9e9;font-weight:600}
-.dt-stat .unit{font-size:var(--fs-ui);color:#93b8d0;margin-left:.15rem}
+.dt-stat .num{font-size:1.75rem;font-weight:800;color:#eaf6ff;line-height:1;text-shadow:0 0 10px rgba(0,229,255,.35);font-variant-numeric:tabular-nums}
+.dt-stat .lbl{font-size:var(--fs-ui);color:#b5dcf8;font-weight:600}
+.dt-stat .unit{font-size:var(--fs-ui);color:#8fc6f0;margin-left:.15rem}
 .dt-stat .delta{font-size:var(--fs-ui);font-weight:700}
-.dt-stat .delta.dn{color:#4ade80}.dt-stat .delta.up{color:#ff6b6b}
-.dt-div{height:1px;background:#32789a;margin:.5rem 0}
+.dt-stat .delta.dn{color:#35f0a0}.dt-stat .delta.up{color:#ff6270}
+.dt-div{height:1px;background:rgba(40,160,255,.42);margin:.5rem 0}
 .dt-rank{list-style:none;margin:0;padding:0;counter-reset:dt}
 .dt-rank li{counter-increment:dt;display:flex;align-items:center;gap:.45rem;padding:.32rem .15rem;
-  font-size:var(--fs-ui);color:#dceef8;border-bottom:1px dashed #2b6482}
+  font-size:var(--fs-ui);color:#dceef8;border-bottom:1px dashed rgba(40,160,255,.26)}
 .dt-rank li::before{content:counter(dt);width:1.05rem;height:1.05rem;flex:none;display:grid;place-items:center;
-  background:#2d6f91;color:#67e8f9;font-size:var(--fs-ui);font-weight:800;border-radius:2px}
-.dt-rank li .v{margin-left:auto;color:#ffd166;font-weight:700;font-variant-numeric:tabular-nums}
+  background:#033972;color:#7df0ff;font-size:var(--fs-ui);font-weight:800;border-radius:2px}
+.dt-rank li .v{margin-left:auto;color:#ffd93d;font-weight:700;font-variant-numeric:tabular-nums}
 .dt-ring-wrap{display:flex;flex-direction:column;align-items:center;padding:.35rem 0}
-.dt-ring-wrap .cap{font-size:var(--fs-ui);color:#bcd9e9;font-weight:600;margin-top:.15rem}
-.dt-legend{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;font-size:var(--fs-ui);color:#bcd9e9;margin-top:.2rem}
+.dt-ring-wrap .cap{font-size:var(--fs-ui);color:#b5dcf8;font-weight:600;margin-top:.15rem}
+.dt-legend{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;font-size:var(--fs-ui);color:#b5dcf8;margin-top:.2rem}
 .dt-legend i{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.2rem;vertical-align:middle}
 .dt-kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
-.dt-screen .kpi{background:#1d5473;border:1px solid #32789a;border-radius:0;padding:.55rem}
-.dt-screen .kpi .k-label{color:#bcd9e9}
-.dt-screen .kpi .k-val{color:#eaf7ff;font-size:1.35rem}
-.dt-screen .kpi.bad .k-val{color:#ff6b6b}.dt-screen .kpi.good .k-val{color:#4ade80}
+.dt-screen .kpi{background:#033972;border:1px solid rgba(40,160,255,.42);border-radius:0;padding:.55rem}
+.dt-screen .kpi .k-label{color:#b5dcf8}
+.dt-screen .kpi .k-val{color:#eaf6ff;font-size:1.35rem}
+.dt-screen .kpi.bad .k-val{color:#ff6270}.dt-screen .kpi.good .k-val{color:#35f0a0}
 .dt-screen .kpi .k-foot + .k-foot{padding-right:0}
 .dt-screen .kpi .k-spark{opacity:.55}
-.dt-screen .chip{background:#2d6f91;color:#cbe2f0;border-radius:2px}
+.dt-screen .chip{background:#033972;color:#d6ecff;border-radius:2px}
 .dt-screen .chip.red{background:#3a1c22;color:#ff8787}
-.dt-screen .chip.green{background:#123026;color:#4ade80}
-.dt-screen .chip.amber{background:#3a2e15;color:#ffd166}
-.dt-screen .chip.gray{background:#2b6482;color:#93b8d0}
+.dt-screen .chip.green{background:#063d3a;color:#35f0a0}
+.dt-screen .chip.amber{background:#3a2e15;color:#ffd93d}
+.dt-screen .chip.gray{background:rgba(40,160,255,.26);color:#8fc6f0}
 .dt-tbl{width:100%;border-collapse:collapse;font-size:var(--fs-ui);min-width:0;table-layout:fixed}
-.dt-tbl th{background:#2d6f91;color:#cbe2f0;font-size:var(--fs-ui);padding:.32rem .35rem;border-bottom:1px solid #32789a}
-.dt-tbl td{color:#dceef8;padding:.32rem .35rem;border-bottom:1px dashed #2b6482;word-break:break-word}
+.dt-tbl th{background:#033972;color:#d6ecff;font-size:var(--fs-ui);padding:.32rem .35rem;border-bottom:1px solid rgba(40,160,255,.42)}
+.dt-tbl td{color:#dceef8;padding:.32rem .35rem;border-bottom:1px dashed rgba(40,160,255,.26);word-break:break-word}
 .dt-screen .dt-tbl.dtbl{min-width:0;font-size:var(--fs-ui)}
 .dt-tbl tr:last-child td{border-bottom:0}
-.dt-tbl td.num.ok{color:#4ade80;font-weight:700}.dt-tbl td.num.bad{color:#ff6b6b;font-weight:700}
+.dt-tbl td.num.ok{color:#35f0a0;font-weight:700}.dt-tbl td.num.bad{color:#ff6270;font-weight:700}
 /* 监控详情：窄栏用两行卡片，避免四列表格把面板撑破 */
 .dt-mon{display:flex;flex-direction:column;gap:.26rem}
 .dt-mon-row{display:grid;grid-template-columns:auto 1fr;gap:.05rem .4rem;align-items:baseline;
-  padding:.3rem .38rem;background:#205e80;border:1px solid #306b8b;border-left:2px solid #35829f}
-.dt-mon-row .m{font-size:var(--fs-ui);color:#67e8f9;font-weight:700;letter-spacing:.02em}
-.dt-mon-row .v{font-size:var(--fs-ui);font-weight:800;text-align:right;color:#eaf7ff;
+  padding:.3rem .38rem;background:#033972;border:1px solid #176bc0;border-left:2px solid #176bc0}
+.dt-mon-row .m{font-size:var(--fs-ui);color:#7df0ff;font-weight:700;letter-spacing:.02em}
+.dt-mon-row .v{font-size:var(--fs-ui);font-weight:800;text-align:right;color:#eaf6ff;
   font-variant-numeric:tabular-nums;white-space:nowrap}
-.dt-mon-row .v.ok{color:#4ade80}.dt-mon-row .v.bad{color:#ff6b6b}
-.dt-mon-row .d{grid-column:1 / -1;font-size:var(--fs-ui);line-height:1.35;color:#bcd9e9;overflow-wrap:anywhere}
-.dt-screen .cnt{font-size:var(--fs-ui);font-weight:700;background:#22d3ee;color:#103c55;border-radius:2rem;padding:.1rem .45rem}
-.dt-sec{font-size:var(--fs-ui);color:#67e8f9;font-weight:700;margin:.55rem 0 .3rem;letter-spacing:.04em}
-.dt-screen .todo-wrap{border:1px solid #32789a;border-radius:0;background:#1d5473;padding:.6rem}
-.dt-screen .todo-head h2{color:#eaf7ff;font-size:var(--fs-ui)}
-.dt-screen .todo-item{background:#205e80;border-color:#32789a;border-radius:2px;padding:.45rem .55rem}
-.dt-screen .todo-main .t{color:#dceaf5;font-size:var(--fs-ui)}
-.dt-screen .btn{border-radius:2px;background:#2d6f91;border-color:#35829f;color:#cbe2f0}
-.dt-screen .btn:hover{background:#33809f;color:#eaf7ff}
-.dt-screen .btn-primary{background:linear-gradient(135deg,#22d3ee,#0891b2);border-color:#0891b2;color:#103c55}
-.dt-screen .empty{color:#93b8d0}
-.dt-screen .sec-title,.dt-screen .sec-bar{color:#dceaf5}
+.dt-mon-row .v.ok{color:#35f0a0}.dt-mon-row .v.bad{color:#ff6270}
+.dt-mon-row .d{grid-column:1 / -1;font-size:var(--fs-ui);line-height:1.35;color:#b5dcf8;overflow-wrap:anywhere}
+.dt-screen .cnt{font-size:var(--fs-ui);font-weight:700;background:#00e5ff;color:#022e63;border-radius:2rem;padding:.1rem .45rem}
+.dt-sec{font-size:var(--fs-ui);color:#7df0ff;font-weight:700;margin:.55rem 0 .3rem;letter-spacing:.04em}
+.dt-screen .todo-wrap{border:1px solid rgba(40,160,255,.42);border-radius:0;background:#033972;padding:.6rem}
+.dt-screen .todo-head h2{color:#eaf6ff;font-size:var(--fs-ui)}
+.dt-screen .todo-item{background:#033972;border-color:rgba(40,160,255,.42);border-radius:2px;padding:.45rem .55rem}
+.dt-screen .todo-main .t{color:#eaf6ff;font-size:var(--fs-ui)}
+.dt-screen .btn{border-radius:2px;background:#033972;border-color:#176bc0;color:#d6ecff}
+.dt-screen .btn:hover{background:#176bc0;color:#eaf6ff}
+.dt-screen .btn-primary{background:linear-gradient(135deg,#00e5ff,#0090d6);border-color:#0090d6;color:#022e63}
+.dt-screen .empty{color:#8fc6f0}
+.dt-screen .sec-title,.dt-screen .sec-bar{color:#eaf6ff}
 .dt-screen .demo-bar{margin-bottom:.6rem}
-.dt-chart-tip{font-size:var(--fs-ui);color:#93b8d0;text-align:center;margin-top:.2rem}
+.dt-chart-tip{font-size:var(--fs-ui);color:#8fc6f0;text-align:center;margin-top:.2rem}
 /* 版式恒定：不再按断点重排，窗口变窄由 .dt-scroll 横向滚动承接 */
 @media (max-width:640px){ .dt-screen{padding:.5rem} .dt-title{font-size:1.05rem} }
 /* 仪表盘页让主容器铺满整屏（其它页仍是 82rem 居中） */
 body.dash-wide .main{max-width:none}
 /* ===== SMT 车间布局图（作用域 .fl-screen，仅该页生效，其它页零影响） ===== */
 .fl-screen{
-  --card:#1e5674;--card-2:#205e80;
-  --text:#dceaf5;--text-2:#bcd9e9;--text-3:#93b8d0;
-  --line:#32789a;--line-2:#2b6482;
-  --blue:#22d3ee;--blue-600:#22d3ee;--blue-700:#0891b2;
-  --blue-50:#266483;--blue-100:#13445a;--blue-200:#34829f;--blue-lite:#67e8f9;
-  --red:#ff6b6b;--red-50:#3a1c22;--green:#4ade80;--green-50:#123026;
-  --amber:#ffd166;--amber-50:#3a2e15;--purple:#a78bfa;
+  --card:#033972;--card-2:#033972;
+  --text:#eaf6ff;--text-2:#b5dcf8;--text-3:#8fc6f0;
+  --line:rgba(40,160,255,.42);--line-2:rgba(40,160,255,.26);
+  --blue:#00e5ff;--blue-600:#00e5ff;--blue-700:#0090d6;
+  --blue-50:#033972;--blue-100:#033972;--blue-200:#176bc0;--blue-lite:#7df0ff;
+  --red:#ff6270;--red-50:#3a1c22;--green:#35f0a0;--green-50:#063d3a;
+  --amber:#ffd93d;--amber-50:#3a2e15;--purple:#7fb2f0;
   --r:2px;--r-sm:2px;--r-lg:2px;--sh:none;--sh-hover:none;
-  background:radial-gradient(1200px 560px at 50% -10%,#2a6988 0%,#103d58 62%);
-  color:var(--text);border:1px solid #32789a;padding:.7rem;overflow-x:auto;
+  background:#02366d;
+  color:var(--text);border:1px solid rgba(40,160,255,.42);padding:.7rem;overflow-x:auto;
 }
 .fl-top{display:grid;grid-template-columns:minmax(17rem,1fr) auto minmax(11rem,1fr);align-items:center;gap:.6rem;
-  padding:.45rem .75rem;margin-bottom:.5rem;border:1px solid #35829f;position:relative;min-width:900px;
-  background:linear-gradient(90deg,#22607f,#205e80 55%,#1d5473)}
+  padding:.45rem .75rem;margin-bottom:.5rem;border:1px solid #176bc0;position:relative;min-width:900px;
+  background:#033972}
 .fl-top::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:.3rem;
-  background:linear-gradient(180deg,#67e8f9,#0891b2)}
+  background:linear-gradient(180deg,#7df0ff,#0090d6)}
 .fl-clock{display:flex;align-items:center;gap:.6rem;min-width:0}
-.fl-clock b{font-size:1.4rem;font-weight:800;color:#eaf7ff;letter-spacing:.04em;line-height:1;
-  font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(34,211,238,.45)}
-.fl-shift{font-size:var(--fs-ui);color:#cbe2f0;line-height:1.45;min-width:0}
+.fl-clock b{font-size:1.4rem;font-weight:800;color:#eaf6ff;letter-spacing:.04em;line-height:1;
+  font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(0,229,255,.45)}
+.fl-shift{font-size:var(--fs-ui);color:#d6ecff;line-height:1.45;min-width:0}
 .fl-sft{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-alert{display:flex;align-items:center;gap:.25rem;color:#ff8787;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-alert i{width:.4rem;height:.4rem;border-radius:50%;background:#ff5c5c;box-shadow:0 0 6px #ff5c5c;flex:none}
-.fl-title{font-size:1.12rem;font-weight:800;letter-spacing:.18em;color:#eaf7ff;text-align:center;
-  padding:.3rem 2.2rem;border-top:1px solid #2a7f9e;border-bottom:1px solid #2a7f9e;
-  background:linear-gradient(90deg,rgba(34,211,238,0),rgba(34,211,238,.22),rgba(34,211,238,0));
-  text-shadow:0 0 14px rgba(34,211,238,.55)}
+.fl-title{font-size:1.12rem;font-weight:800;letter-spacing:.18em;color:#eaf6ff;text-align:center;
+  padding:.3rem 2.2rem;border-top:1px solid rgba(40,160,255,.42);border-bottom:1px solid rgba(40,160,255,.42);
+  background:linear-gradient(90deg,rgba(0,229,255,0),rgba(0,229,255,.22),rgba(0,229,255,0));
+  text-shadow:0 0 14px rgba(0,229,255,.55)}
 .fl-acts{display:flex;justify-content:flex-end;gap:.3rem;flex-wrap:wrap}
-.fl-btn{border:1px solid #35829f;background:#2d6f91;color:#cbe2f0;font-size:var(--fs-ui);font-weight:700;
+.fl-btn{border:1px solid #176bc0;background:#033972;color:#d6ecff;font-size:var(--fs-ui);font-weight:700;
   padding:.22rem .62rem;cursor:pointer;white-space:nowrap}
-.fl-btn:hover{background:#33809f;color:#eaf7ff;border-color:#22d3ee}
+.fl-btn:hover{background:#176bc0;color:#eaf6ff;border-color:#00e5ff}
 .fl-tabs{display:flex;justify-content:center;gap:.28rem;margin-bottom:.5rem;min-width:900px}
-.fl-tab{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:#2d6f91;color:#cbe2f0;
+.fl-tab{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:#033972;color:#d6ecff;
   border:0;padding:.4rem 1.5rem;min-height:2rem;font-size:var(--fs-ui);font-weight:700;letter-spacing:.08em;cursor:pointer}
-.fl-tab:hover{background:#33809f;color:#eaf7ff}
-.fl-tab.on{background:linear-gradient(135deg,#1d7fd6,#1a86c4);color:#eaf7ff}
-.fl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #32789a;
-  background:#1d5473;margin-bottom:.5rem;min-width:900px}
-.fl-stat{padding:.38rem .7rem;border-right:1px solid #2b6482;display:flex;align-items:baseline;gap:.32rem;min-width:0}
+.fl-tab:hover{background:#176bc0;color:#eaf6ff}
+.fl-tab.on{background:#033972;color:#eaf6ff}
+.fl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(40,160,255,.42);
+  background:#033972;margin-bottom:.5rem;min-width:900px}
+.fl-stat{padding:.38rem .7rem;border-right:1px solid rgba(40,160,255,.26);display:flex;align-items:baseline;gap:.32rem;min-width:0}
 .fl-stat:last-child{border-right:0}
-.fl-stat b{font-size:1.45rem;font-weight:800;color:#eaf7ff;line-height:1;font-variant-numeric:tabular-nums;
-  text-shadow:0 0 10px rgba(34,211,238,.3)}
-.fl-stat span{font-size:var(--fs-ui);color:#bcd9e9;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl-stat.warn b{color:#a78bfa;text-shadow:0 0 10px rgba(167,139,250,.45)}
-.fl-stat.bad b{color:#ff6b6b;text-shadow:0 0 10px rgba(255,107,107,.45)}
-.fl-stat.ok b{color:#4ade80;text-shadow:0 0 10px rgba(74,222,128,.45)}
-.fl-stat.idle b{color:#a78bfa;text-shadow:0 0 10px rgba(167,139,250,.45)}
+.fl-stat b{font-size:1.45rem;font-weight:800;color:#eaf6ff;line-height:1;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 10px rgba(0,229,255,.3)}
+.fl-stat span{font-size:var(--fs-ui);color:#b5dcf8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-stat.warn b{color:#7fb2f0;text-shadow:0 0 10px rgba(167,139,250,.45)}
+.fl-stat.bad b{color:#ff6270;text-shadow:0 0 10px rgba(255,98,112,.45)}
+.fl-stat.ok b{color:#35f0a0;text-shadow:0 0 10px rgba(53,240,160,.45)}
+.fl-stat.idle b{color:#7fb2f0;text-shadow:0 0 10px rgba(167,139,250,.45)}
 .fl-stat-link{cursor:pointer}
-.fl-stat-link:hover{background:rgba(34,211,238,.07)}
+.fl-stat-link:hover{background:rgba(0,229,255,.07)}
 .fl-btn .fl-blink{width:.34rem;height:.34rem;margin-left:.25rem;vertical-align:middle}
 /* 线体下拉：L02~L15 快速定位 */
 .fl-pickwrap{display:inline-flex;align-items:center;gap:.25rem}
 .fl-picklb{font-size:var(--fs-ui);color:#a9cadb}
-.fl-pick{background:#1d5473;border:1px solid #35829f;color:#cfeaf8;font-size:var(--fs-ui);font-weight:700;
+.fl-pick{background:#033972;border:1px solid #176bc0;color:#cfeaf8;font-size:var(--fs-ui);font-weight:700;
   padding:.16rem .3rem;min-height:1.5rem;cursor:pointer;outline:none}
-.fl-pick:hover,.fl-pick:focus{border-color:#22d3ee;color:#eaf7ff}
-.fl-pick option{background:#1d5473;color:#cfeaf8}
-.fl-panel{position:relative;border:1px solid #32789a;margin-bottom:.5rem;min-width:900px;
-  background:linear-gradient(160deg,rgba(30,92,124,.96),rgba(24,74,111,.96))}
-.fl-ph{display:flex;align-items:center;gap:.45rem;padding:.35rem .6rem;border-bottom:1px solid #32789a;
-  background:rgba(13,52,70,.75);flex-wrap:wrap}
-.fl-ph .ttl{font-size:var(--fs-ui);font-weight:800;color:#eaf7ff;letter-spacing:.04em}
-.fl-ph .ttl::before{content:"» ";color:#22d3ee}
+.fl-pick:hover,.fl-pick:focus{border-color:#00e5ff;color:#eaf6ff}
+.fl-pick option{background:#033972;color:#cfeaf8}
+.fl-panel{position:relative;border:1px solid rgba(40,160,255,.42);margin-bottom:.5rem;min-width:900px;
+  background:#033972}
+.fl-ph{display:flex;align-items:center;gap:.45rem;padding:.35rem .6rem;border-bottom:1px solid rgba(40,160,255,.42);
+  background:#033972;flex-wrap:wrap}
+.fl-ph .ttl{font-size:var(--fs-ui);font-weight:800;color:#eaf6ff;letter-spacing:.04em}
+.fl-ph .ttl::before{content:"» ";color:#00e5ff}
 .fl-ph .hint{font-size:var(--fs-ui);color:#a9cadb}
 .fl-ph .sp{flex:1}
 .fl-zoom{display:flex;align-items:center;gap:.15rem}
-.fl-zbtn{width:1.45rem;height:1.35rem;border:1px solid #35829f;background:#2d6f91;color:#cbe2f0;
+.fl-zbtn{width:1.45rem;height:1.35rem;border:1px solid #176bc0;background:#033972;color:#d6ecff;
   font-weight:800;cursor:pointer;line-height:1}
-.fl-zbtn:hover{color:#eaf7ff;border-color:#22d3ee}
+.fl-zbtn:hover{color:#eaf6ff;border-color:#00e5ff}
 .fl-zoom b{min-width:2.9rem;text-align:center;font-size:var(--fs-ui);color:#9fd8ea;font-variant-numeric:tabular-nums}
-.fl-map{overflow:auto;position:relative;padding:.55rem;min-height:22rem;max-height:30rem;background:#16425c;
-  background-image:repeating-linear-gradient(0deg,rgba(34,211,238,.055) 0 1px,transparent 1px 24px),
-                   repeating-linear-gradient(90deg,rgba(34,211,238,.055) 0 1px,transparent 1px 24px);
+.fl-map{overflow:auto;position:relative;padding:.55rem;min-height:22rem;max-height:30rem;background:#033972;
   cursor:grab}
 .fl-map.dragging{cursor:grabbing}
 .fl-map.tall{max-height:none}
 .fl-l2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem;min-width:940px}
-.fl-l2line{border:1px solid #30718f;background:linear-gradient(180deg,#205b79,#1b4b66);padding:.25rem;
+.fl-l2line{border:1px solid rgba(40,160,255,.42);background:#033972;padding:.25rem;
   cursor:pointer;display:flex;flex-direction:column;gap:.15rem;position:relative}
-.fl-l2line:hover{border-color:#2a7f9e}
-.fl-l2line.sel{border-color:#22d3ee;box-shadow:0 0 0 1px rgba(34,211,238,.45) inset,0 0 12px rgba(34,211,238,.25)}
+.fl-l2line:hover{border-color:rgba(40,160,255,.42)}
+.fl-l2line.sel{border-color:#00e5ff;box-shadow:0 0 0 1px rgba(0,229,255,.45) inset,0 0 12px rgba(0,229,255,.25)}
 .fl-l2head{display:flex;align-items:center;gap:.25rem;font-size:var(--fs-ui);font-weight:800;color:#9fd8ea;
   letter-spacing:.04em;padding:0 .1rem .1rem}
 .fl-l2head .dot{width:.42rem;height:.42rem;border-radius:50%;display:inline-block;flex:none}
 .fl-l2body{display:flex;flex-direction:column;gap:.1rem;position:relative;padding-left:.15rem}
 .fl-l2body::before{content:"";position:absolute;left:.42rem;top:0;bottom:0;width:1px;
-  background:linear-gradient(180deg,#35829f,rgba(34,211,238,.35),#35829f)}
+  background:linear-gradient(180deg,#176bc0,rgba(0,229,255,.35),#176bc0)}
 .fl-cell{position:relative;z-index:1;display:flex;align-items:center;gap:.18rem;height:1.34rem;
-  padding:0 .18rem 0 .1rem;border:1px solid #30718f;background:#256584;cursor:pointer;overflow:hidden}
-.fl-cell:hover{border-color:#22d3ee}
-.fl-cell.on{box-shadow:inset 0 0 0 1px #22d3ee,0 0 8px rgba(34,211,238,.4)}
+  padding:0 .18rem 0 .1rem;border:1px solid rgba(40,160,255,.42);background:#033972;cursor:pointer;overflow:hidden}
+.fl-cell:hover{border-color:#00e5ff}
+.fl-cell.on{box-shadow:inset 0 0 0 1px #00e5ff,0 0 8px rgba(0,229,255,.4)}
 .fl-cell svg{width:.82rem;height:.82rem;flex:none;stroke:#a9d1e5;fill:none;stroke-width:1.7}
-.fl-cell .nm{font-size:var(--fs-ui);color:#bcd9e9;white-space:nowrap;overflow:hidden}
+.fl-cell .nm{font-size:var(--fs-ui);color:#b5dcf8;white-space:nowrap;overflow:hidden}
 .fl-jigs{display:flex;gap:1px;margin-left:auto;flex:none}
-.fl-jigs i{width:.22rem;height:.22rem;background:#a78bfa;display:block;border-radius:1px}
-.fl-l2foot{font-size:var(--fs-ui);color:#93b8d0;text-align:right;padding-top:.1rem}
+.fl-jigs i{width:.22rem;height:.22rem;background:#7fb2f0;display:block;border-radius:1px}
+.fl-l2foot{font-size:var(--fs-ui);color:#8fc6f0;text-align:right;padding-top:.1rem}
 .fl-rows3{display:flex;flex-direction:column;gap:.28rem;min-width:940px}
 .fl-row3{display:grid;grid-template-columns:3.4rem 1fr;gap:.35rem;align-items:center;padding:.12rem;
   border:1px solid transparent;cursor:pointer}
-.fl-row3:hover{background:rgba(34,211,238,.04)}
-.fl-row3.sel{border-color:#22d3ee;background:rgba(34,211,238,.07)}
+.fl-row3:hover{background:rgba(0,229,255,.04)}
+.fl-row3.sel{border-color:#00e5ff;background:rgba(0,229,255,.07)}
 .fl-r3id{font-size:var(--fs-ui);font-weight:800;color:#9fd8ea;line-height:1.2;text-align:right;padding-right:.1rem}
-.fl-r3id em{display:block;font-style:normal;font-size:var(--fs-ui);color:#93b8d0;font-weight:600}
+.fl-r3id em{display:block;font-style:normal;font-size:var(--fs-ui);color:#8fc6f0;font-weight:600}
 .fl-r3st{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.2rem}
-.fl-card{height:2.2rem;border:1px solid #3c8bab;background:linear-gradient(180deg,#2382a3,#1a6b8b);
+.fl-card{height:2.2rem;border:1px solid rgba(40,160,255,.42);background:#033972;
   display:flex;align-items:center;gap:.22rem;padding:.12rem .22rem;cursor:pointer;min-width:0;overflow:hidden}
-.fl-card:hover{border-color:#22d3ee}
-.fl-card.on{box-shadow:inset 0 0 0 1px #22d3ee,0 0 8px rgba(34,211,238,.4)}
+.fl-card:hover{border-color:#00e5ff}
+.fl-card.on{box-shadow:inset 0 0 0 1px #00e5ff,0 0 8px rgba(0,229,255,.4)}
 .fl-card svg{width:1rem;height:1rem;flex:none;stroke:#a9d1e5;fill:none;stroke-width:1.6}
 .fl-card .t{font-size:var(--fs-ui);line-height:1.15;color:#cfe4f1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .fl-card .fl-jigs i{width:.18rem;height:.18rem}
@@ -958,7 +960,7 @@ body.dash-wide .main{max-width:none}
 .st-ng svg{stroke:#ff8787}
 .st-stop{border-color:#8b5cf6 !important;background:#1e1c3a !important}
 .st-stop svg{stroke:#c4b5fd}
-.st-nodata{border-color:#3c7591 !important;background:#1d5473 !important;opacity:.55}
+.st-nodata{border-color:rgba(40,160,255,.42) !important;background:#033972 !important;opacity:.55}
 /* 异常灯点：只要有未修正的设备异常记录就闪（纯 CSS，不依赖主题色） */
 @keyframes flBlink{0%,45%{opacity:1}50%,95%{opacity:.12}100%{opacity:1}}
 @keyframes flGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,92,92,0)}50%{box-shadow:0 0 9px 1px rgba(255,92,92,.6)}}
@@ -969,38 +971,38 @@ body.dash-wide .main{max-width:none}
 .fl-dcard .fl-blink{width:.38rem;height:.38rem}
 .fl-chip.ng .fl-blink{width:.34rem;height:.34rem;margin-right:.26rem}
 .fl-stat.bad b{display:inline-flex;align-items:center;gap:.3rem}
-.fl-legend{display:flex;gap:.85rem;flex-wrap:wrap;font-size:var(--fs-ui);color:#bcd9e9;align-items:center}
+.fl-legend{display:flex;gap:.85rem;flex-wrap:wrap;font-size:var(--fs-ui);color:#b5dcf8;align-items:center}
 .fl-legend i{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;margin-right:.22rem;vertical-align:middle}
-.fl-legend-bar{padding:.35rem .65rem;border-top:1px solid #32789a;background:rgba(11,34,51,.7)}
-.fl-detail{border:1px solid #32789a;padding:.5rem .65rem;min-width:900px;
-  background:linear-gradient(160deg,rgba(30,92,124,.96),rgba(24,74,111,.96))}
-.fl-d-head{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding-bottom:.4rem;border-bottom:1px solid #2b6482}
-.fl-d-id{font-size:var(--fs-ui);font-weight:800;color:#eaf7ff;letter-spacing:.04em}
-.fl-d-met{font-size:var(--fs-ui);color:#bcd9e9}
+.fl-legend-bar{padding:.35rem .65rem;border-top:1px solid rgba(40,160,255,.42);background:#033972}
+.fl-detail{border:1px solid rgba(40,160,255,.42);padding:.5rem .65rem;min-width:900px;
+  background:#033972}
+.fl-d-head{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding-bottom:.4rem;border-bottom:1px solid rgba(40,160,255,.26)}
+.fl-d-id{font-size:var(--fs-ui);font-weight:800;color:#eaf6ff;letter-spacing:.04em}
+.fl-d-met{font-size:var(--fs-ui);color:#b5dcf8}
 .fl-d-head .sp{flex:1}
 .fl-chip{font-size:var(--fs-ui);font-weight:800;padding:.1rem .45rem;border:1px solid;letter-spacing:.02em;white-space:nowrap}
-.fl-chip.run{color:#4ade80;border-color:#2f6b46;background:#123026}
-.fl-chip.chk{color:#ffd166;border-color:#7a6428;background:#2c2415}
+.fl-chip.run{color:#35f0a0;border-color:#2f6b46;background:#063d3a}
+.fl-chip.chk{color:#ffd93d;border-color:#7a6428;background:#2c2415}
 .fl-chip.ng{color:#ff8787;border-color:#7a2b2b;background:#2a1620}
 .fl-chip.stop{color:#c4b5fd;border-color:#5b4a9e;background:#1e1c3a}
-.fl-chip.nodata{color:#bcd9e9;border-color:#3c7591;background:#1d5473}
+.fl-chip.nodata{color:#b5dcf8;border-color:rgba(40,160,255,.42);background:#033972}
 .fl-d-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem;margin-top:.45rem}
-.fl-dcard{border:1px solid #306b8b;border-left:2px solid #35829f;background:#205e80;padding:.3rem .4rem;min-width:0}
-.fl-dcard.on{box-shadow:inset 0 0 0 1px #22d3ee}
+.fl-dcard{border:1px solid #176bc0;border-left:2px solid #176bc0;background:#033972;padding:.3rem .4rem;min-width:0}
+.fl-dcard.on{box-shadow:inset 0 0 0 1px #00e5ff}
 .fl-dcard .fl-dct{display:flex;align-items:center;gap:.25rem;font-size:var(--fs-ui);color:#cfe4f1;font-weight:700}
 .fl-dcard .fl-dct .dot{width:.36rem;height:.36rem;border-radius:50%;flex:none}
-.fl-dcard .fl-dcv{font-size:var(--fs-ui);color:#bcd9e9;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl-dcard .fl-dcf{font-size:var(--fs-ui);color:#93b8d0;margin-top:.1rem}
+.fl-dcard .fl-dcv{font-size:var(--fs-ui);color:#b5dcf8;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-dcard .fl-dcf{font-size:var(--fs-ui);color:#8fc6f0;margin-top:.1rem}
 /* 记录模式下这一行是异常描述：淡红 + 单行省略，长描述不撑破卡片 */
 .fl-dcard .fl-dcf.exc{color:#ff9b9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 线外设备条（L15 下方的辅助设备：5DX / 钢网检查机 / 清洗机 / 锡膏柜） */
-.fl-offwrap{margin-top:.5rem;border-top:1px dashed #32789a;padding-top:.45rem}
+.fl-offwrap{margin-top:.5rem;border-top:1px dashed rgba(40,160,255,.42);padding-top:.45rem}
 .fl-offttl{font-size:var(--fs-ui);font-weight:800;color:#a9cadb;letter-spacing:.08em;margin-bottom:.3rem}
-.fl-offttl::before{content:"» ";color:#22d3ee}
+.fl-offttl::before{content:"» ";color:#00e5ff}
 .fl-offgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem;min-width:940px}
-.fl-offcard{border:1px solid #30718f;background:linear-gradient(180deg,#2c6b8b,#205b79);padding:.3rem .35rem;
+.fl-offcard{border:1px solid rgba(40,160,255,.42);background:#033972;padding:.3rem .35rem;
   display:flex;align-items:center;gap:.25rem;min-width:0;cursor:pointer}
-.fl-offcard:hover{border-color:#22d3ee}
+.fl-offcard:hover{border-color:#00e5ff}
 .fl-offcard svg{width:.95rem;height:.95rem;flex:none;stroke:#a9d1e5;fill:none;stroke-width:1.6}
 .fl-offcard .t{font-size:var(--fs-ui);color:#cfe4f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-offcard .e{font-size:var(--fs-ui);color:#ff9b9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1020,11 +1022,11 @@ body.dash-wide .main{max-width:none}
 .fl-modal .fl-fxtbl col.cdate{width:7.6rem}
 .fl-modal .fl-fxtbl col.cowner{width:6rem}
 .fl-modal .fl-fxtbl col.cact{width:3.6rem}
-.fl-old{margin-top:.5rem;font-size:var(--fs-ui);color:#bcd9e9}
-.fl-old summary{cursor:pointer;color:#cbe2f0;padding:.15rem 0}
-.fl-old-body{padding:.25rem .6rem;color:#93b8d0}
-.fl-empty{padding:1.2rem;text-align:center;color:#93b8d0;font-size:var(--fs-ui);border:1px dashed #32789a;min-width:900px}
-.fl-screen:fullscreen{overflow:auto;padding:.6rem;background:#103d58}
+.fl-old{margin-top:.5rem;font-size:var(--fs-ui);color:#b5dcf8}
+.fl-old summary{cursor:pointer;color:#d6ecff;padding:.15rem 0}
+.fl-old-body{padding:.25rem .6rem;color:#8fc6f0}
+.fl-empty{padding:1.2rem;text-align:center;color:#8fc6f0;font-size:var(--fs-ui);border:1px dashed rgba(40,160,255,.42);min-width:900px}
+.fl-screen:fullscreen{overflow:auto;padding:.6rem;background:#02366d}
 /* 车间布局弹层：表格列少，放宽并使用自适应列宽，避免窄列把状态竖排 */
 .modal-box.fl-wide{max-width:min(46rem,94vw)}
 /* 异常记录清单列多（日期/线体/设备/描述/状态/操作），再放宽一档 */
@@ -1038,13 +1040,13 @@ body.dash-wide .main{max-width:none}
 .ov-screen{padding:.7rem .8rem 1rem;min-width:0}
 .ov-top{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.55rem .8rem;margin-bottom:.6rem}
 .ov-logo{display:flex;align-items:center;gap:.5rem;flex:none}
-.ov-logo-b{width:2.1rem;height:2.1rem;border-radius:.55rem;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;font-weight:800;font-size:.72rem;display:grid;place-items:center;letter-spacing:.02em;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.ov-logo-b{width:2.1rem;height:2.1rem;border-radius:.55rem;background:linear-gradient(135deg,#00e5ff,#0090d6);color:#fff;font-weight:800;font-size:.72rem;display:grid;place-items:center;letter-spacing:.02em;box-shadow:0 2px 8px rgba(37,99,235,.3)}
 .ov-logo-t b{display:block;font-size:1rem;font-weight:800;color:var(--text);line-height:1.2}
 .ov-logo-t span{display:block;font-size:.72rem;color:var(--text-3)}
 .ov-shift{display:flex;align-items:center;gap:.4rem;flex:1;min-width:12rem;max-width:24rem}
-.ov-shift-tag{font-size:.72rem;font-weight:700;color:#4ade80;background:var(--green-50);border:1px solid #34829f;border-radius:1rem;padding:.1rem .5rem;white-space:nowrap}
+.ov-shift-tag{font-size:.72rem;font-weight:700;color:#35f0a0;background:var(--green-50);border:1px solid #176bc0;border-radius:1rem;padding:.1rem .5rem;white-space:nowrap}
 .ov-shift-bar{flex:1;height:.32rem;border-radius:1rem;background:var(--line-2);overflow:hidden;min-width:3rem}
-.ov-shift-bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#3b82f6);border-radius:1rem}
+.ov-shift-bar i{display:block;height:100%;background:linear-gradient(90deg,#00e5ff,#29b6ff);border-radius:1rem}
 .ov-shift-tx{font-size:.68rem;color:var(--text-3);white-space:nowrap}
 .ov-clock{display:flex;align-items:center;gap:.6rem;margin-left:auto}
 .ov-clock b{font-size:2rem;font-weight:800;color:var(--text);letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
@@ -1058,14 +1060,14 @@ body.dash-wide .main{max-width:none}
 .ov-head .ov-sp{flex:1}
 .ov-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-bottom:.6rem}
 .ov-kpi{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:.65rem .8rem .7rem}
-.ov-kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--kc,#22d3ee)}
+.ov-kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--kc,#00e5ff)}
 .ov-kpi .ov-kt{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
 .ov-kpi .ov-kt span{font-size:.76rem;font-weight:700;color:var(--text-2)}
-.ov-kpi .ov-ki{width:1.5rem;height:1.5rem;border-radius:.42rem;background:color-mix(in srgb,var(--kc,#22d3ee) 16%,transparent);color:var(--kc,#22d3ee);display:grid;place-items:center;flex:none}
+.ov-kpi .ov-ki{width:1.5rem;height:1.5rem;border-radius:.42rem;background:color-mix(in srgb,var(--kc,#00e5ff) 16%,transparent);color:var(--kc,#00e5ff);display:grid;place-items:center;flex:none}
 .ov-kpi .ov-ki svg{width:.9rem;height:.9rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ov-kpi .ov-kv{font-size:2.1rem;font-weight:800;color:var(--text);line-height:1.15;margin:.3rem 0 .1rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .ov-kpi .ov-kf{font-size:.7rem;color:var(--text-3)}
-.ov-kpi.k-run{--kc:#4ade80}.ov-kpi.k-alarm{--kc:#ff6b6b}.ov-kpi.k-off{--kc:#ff2626}.ov-kpi.k-wait{--kc:#ffd166}.ov-kpi.k-rate{--kc:#22d3ee}
+.ov-kpi.k-run{--kc:#35f0a0}.ov-kpi.k-alarm{--kc:#ff6270}.ov-kpi.k-off{--kc:#ff2626}.ov-kpi.k-wait{--kc:#ffd93d}.ov-kpi.k-rate{--kc:#00e5ff}
 .ov-filters{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:.45rem .6rem;margin-bottom:.6rem}
 .ov-filters .ov-fsel{display:flex;align-items:center;gap:.25rem;font-size:.74rem;color:var(--text-3);white-space:nowrap}
 .ov-filters select,.ov-filters input{font-size:.76rem;color:var(--text);background:var(--card-2);border:1px solid var(--line);border-radius:.4rem;padding:.28rem .5rem;outline:none}
@@ -1074,12 +1076,12 @@ body.dash-wide .main{max-width:none}
 .ov-filters .ov-sp{flex:1}
 .ov-btn{font-size:.74rem;font-weight:700;border-radius:.45rem;padding:.32rem .65rem;border:1px solid var(--line);background:var(--card-2);color:var(--text-2);white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem}
 .ov-btn:hover{border-color:var(--blue);color:var(--text)}
-.ov-btn.pri{background:linear-gradient(135deg,#2563eb,#3b82f6);border-color:#3b82f6;color:#fff}
+.ov-btn.pri{background:linear-gradient(135deg,#00e5ff,#0090d6);border-color:#0090d6;color:#022e63}
 .ov-btn.pri:hover{filter:brightness(1.06)}
 .ov-btn svg{width:.85rem;height:.85rem;stroke:currentColor;fill:none;stroke-width:2}
 .ov-alerts{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:.55rem .75rem;margin-bottom:.6rem}
 .ov-alerts h3{font-size:.85rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
-.ov-alerts h3 svg{width:.95rem;height:.95rem;stroke:#ffd166;fill:none;stroke-width:2}
+.ov-alerts h3 svg{width:.95rem;height:.95rem;stroke:#ffd93d;fill:none;stroke-width:2}
 .ov-alert-empty{font-size:.76rem;color:var(--text-3);padding:.45rem .2rem;line-height:1.6}
 .ov-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
 .ov-panel-h{display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
@@ -1090,17 +1092,17 @@ body.dash-wide .main{max-width:none}
 .ov-strip{padding:.45rem .5rem;overflow-x:auto}
 .ov-row{display:flex;align-items:stretch;gap:.3rem;margin-bottom:.32rem;min-width:920px}
 .ov-row:last-child{margin-bottom:0}
-.ov-line{width:4.4rem;flex:none;border-radius:.45rem;background:linear-gradient(180deg,#1d6f8f,#155670);border:1px solid #3c8bab;color:#eaf7ff;display:flex;flex-direction:column;justify-content:center;padding:.25rem .35rem}
+.ov-line{width:4.4rem;flex:none;border-radius:.45rem;background:#033972;border:1px solid rgba(40,160,255,.42);color:#eaf6ff;display:flex;flex-direction:column;justify-content:center;padding:.25rem .35rem}
 .ov-line b{font-size:.86rem;font-weight:800;letter-spacing:.02em;line-height:1.1}
 .ov-line span{font-size:.62rem;color:#a9d1e5;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ov-cells{flex:1;display:flex;gap:.28rem;min-width:0}
-.ov-cell{flex:1 0 0;min-width:0;border-radius:.45rem;background:linear-gradient(180deg,#1a6482,#14516c);border:1px solid #347c9c;color:#dceaf5;padding:.3rem .35rem;display:flex;flex-direction:column;justify-content:center;gap:.05rem}
-.ov-cell .ov-cn{font-size:.68rem;color:#bcd9e9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.2rem}
+.ov-cell{flex:1 0 0;min-width:0;border-radius:.45rem;background:#033972;border:1px solid rgba(40,160,255,.42);color:#eaf6ff;padding:.3rem .35rem;display:flex;flex-direction:column;justify-content:center;gap:.05rem}
+.ov-cell .ov-cn{font-size:.68rem;color:#b5dcf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.2rem}
 .ov-cell .ov-cn svg{width:.72rem;height:.72rem;stroke:#9ec9de;fill:none;stroke-width:1.7;flex:none}
-.ov-cell .ov-cv{font-size:.82rem;font-weight:800;color:#eaf7ff;font-variant-numeric:tabular-nums;line-height:1.1}
+.ov-cell .ov-cv{font-size:.82rem;font-weight:800;color:#eaf6ff;font-variant-numeric:tabular-nums;line-height:1.1}
 .ov-cell .ov-cs{font-size:.6rem;color:#8fb8ce}
-.ov-cell.ov-na .ov-cv{color:#93b8d0}
-.ov-row-plus{width:1.6rem;flex:none;border-radius:.45rem;border:1px dashed #3c8bab;color:#a9d1e5;display:grid;place-items:center;font-size:1rem;background:rgba(255,255,255,.03)}
+.ov-cell.ov-na .ov-cv{color:#8fc6f0}
+.ov-row-plus{width:1.6rem;flex:none;border-radius:.45rem;border:1px dashed rgba(40,160,255,.42);color:#a9d1e5;display:grid;place-items:center;font-size:1rem;background:rgba(255,255,255,.03)}
 .ov-note{font-size:.72rem;color:var(--text-3);padding:.5rem .75rem;line-height:1.65;border-top:1px solid var(--line-2);background:var(--card-2)}
 .ov-setup{background:var(--card);border:1px solid var(--blue-200);border-radius:var(--r-sm);padding:.65rem .8rem;margin-top:.6rem}
 .ov-setup h3{font-size:.85rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:.4rem;margin-bottom:.35rem}
@@ -1108,17 +1110,17 @@ body.dash-wide .main{max-width:none}
 .ov-setup .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.5rem}
 .ov-setup .ov-item{font-size:.74rem;color:var(--text-2);background:var(--card-2);border:1px solid var(--line);border-radius:.45rem;padding:.45rem .6rem;line-height:1.6}
 .ov-setup .ov-item b{color:var(--text);display:block;margin-bottom:.1rem}
-.ov-setup .ov-item code{font-size:.72rem;color:var(--blue-lite);background:rgba(34,211,238,.08);padding:0 .25rem;border-radius:.25rem}
+.ov-setup .ov-item code{font-size:.72rem;color:var(--blue-lite);background:rgba(0,229,255,.08);padding:0 .25rem;border-radius:.25rem}
 .ov-setup .ov-foot{font-size:.72rem;color:var(--text-3);margin-top:.5rem;line-height:1.6}
-.ov-screen:fullscreen{overflow:auto;padding:.7rem;background:radial-gradient(1100px 520px at 50% -8%,#2a6988 0%,#103d58 62%)}
+.ov-screen:fullscreen{overflow:auto;padding:.7rem;background:#02366d}
 @media (max-width:900px){ .ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .ov-clock b{font-size:1.5rem} .ov-shift{max-width:none} }
 /* 站位可编辑：状态色点 / 悬停操作条 / 站位管理弹窗 / 按压回弹 */
-.ov-kpi.k-pwi{--kc:#fb923c}.ov-kpi.k-temp{--kc:#ff6b6b}.ov-kpi.k-speed{--kc:#ffd166}
+.ov-kpi.k-pwi{--kc:#fb923c}.ov-kpi.k-temp{--kc:#ff6270}.ov-kpi.k-speed{--kc:#ffd93d}
 .ov-btn,.ov-iconbtn,.ov-kpi,.ov-cell{transition:transform .16s cubic-bezier(.34,1.56,.64,1),border-color .16s,background .16s}
 .ov-btn:active,.ov-iconbtn:active,.ov-kpi:active{transform:scale(.95)}
 .ov-cell{position:relative}
 .ov-cell .ov-cn .ov-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
-@keyframes ovDotBlink{0%,100%{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 7px 1px rgba(74,222,128,.55)}50%{opacity:.22;box-shadow:0 0 0 2px rgba(255,255,255,.04)}}
+@keyframes ovDotBlink{0%,100%{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 7px 1px rgba(53,240,160,.55)}50%{opacity:.22;box-shadow:0 0 0 2px rgba(255,255,255,.04)}}
 @keyframes ovDotBlinkRed{0%,100%{opacity:1;box-shadow:0 0 0 2px rgba(255,38,38,.45),0 0 9px 2px rgba(255,38,38,.75)}50%{opacity:.18;box-shadow:0 0 0 2px rgba(255,38,38,.08)}}
 .ov-dot.ov-blink{animation:ovDotBlink 1.1s ease-in-out infinite}
 .ov-dot.ov-blink-red{animation:ovDotBlinkRed .9s ease-in-out infinite}
@@ -1126,8 +1128,8 @@ body.dash-wide .main{max-width:none}
 .ov-cell-act{position:absolute;top:.16rem;right:.16rem;display:flex;gap:.1rem;opacity:0;transition:opacity .15s;z-index:2}
 .ov-cell:hover .ov-cell-act,.ov-cell:focus-within .ov-cell-act{opacity:1}
 .ov-cell-act button{width:1.1rem;height:1.1rem;border-radius:.28rem;border:1px solid rgba(255,255,255,.24);background:rgba(8,40,60,.78);color:#d2eaf6;font-size:.7rem;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .16s cubic-bezier(.34,1.56,.64,1),background .15s}
-.ov-cell-act button:hover{background:rgba(34,211,238,.3);color:#fff}
-.ov-cell-act button.ov-del:hover{background:rgba(255,107,107,.38)}
+.ov-cell-act button:hover{background:rgba(0,229,255,.3);color:#fff}
+.ov-cell-act button.ov-del:hover{background:rgba(255,98,112,.38)}
 .ov-cell-act button:active{transform:scale(.8)}
 .ov-st-list{display:flex;flex-direction:column;gap:.4rem;margin:.45rem 0}
 .ov-st-row{display:flex;align-items:center;gap:.5rem;background:var(--card-2);border:1px solid var(--line);border-radius:.45rem;padding:.4rem .55rem}
@@ -1138,7 +1140,7 @@ body.dash-wide .main{max-width:none}
 .ov-st-row .ov-st-act button{min-width:2rem;height:2rem;border-radius:.4rem;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:.78rem;cursor:pointer;padding:0 .35rem;transition:transform .16s cubic-bezier(.34,1.56,.64,1),border-color .15s}
 .ov-st-row .ov-st-act button:hover{border-color:var(--blue);color:var(--text)}
 .ov-st-row .ov-st-act button:active{transform:scale(.85)}
-.ov-st-row .ov-st-act button.danger:hover{border-color:#ff6b6b;color:#ff6b6b}
+.ov-st-row .ov-st-act button.danger:hover{border-color:#ff6270;color:#ff6270}
 .ov-st-form{display:flex;flex-direction:column;gap:.55rem;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line)}
 .ov-st-form label{display:flex;flex-direction:column;gap:.22rem;font-size:.75rem;color:var(--text-3)}
 .ov-st-form input{font-size:.85rem;color:var(--text);background:var(--card-2);border:1px solid var(--line);border-radius:.4rem;padding:.45rem .6rem;outline:none}
@@ -1149,6 +1151,142 @@ body.dash-wide .main{max-width:none}
 .ov-swatches button.on{border-color:var(--text);box-shadow:0 0 0 2px var(--card)}
 .ov-st-btns{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.35rem}
 @media (max-width:640px){ .ov-cell-act{opacity:1} .ov-cell-act button{width:1.4rem;height:1.4rem} }
+/* ===== 侧栏 / 顶栏配色：与主页场景彻底解耦，任何页面下都不随主页内容变色 =====
+   样式对齐参考看板「SMT设备停机监控看板」：圆角胶囊导航 + active 淡底高亮 + 渐变 logo + 简洁顶栏。
+   配色组 1（默认）：深蓝大屏；配色组 2（data-skin="light"）：浅色白底 · 柔蓝主色。 */
+html .topbar{background:#052d5e !important;border-bottom-color:#145fa8 !important}
+html .drawer{background:#052d5e !important;border-right-color:#145fa8 !important}
+html .drawer-foot{border-top-color:#145fa8 !important}
+html .brand-name,html .topbar-title h1{color:#eaf7ff !important}
+html .brand-sub,html .topbar-title p,html .nav-sec{color:#8fc6f0 !important}
+html .nav-item{color:#b5dcf8 !important;border-radius:.65rem !important}
+html .nav-item:hover{background:rgba(91,140,255,.10) !important;color:#eaf6ff !important}
+html .nav-item.active{background:rgba(91,140,255,.20) !important;color:#bcd0ff !important;font-weight:600 !important}
+html .nav-item.active::before{display:none !important}
+html .nav-item.active svg{stroke:#a3c0ff !important}
+html .icon-btn{color:#b5dcf8 !important}
+html .icon-btn:hover{background:rgba(91,140,255,.12) !important;color:#bcd0ff !important}
+html .sel-mini{background:rgba(91,140,255,.14) !important;color:#eaf6ff !important;border-color:#227fd0 !important}
+html .sync-pill{background:#063d3a !important;color:#35f0a0 !important;border-color:#227fd0 !important}
+html .brand-logo{background:linear-gradient(135deg,#5b8cff,#a886ff) !important;box-shadow:0 4px 12px rgba(91,140,255,.35) !important}
+/* 侧栏 / 顶栏配色组 2：浅色白底 · 柔蓝主色（对齐参考看板「明色白底」主题，只改侧栏与顶栏） */
+html[data-skin="light"] .topbar{background:#ffffff !important;border-bottom-color:#dfe6f2 !important}
+html[data-skin="light"] .drawer{background:#ffffff !important;border-right-color:#dfe6f2 !important;box-shadow:4px 0 28px rgba(22,34,60,.08) !important}
+html[data-skin="light"] .drawer-foot{border-top-color:#dfe6f2 !important}
+html[data-skin="light"] .brand-name,html[data-skin="light"] .topbar-title h1{color:#16223c !important}
+html[data-skin="light"] .brand-sub,html[data-skin="light"] .topbar-title p,html[data-skin="light"] .nav-sec{color:#5b6b8a !important}
+html[data-skin="light"] .nav-item{color:#43536f !important}
+html[data-skin="light"] .nav-item:hover{background:#eef2f9 !important;color:#1f4aa8 !important}
+html[data-skin="light"] .nav-item.active{background:#eaf1fd !important;color:#1f4aa8 !important;font-weight:600 !important}
+html[data-skin="light"] .nav-item.active svg{stroke:#2f63d6 !important}
+html[data-skin="light"] .icon-btn{color:#43536f !important}
+html[data-skin="light"] .icon-btn:hover{background:#eef2f9 !important;color:#1f4aa8 !important}
+html[data-skin="light"] .sel-mini{background:#eef2f9 !important;color:#16223c !important;border-color:#dfe6f2 !important}
+html[data-skin="light"] .sync-pill{background:#e3f4ee !important;color:#0f7a5a !important;border-color:#c6e8dc !important}
+html[data-skin="light"] .brand-logo{background:linear-gradient(135deg,#2f63d6,#6b4fc4) !important;box-shadow:0 4px 12px rgba(47,99,214,.28) !important}
+/* ===== 074 + 093 版式大屏（.gate-screen，仅三页切到「大屏版」时渲染；侧栏不受影响） ===== */
+.gate-screen{
+  --font-num:"Consolas","Menlo",monospace;
+  --g0:#02366d;--g1:#043e7a;--g2:#0a4d92;--g3:#176bc0;--g4:#5ba0e0;--g5:#b5dcf8;
+  --g-cyan:#00e5ff;--g-green:#35f0a0;--g-red:#ff6270;--g-yellow:#ffd93d;--g-purple:#7fb2f0;--g-blue:#29b6ff;
+  --g-line:rgba(40,160,255,.42);--g-ink:#eaf6ff;--g-sub:#8fc6f0;
+  padding:14px;color:var(--g-ink);
+  background-color:#02366d;
+  background-image:linear-gradient(rgba(70,170,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,170,255,.07) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% -8%,#075aa8 0%,#02366d 72%);
+  background-size:28px 28px,28px 28px,100% 100%;
+  box-shadow:inset 0 0 60px rgba(0,140,255,.12);
+}
+.gate-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;
+  background:linear-gradient(90deg,rgba(0,190,255,.18),rgba(3,58,116,.35) 60%,rgba(3,58,116,.15));
+  border:1px solid var(--g-line);border-left:3px solid var(--g-cyan);position:relative}
+.gate-top::before,.gate-top::after{content:"";position:absolute;top:-1px;bottom:-1px;width:14px;
+  background:linear-gradient(135deg,transparent 50%,rgba(0,229,255,.7) 50%)}
+.gate-top::before{left:-1px;transform:scaleX(-1)}
+.gate-top::after{right:-1px}
+.gate-title{font-size:1.15rem;font-weight:800;letter-spacing:.1em;color:#fff;text-shadow:0 0 12px rgba(0,229,255,.45)}
+.gate-sub{font-size:var(--fs-ui);color:var(--g-sub);margin-left:6px}
+.gate-sp{flex:1}
+.gate-vsw{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--g-line);
+  background:rgba(2,45,94,.8);border-radius:6px}
+.gate-vsw button{border:0;background:none;color:var(--g-sub);font-size:var(--fs-ui);font-weight:700;
+  padding:.32rem .7rem;border-radius:4px;cursor:pointer;transition:.18s}
+.gate-vsw button.on{background:linear-gradient(135deg,#00e5ff,#0090d6);color:#022e63;box-shadow:0 0 10px rgba(0,229,255,.45)}
+.gate-vsw button:hover:not(.on){color:#fff}
+/* 093 顶部状态灯矩阵 */
+.gate-lamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.gate-lamp{position:relative;padding:11px 13px 12px;border-radius:8px;border:1px solid var(--g-line);
+  background:linear-gradient(180deg,rgba(60,180,255,.10),rgba(3,48,100,.10) 52%),rgba(3,58,116,.72);
+  box-shadow:0 2px 14px rgba(0,20,60,.35),inset 0 0 22px rgba(0,150,255,.06);overflow:hidden;
+  --lc:var(--g-cyan)}
+.gate-lamp::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--lc)}
+.gate-lamp .lt{display:flex;align-items:center;gap:8px}
+.gate-lamp .led{width:10px;height:10px;border-radius:50%;background:var(--lc);flex:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 24%,transparent),0 0 12px var(--lc)}
+.gate-lamp .led.blink{animation:gateBlink 1.4s ease-in-out infinite}
+@keyframes gateBlink{0%,100%{opacity:1}50%{opacity:.3}}
+.gate-lamp .lttl{font-size:var(--fs-ui);color:var(--g-sub);font-weight:600}
+.gate-lamp .lval{font-family:var(--font-num,"Consolas",monospace);font-size:1.85rem;font-weight:800;line-height:1.25;
+  color:var(--lc);text-shadow:0 0 16px color-mix(in srgb,var(--lc) 55%,transparent)}
+.gate-lamp .lfoot{font-size:var(--fs-ui);color:var(--g-sub)}
+/* 074 面板：切角发光描边 + 标题小三角 */
+.gate-grid{display:grid;gap:12px}
+.gate-grid.g2{grid-template-columns:1fr 1fr}
+.gate-grid.g3{grid-template-columns:1.1fr 1fr 1fr}
+.gate-panel{border:1px solid var(--g-line);background:rgba(3,58,116,.72);
+  box-shadow:0 2px 14px rgba(0,20,60,.35),inset 0 0 22px rgba(0,150,255,.06);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.gate-ph{display:flex;align-items:center;gap:7px;padding:7px 12px;font-size:var(--fs-ui);font-weight:800;letter-spacing:.05em;
+  color:#eaf6ff;background:linear-gradient(90deg,rgba(0,190,255,.22),rgba(0,190,255,0) 72%);
+  border-bottom:1px solid rgba(40,160,255,.34);position:relative}
+.gate-ph::before{content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%) rotate(45deg);
+  width:5px;height:5px;background:#00e5ff;box-shadow:0 0 7px #00e5ff}
+.gate-pb{padding:10px 12px}
+/* 074 环形仪表 */
+.gate-ring-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.gate-ring{position:relative;width:148px;height:148px;flex:none}
+.gate-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gate-ring .rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gate-ring .rv{font-family:var(--font-num,"Consolas",monospace);font-size:1.6rem;font-weight:800;color:var(--g-cyan);text-shadow:0 0 14px rgba(0,229,255,.55);line-height:1}
+.gate-ring .rl{font-size:var(--fs-ui);color:var(--g-sub);margin-top:4px}
+.gate-leg{flex:1;min-width:9rem;display:grid;gap:7px}
+.gate-leg-row{display:flex;align-items:center;gap:8px;font-size:var(--fs-ui);color:var(--g-sub)}
+.gate-leg-row i{width:9px;height:9px;border-radius:3px;background:var(--lc);flex:none}
+.gate-leg-row b{margin-left:auto;font-family:var(--font-num,"Consolas",monospace);color:var(--g-ink);font-size:.9rem}
+/* 074 工位点阵 */
+.gate-dot-lines{display:grid;gap:6px;max-height:32rem;overflow:auto}
+.gate-dot-line{display:grid;grid-template-columns:3.6rem 1fr auto;align-items:center;gap:8px}
+.gate-dot-ln{font-size:var(--fs-ui);font-weight:700;color:var(--g-ink);font-family:var(--font-num,"Consolas",monospace)}
+.gate-dot-ln em{font-style:normal;font-size:var(--fs-ui);margin-left:4px}
+.gate-dot-cells{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.gate-dot{position:relative;min-width:0;padding:4px 2px 3px;border-radius:5px;text-align:center;
+  border:1px solid rgba(40,160,255,.30);background:rgba(6,72,140,.55);--lc:var(--g-green)}
+.gate-dot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lc);box-shadow:0 0 8px var(--lc)}
+.gate-dot .d{width:8px;height:8px;border-radius:50%;background:var(--lc);margin:4px auto 3px;box-shadow:0 0 8px var(--lc)}
+.gate-dot .t{font-size:var(--fs-ui);color:var(--g-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gate-dot.abn{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 20%,rgba(6,72,140,.6))}
+.gate-dot.abn .d{animation:gateBlink 1.4s ease-in-out infinite}
+.gate-dot-st{font-size:var(--fs-ui);font-weight:700;white-space:nowrap}
+/* 074 / 093 密集柱状 */
+.gate-bars{display:flex;align-items:flex-end;gap:6px;height:11rem;padding:8px 4px 0;overflow-x:auto}
+.gate-bar{flex:1 0 0;min-width:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;
+  --lc:var(--g-cyan)}
+.gate-bar .bv{font-family:var(--font-num,"Consolas",monospace);font-size:var(--fs-ui);color:var(--g-ink);margin-bottom:3px;white-space:nowrap}
+.gate-bar .bi{width:100%;max-width:30px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--lc),color-mix(in srgb,var(--lc) 35%,transparent));
+  box-shadow:0 0 10px color-mix(in srgb,var(--lc) 45%,transparent);min-height:2px}
+.gate-bar .bl{font-size:var(--fs-ui);color:var(--g-sub);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gate-empty{text-align:center;color:var(--g-sub);padding:1.5rem 0;font-size:var(--fs-ui)}
+.gate-note{font-size:var(--fs-ui);color:var(--g-sub);margin-top:6px}
+/* 093 翻牌数字卡矩阵（炉温 / 车间站位） */
+.gate-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:8px}
+.gate-card{border:1px solid var(--g-line);background:rgba(6,72,140,.55);padding:8px 10px;border-radius:6px;position:relative;overflow:hidden;--lc:var(--g-green)}
+.gate-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--lc)}
+.gate-card .ch{display:flex;align-items:center;gap:6px;font-size:var(--fs-ui);font-weight:700;color:var(--g-ink)}
+.gate-card .ch i{width:7px;height:7px;border-radius:50%;background:var(--lc);box-shadow:0 0 8px var(--lc);flex:none}
+.gate-card .cb{font-size:var(--fs-ui);color:var(--g-sub);margin-top:4px}
+.gate-card .cb b{color:var(--lc)}
+@media(max-width:900px){.gate-lamps{grid-template-columns:repeat(3,1fr)}.gate-grid.g2,.gate-grid.g3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gate-lamp .led.blink,.gate-dot.abn .d{animation:none}}
 </style>
 <style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
 <body data-page-node-id="7OvWz4jh4Gerpadk5BOcI2" style="position: relative;">
@@ -1189,7 +1327,7 @@ body.dash-wide .main{max-width:none}
       </select>
     </div>
   </header>
-  <main class="main" id="main" data-page-node-id="H5skLb0KervmVwGLavwhr5" style=""><div class="dt-screen"><div class="dt-topbar"><div class="dt-title">SMT 工艺数据监控</div><div class="dt-sub">本月 · 11月</div><div class="dt-spacer"></div><div class="datebar"><button type="button" class="dbtn" data-core-step="-1" title="上一期"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button><select class="dinput dselect" id="corePick" aria-label="选择哪个月"><option value="2026-11" selected="">2026年11月</option></select><button type="button" class="dbtn" data-core-step="1" title="下一期"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button></div><div class="tabs"><button class="tab" data-core-period="day">日</button><button class="tab" data-core-period="week">周</button><button class="tab on" data-core-period="month">月</button></div></div><div class="dt-grid"><div class="dt-col"><div class="dt-panel"><div class="dt-ph">数据总览<span class="sp"></span><span class="sm">11月</span></div><div class="dt-stat"><div class="num">1<span class="unit"> / 3</span></div><div class="lbl">达标指标<br><span class="delta up">环比 +1</span></div></div><div class="dt-stat"><div class="num">0<span class="unit"> / 3</span></div><div class="lbl">未达标指标<br><span class="delta ">环比 0</span></div></div><div class="dt-div"></div><div class="dt-sec">异常指标名单</div><div class="dt-chart-tip">暂无异常指标</div></div><div class="dt-panel"><div class="dt-ph">核心指标</div><div class="dt-kpi-row"><div class="card kpi good"><div class="k-label"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"></path><path d="M3 21h18"></path></svg><span>FPY</span></div><div class="k-val">99.83<small>%</small></div><div class="k-foot"><span class="k-delta flat" title="较上月">—</span><span class="chip green">达标</span></div><div class="k-foot"><span class="k-delta flat">目标 98.50%</span></div><svg class="k-spark" viewBox="0 0 100 34" style="stroke:var(--blue)"><path d="M0.0 3.0L7.7 3.0L15.4 3.0L23.1 3.0L30.8 3.0L38.5 3.0L46.2 3.0L53.8 3.0L61.5 3.1L69.2 31.0L76.9 3.5L84.6 3.1L92.3 3.1L100.0 3.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="card kpi "><div class="k-label"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9.5v4M12 17h.01"></path></svg><span>漏失率</span></div><div class="k-val">—<small>%</small></div><div class="k-foot"><span class="k-delta flat" title="较上月">—</span><span class="chip gray">—</span></div><div class="k-foot"><span class="k-delta flat">目标 0.60%</span></div></div><div class="card kpi "><div class="k-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2"></path></svg><span>SPI直通率</span></div><div class="k-val">—<small>%</small></div><div class="k-foot"><span class="k-delta flat" title="较上月">—</span><span class="chip gray">—</span></div><div class="k-foot"><span class="k-delta flat">目标 98.00%</span></div></div><div class="card kpi"><div class="k-label"><svg viewBox="0 0 24 24"><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"></path><path d="M3.3 7 12 12l8.7-5M12 22V12"></path></svg><span>物料统计</span></div><div class="k-val">0<small>起</small></div><div class="k-foot"><span class="k-delta" style="color:var(--text-3)" title="较上月">0 起</span><span class="chip gray">停线合计 0 min</span></div><div class="k-foot"><span class="k-delta flat">涉及料号 0</span></div><svg class="k-spark" viewBox="0 0 100 34" style="stroke:var(--blue)"><path d="M0.0 17.0L7.7 17.0L15.4 17.0L23.1 17.0L30.8 17.0L38.5 17.0L46.2 17.0L53.8 17.0L61.5 17.0L69.2 17.0L76.9 17.0L84.6 17.0L92.3 17.0L100.0 17.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div></div></div><div class="dt-col"><div class="dt-panel"><div class="dt-ph">达标分析</div><div class="dt-ring-wrap"><svg viewBox="0 0 112 112" style="width:6.4rem;height:6.4rem;display:block;margin:0 auto"><circle cx="56" cy="56" r="42" fill="none" stroke="#2d6f91" stroke-width="11"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#4ade80" stroke-width="11" stroke-dasharray="87.96 175.93" stroke-dashoffset="0.00" transform="rotate(-90 56 56)"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#ffd166" stroke-width="11" stroke-dasharray="175.93 87.96" stroke-dashoffset="-87.96" transform="rotate(-90 56 56)"></circle><text x="56" y="58" text-anchor="middle" style="fill:#eaf7ff;font-size:20px;font-weight:800">33%</text><text x="56" y="74" text-anchor="middle" style="fill:#93b8d0;font-size:var(--fs-ui)">达标率</text></svg><div class="cap">实时</div><div class="dt-legend"><span><i style="background:#4ade80"></i>达标 1</span><span><i style="background:#ff6b6b"></i>未达标 0</span><span><i style="background:#ffd166"></i>观察 2</span></div></div><div class="dt-ring-wrap"><svg viewBox="0 0 112 112" style="width:6.4rem;height:6.4rem;display:block;margin:0 auto"><circle cx="56" cy="56" r="42" fill="none" stroke="#2d6f91" stroke-width="11"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#4ade80" stroke-width="11" stroke-dasharray="87.96 175.93" stroke-dashoffset="0.00" transform="rotate(-90 56 56)"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#ffd166" stroke-width="11" stroke-dasharray="175.93 87.96" stroke-dashoffset="-87.96" transform="rotate(-90 56 56)"></circle><text x="56" y="58" text-anchor="middle" style="fill:#eaf7ff;font-size:20px;font-weight:800">33%</text><text x="56" y="74" text-anchor="middle" style="fill:#93b8d0;font-size:var(--fs-ui)">达标率</text></svg><div class="cap">本周</div><div class="dt-legend"><span><i style="background:#4ade80"></i>达标 1</span><span><i style="background:#ff6b6b"></i>未达标 0</span><span><i style="background:#ffd166"></i>观察 2</span></div></div><div class="dt-ring-wrap"><svg viewBox="0 0 112 112" style="width:6.4rem;height:6.4rem;display:block;margin:0 auto"><circle cx="56" cy="56" r="42" fill="none" stroke="#2d6f91" stroke-width="11"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#4ade80" stroke-width="11" stroke-dasharray="87.96 175.93" stroke-dashoffset="0.00" transform="rotate(-90 56 56)"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#ffd166" stroke-width="11" stroke-dasharray="175.93 87.96" stroke-dashoffset="-87.96" transform="rotate(-90 56 56)"></circle><text x="56" y="58" text-anchor="middle" style="fill:#eaf7ff;font-size:20px;font-weight:800">33%</text><text x="56" y="74" text-anchor="middle" style="fill:#93b8d0;font-size:var(--fs-ui)">达标率</text></svg><div class="cap">本月</div><div class="dt-legend"><span><i style="background:#4ade80"></i>达标 1</span><span><i style="background:#ff6b6b"></i>未达标 0</span><span><i style="background:#ffd166"></i>观察 2</span></div></div></div></div><div class="dt-col"><div class="dt-panel"><div class="dt-ph">工艺概况<span class="sp"></span><span class="sm">FPY · 趋势</span></div><svg viewBox="0 0 640 200" style="width:100%;height:auto;display:block"><defs><linearGradient id="gczxzr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--blue);stop-opacity:.22"></stop><stop offset="100%" style="stop-color:var(--blue);stop-opacity:0"></stop></linearGradient></defs><line x1="42" y1="16.0" x2="626" y2="16.0" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="20.5" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">115.4</text><line x1="42" y1="68.7" x2="626" y2="68.7" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="73.2" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">83.5</text><line x1="42" y1="121.3" x2="626" y2="121.3" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="125.8" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">51.6</text><line x1="42" y1="174.0" x2="626" y2="174.0" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="178.5" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">19.7</text><line x1="42" y1="43.9" x2="626" y2="43.9" style="stroke:var(--amber);stroke-width:1.4;stroke-dasharray:5 4"></line><path d="M42.0 41.6L86.9 41.7L131.8 41.7L176.8 41.7L221.7 41.7L266.6 41.6L311.5 41.7L356.5 41.8L401.4 41.9L446.3 148.4L491.2 43.5L536.2 41.8L581.1 41.9L626.0 42.1L626.0 174L42.0 174Z" fill="url(#gczxzr)" stroke="none"></path><path d="M42.0 41.6L86.9 41.7L131.8 41.7L176.8 41.7L221.7 41.7L266.6 41.6L311.5 41.7L356.5 41.8L401.4 41.9L446.3 148.4L491.2 43.5L536.2 41.8L581.1 41.9L626.0 42.1" fill="none" style="stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="42.0" cy="41.6" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="86.9" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="131.8" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="176.8" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="221.7" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="266.6" cy="41.6" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="311.5" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="356.5" cy="41.8" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="401.4" cy="41.9" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="446.3" cy="148.4" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="491.2" cy="43.5" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="536.2" cy="41.8" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="581.1" cy="41.9" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="626.0" cy="42.1" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><text x="626.0" y="194" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">11/28</text><text x="536.2" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/26</text><text x="446.3" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/24</text><text x="356.5" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/22</text><text x="266.6" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/20</text><text x="176.8" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/18</text><text x="86.9" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/16</text></svg><div class="dt-chart-tip">日 · 11月 · 目标 98.50%</div></div><div class="dt-panel"><div class="dt-ph">指标状态</div><div class="dt-sec">柱形图分析</div><svg viewBox="0 0 640 150" style="width:100%;height:auto;display:block"><line x1="38" y1="18.0" x2="628" y2="18.0" style="stroke:#2b6482;stroke-width:1"></line><text x="32" y="22.0" text-anchor="end" style="fill:#93b8d0;font-size:var(--fs-ui)">112</text><line x1="38" y1="42.5" x2="628" y2="42.5" style="stroke:#2b6482;stroke-width:1"></line><text x="32" y="46.5" text-anchor="end" style="fill:#93b8d0;font-size:var(--fs-ui)">84</text><line x1="38" y1="67.0" x2="628" y2="67.0" style="stroke:#2b6482;stroke-width:1"></line><text x="32" y="71.0" text-anchor="end" style="fill:#93b8d0;font-size:var(--fs-ui)">56</text><line x1="38" y1="91.5" x2="628" y2="91.5" style="stroke:#2b6482;stroke-width:1"></line><text x="32" y="95.5" text-anchor="end" style="fill:#93b8d0;font-size:var(--fs-ui)">28</text><line x1="38" y1="116.0" x2="628" y2="116.0" style="stroke:#2b6482;stroke-width:1"></line><text x="32" y="120.0" text-anchor="end" style="fill:#93b8d0;font-size:var(--fs-ui)">0</text><rect x="96.8" y="28.5" width="30.0" height="87.5" rx="2" style="fill:#4ade80;opacity:.92"></rect><text x="111.8" y="23.5" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">99.83</text><text x="111.8" y="138" text-anchor="middle" style="fill:#bcd9e9;font-size:var(--fs-ui)">FPY</text><rect x="244.3" y="116.0" width="30.0" height="0.0" rx="2" style="fill:#ffd166;opacity:.92"></rect><text x="259.3" y="111.0" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">0</text><text x="259.3" y="138" text-anchor="middle" style="fill:#bcd9e9;font-size:var(--fs-ui)">漏失率</text><rect x="391.8" y="116.0" width="30.0" height="0.0" rx="2" style="fill:#ffd166;opacity:.92"></rect><text x="406.8" y="111.0" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">0</text><text x="406.8" y="138" text-anchor="middle" style="fill:#bcd9e9;font-size:var(--fs-ui)">SPI直通率</text><rect x="539.3" y="116.0" width="30.0" height="0.0" rx="2" style="fill:#22d3ee;opacity:.92"></rect><text x="554.3" y="111.0" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">0</text><text x="554.3" y="138" text-anchor="middle" style="fill:#bcd9e9;font-size:var(--fs-ui)">物料统计</text></svg><div class="dt-sec">折线图分析 · SPI直通率</div><div class="empty"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"></path></svg><div>暂无数据</div></div></div></div><div class="dt-col"><div class="dt-panel"><div class="dt-ph">监控详情<span class="sp"></span><button class="btn btn-sm" data-goto="kpi">查看全部</button></div><div class="dt-sec">最近录入</div><table class="dt-tbl dtbl"><thead><tr><th>按指标</th><th>日期</th><th>备注</th><th class="num">指标值</th></tr></thead><tbody><tr><td>FPY</td><td>2026-11-28<span class="demo-tag">示例</span></td><td>检测数 / 投入数 13510 · 不良数 <span title="不良总数 150 · 计入不良 49">49<span class="muted" style="font-weight:400">/150</span></span></td><td class="num ok">99.64%</td></tr><tr><td>FPY</td><td>2026-11-28<span class="demo-tag">示例</span></td><td>检测数 / 投入数 18335 · 不良数 <span title="不良总数 183 · 计入不良 65">65<span class="muted" style="font-weight:400">/183</span></span></td><td class="num ok">99.65%</td></tr></tbody></table></div><div class="dt-panel"><div class="dt-ph">今天要处理<span class="sp"></span><span class="cnt">2</span></div><div class="todo-list"><div class="todo-item over"><button class="tick" data-done="mwzrvfxw8uktda" aria-label="done"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></button><div class="todo-main"><div class="t">SMT 新进员工 · 印刷工序上岗培训</div><div class="m"><span class="chip">人员培训</span><span>逾期 2d</span><span>· 工艺科</span></div></div><button class="btn btn-sm" data-goto="task">打开</button></div><div class="todo-item"><button class="tick" data-done="mwzrvfxwju457b" aria-label="done"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></button><div class="todo-main"><div class="t">回流焊炉温曲线月度校验</div><div class="m"><span class="chip amber">设备状况</span><span>今天到期</span><span>· 设备科</span></div></div><button class="btn btn-sm" data-goto="task">打开</button></div></div><button class="btn btn-sm btn-primary btn-full" style="margin-top:.6rem" data-add="task">新建任务</button></div><div class="dt-panel"><div class="dt-ph">任务概览</div><div class="dt-stat"><div class="num">1<span class="unit">/ 5</span></div><div class="lbl">已完成</div></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem"><span class="chip">人员培训 · 2</span><span class="chip amber">设备状况 · 2</span></div></div></div></div><div class="demo-bar"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span class="grow">当前展示的是内置示例数据，不是真实生产数据，仅用于预览效果 · 56 条</span><button type="button" data-cleardemo="1">清空示例</button></div><div class="card" style="margin-top:.9rem;padding:.8rem .95rem"><div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap"><div class="ihead"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9.5v4M12 17h.01"></path></svg></div><div style="flex:1;min-width:9rem"><div style="font-size:var(--fs-ui);font-weight:800">不良报表 · 最新一天</div><div class="muted" style="font-size:var(--fs-ui)">2026-11-22 · 不良合计 191 / 计划投入 76,591</div></div><div style="text-align:right;line-height:1.15"><div style="font-size:1.3rem;font-weight:800">0.25<small>%</small></div><div class="muted" style="font-size:var(--fs-ui)">全期合计 0.56%</div></div><button class="btn btn-sm" data-goto="ref">打开</button></div></div></div></main>
+  <main class="main" id="main" data-page-node-id="H5skLb0KervmVwGLavwhr5" style=""><div class="dt-screen"><div class="dt-topbar"><div class="dt-title">SMT 工艺数据监控</div><div class="dt-sub">本月 · 11月</div><div class="dt-spacer"></div><div class="datebar"><button type="button" class="dbtn" data-core-step="-1" title="上一期"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button><select class="dinput dselect" id="corePick" aria-label="选择哪个月"><option value="2026-11" selected="">2026年11月</option></select><button type="button" class="dbtn" data-core-step="1" title="下一期"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button></div><div class="tabs"><button class="tab" data-core-period="day">日</button><button class="tab" data-core-period="week">周</button><button class="tab on" data-core-period="month">月</button></div></div><div class="dt-grid"><div class="dt-col"><div class="dt-panel"><div class="dt-ph">数据总览<span class="sp"></span><span class="sm">11月</span></div><div class="dt-stat"><div class="num">1<span class="unit"> / 3</span></div><div class="lbl">达标指标<br><span class="delta up">环比 +1</span></div></div><div class="dt-stat"><div class="num">0<span class="unit"> / 3</span></div><div class="lbl">未达标指标<br><span class="delta ">环比 0</span></div></div><div class="dt-div"></div><div class="dt-sec">异常指标名单</div><div class="dt-chart-tip">暂无异常指标</div></div><div class="dt-panel"><div class="dt-ph">核心指标</div><div class="dt-kpi-row"><div class="card kpi good"><div class="k-label"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"></path><path d="M3 21h18"></path></svg><span>FPY</span></div><div class="k-val">99.83<small>%</small></div><div class="k-foot"><span class="k-delta flat" title="较上月">—</span><span class="chip green">达标</span></div><div class="k-foot"><span class="k-delta flat">目标 98.50%</span></div><svg class="k-spark" viewBox="0 0 100 34" style="stroke:var(--blue)"><path d="M0.0 3.0L7.7 3.0L15.4 3.0L23.1 3.0L30.8 3.0L38.5 3.0L46.2 3.0L53.8 3.0L61.5 3.1L69.2 31.0L76.9 3.5L84.6 3.1L92.3 3.1L100.0 3.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="card kpi "><div class="k-label"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9.5v4M12 17h.01"></path></svg><span>漏失率</span></div><div class="k-val">—<small>%</small></div><div class="k-foot"><span class="k-delta flat" title="较上月">—</span><span class="chip gray">—</span></div><div class="k-foot"><span class="k-delta flat">目标 0.60%</span></div></div><div class="card kpi "><div class="k-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2"></path></svg><span>SPI直通率</span></div><div class="k-val">—<small>%</small></div><div class="k-foot"><span class="k-delta flat" title="较上月">—</span><span class="chip gray">—</span></div><div class="k-foot"><span class="k-delta flat">目标 98.00%</span></div></div><div class="card kpi"><div class="k-label"><svg viewBox="0 0 24 24"><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"></path><path d="M3.3 7 12 12l8.7-5M12 22V12"></path></svg><span>物料统计</span></div><div class="k-val">0<small>起</small></div><div class="k-foot"><span class="k-delta" style="color:var(--text-3)" title="较上月">0 起</span><span class="chip gray">停线合计 0 min</span></div><div class="k-foot"><span class="k-delta flat">涉及料号 0</span></div><svg class="k-spark" viewBox="0 0 100 34" style="stroke:var(--blue)"><path d="M0.0 17.0L7.7 17.0L15.4 17.0L23.1 17.0L30.8 17.0L38.5 17.0L46.2 17.0L53.8 17.0L61.5 17.0L69.2 17.0L76.9 17.0L84.6 17.0L92.3 17.0L100.0 17.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div></div></div><div class="dt-col"><div class="dt-panel"><div class="dt-ph">达标分析</div><div class="dt-ring-wrap"><svg viewBox="0 0 112 112" style="width:6.4rem;height:6.4rem;display:block;margin:0 auto"><circle cx="56" cy="56" r="42" fill="none" stroke="#176bc0" stroke-width="11"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#35f0a0" stroke-width="11" stroke-dasharray="87.96 175.93" stroke-dashoffset="0.00" transform="rotate(-90 56 56)"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#ffd93d" stroke-width="11" stroke-dasharray="175.93 87.96" stroke-dashoffset="-87.96" transform="rotate(-90 56 56)"></circle><text x="56" y="58" text-anchor="middle" style="fill:#eaf7ff;font-size:20px;font-weight:800">33%</text><text x="56" y="74" text-anchor="middle" style="fill:#8fc6f0;font-size:var(--fs-ui)">达标率</text></svg><div class="cap">实时</div><div class="dt-legend"><span><i style="background:#35f0a0"></i>达标 1</span><span><i style="background:#ff6270"></i>未达标 0</span><span><i style="background:#ffd93d"></i>观察 2</span></div></div><div class="dt-ring-wrap"><svg viewBox="0 0 112 112" style="width:6.4rem;height:6.4rem;display:block;margin:0 auto"><circle cx="56" cy="56" r="42" fill="none" stroke="#176bc0" stroke-width="11"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#35f0a0" stroke-width="11" stroke-dasharray="87.96 175.93" stroke-dashoffset="0.00" transform="rotate(-90 56 56)"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#ffd93d" stroke-width="11" stroke-dasharray="175.93 87.96" stroke-dashoffset="-87.96" transform="rotate(-90 56 56)"></circle><text x="56" y="58" text-anchor="middle" style="fill:#eaf7ff;font-size:20px;font-weight:800">33%</text><text x="56" y="74" text-anchor="middle" style="fill:#8fc6f0;font-size:var(--fs-ui)">达标率</text></svg><div class="cap">本周</div><div class="dt-legend"><span><i style="background:#35f0a0"></i>达标 1</span><span><i style="background:#ff6270"></i>未达标 0</span><span><i style="background:#ffd93d"></i>观察 2</span></div></div><div class="dt-ring-wrap"><svg viewBox="0 0 112 112" style="width:6.4rem;height:6.4rem;display:block;margin:0 auto"><circle cx="56" cy="56" r="42" fill="none" stroke="#176bc0" stroke-width="11"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#35f0a0" stroke-width="11" stroke-dasharray="87.96 175.93" stroke-dashoffset="0.00" transform="rotate(-90 56 56)"></circle><circle cx="56" cy="56" r="42" fill="none" stroke="#ffd93d" stroke-width="11" stroke-dasharray="175.93 87.96" stroke-dashoffset="-87.96" transform="rotate(-90 56 56)"></circle><text x="56" y="58" text-anchor="middle" style="fill:#eaf7ff;font-size:20px;font-weight:800">33%</text><text x="56" y="74" text-anchor="middle" style="fill:#8fc6f0;font-size:var(--fs-ui)">达标率</text></svg><div class="cap">本月</div><div class="dt-legend"><span><i style="background:#35f0a0"></i>达标 1</span><span><i style="background:#ff6270"></i>未达标 0</span><span><i style="background:#ffd93d"></i>观察 2</span></div></div></div></div><div class="dt-col"><div class="dt-panel"><div class="dt-ph">工艺概况<span class="sp"></span><span class="sm">FPY · 趋势</span></div><svg viewBox="0 0 640 200" style="width:100%;height:auto;display:block"><defs><linearGradient id="gczxzr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--blue);stop-opacity:.22"></stop><stop offset="100%" style="stop-color:var(--blue);stop-opacity:0"></stop></linearGradient></defs><line x1="42" y1="16.0" x2="626" y2="16.0" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="20.5" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">115.4</text><line x1="42" y1="68.7" x2="626" y2="68.7" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="73.2" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">83.5</text><line x1="42" y1="121.3" x2="626" y2="121.3" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="125.8" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">51.6</text><line x1="42" y1="174.0" x2="626" y2="174.0" style="stroke:var(--line-2);stroke-width:1"></line><text x="36" y="178.5" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">19.7</text><line x1="42" y1="43.9" x2="626" y2="43.9" style="stroke:var(--amber);stroke-width:1.4;stroke-dasharray:5 4"></line><path d="M42.0 41.6L86.9 41.7L131.8 41.7L176.8 41.7L221.7 41.7L266.6 41.6L311.5 41.7L356.5 41.8L401.4 41.9L446.3 148.4L491.2 43.5L536.2 41.8L581.1 41.9L626.0 42.1L626.0 174L42.0 174Z" fill="url(#gczxzr)" stroke="none"></path><path d="M42.0 41.6L86.9 41.7L131.8 41.7L176.8 41.7L221.7 41.7L266.6 41.6L311.5 41.7L356.5 41.8L401.4 41.9L446.3 148.4L491.2 43.5L536.2 41.8L581.1 41.9L626.0 42.1" fill="none" style="stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="42.0" cy="41.6" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="86.9" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="131.8" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="176.8" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="221.7" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="266.6" cy="41.6" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="311.5" cy="41.7" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="356.5" cy="41.8" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="401.4" cy="41.9" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="446.3" cy="148.4" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="491.2" cy="43.5" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="536.2" cy="41.8" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="581.1" cy="41.9" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><circle cx="626.0" cy="42.1" r="3.2" style="fill:var(--card);stroke:var(--blue);stroke-width:2.2"></circle><text x="626.0" y="194" text-anchor="end" style="fill:var(--text-3);font-size:var(--fs-ui)">11/28</text><text x="536.2" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/26</text><text x="446.3" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/24</text><text x="356.5" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/22</text><text x="266.6" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/20</text><text x="176.8" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/18</text><text x="86.9" y="194" text-anchor="middle" style="fill:var(--text-3);font-size:var(--fs-ui)">11/16</text></svg><div class="dt-chart-tip">日 · 11月 · 目标 98.50%</div></div><div class="dt-panel"><div class="dt-ph">指标状态</div><div class="dt-sec">柱形图分析</div><svg viewBox="0 0 640 150" style="width:100%;height:auto;display:block"><line x1="38" y1="18.0" x2="628" y2="18.0" style="stroke:#145fa8;stroke-width:1"></line><text x="32" y="22.0" text-anchor="end" style="fill:#8fc6f0;font-size:var(--fs-ui)">112</text><line x1="38" y1="42.5" x2="628" y2="42.5" style="stroke:#145fa8;stroke-width:1"></line><text x="32" y="46.5" text-anchor="end" style="fill:#8fc6f0;font-size:var(--fs-ui)">84</text><line x1="38" y1="67.0" x2="628" y2="67.0" style="stroke:#145fa8;stroke-width:1"></line><text x="32" y="71.0" text-anchor="end" style="fill:#8fc6f0;font-size:var(--fs-ui)">56</text><line x1="38" y1="91.5" x2="628" y2="91.5" style="stroke:#145fa8;stroke-width:1"></line><text x="32" y="95.5" text-anchor="end" style="fill:#8fc6f0;font-size:var(--fs-ui)">28</text><line x1="38" y1="116.0" x2="628" y2="116.0" style="stroke:#145fa8;stroke-width:1"></line><text x="32" y="120.0" text-anchor="end" style="fill:#8fc6f0;font-size:var(--fs-ui)">0</text><rect x="96.8" y="28.5" width="30.0" height="87.5" rx="2" style="fill:#35f0a0;opacity:.92"></rect><text x="111.8" y="23.5" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">99.83</text><text x="111.8" y="138" text-anchor="middle" style="fill:#b5dcf8;font-size:var(--fs-ui)">FPY</text><rect x="244.3" y="116.0" width="30.0" height="0.0" rx="2" style="fill:#ffd93d;opacity:.92"></rect><text x="259.3" y="111.0" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">0</text><text x="259.3" y="138" text-anchor="middle" style="fill:#b5dcf8;font-size:var(--fs-ui)">漏失率</text><rect x="391.8" y="116.0" width="30.0" height="0.0" rx="2" style="fill:#ffd93d;opacity:.92"></rect><text x="406.8" y="111.0" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">0</text><text x="406.8" y="138" text-anchor="middle" style="fill:#b5dcf8;font-size:var(--fs-ui)">SPI直通率</text><rect x="539.3" y="116.0" width="30.0" height="0.0" rx="2" style="fill:#00e5ff;opacity:.92"></rect><text x="554.3" y="111.0" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">0</text><text x="554.3" y="138" text-anchor="middle" style="fill:#b5dcf8;font-size:var(--fs-ui)">物料统计</text></svg><div class="dt-sec">折线图分析 · SPI直通率</div><div class="empty"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"></path></svg><div>暂无数据</div></div></div></div><div class="dt-col"><div class="dt-panel"><div class="dt-ph">监控详情<span class="sp"></span><button class="btn btn-sm" data-goto="kpi">查看全部</button></div><div class="dt-sec">最近录入</div><table class="dt-tbl dtbl"><thead><tr><th>按指标</th><th>日期</th><th>备注</th><th class="num">指标值</th></tr></thead><tbody><tr><td>FPY</td><td>2026-11-28<span class="demo-tag">示例</span></td><td>检测数 / 投入数 13510 · 不良数 <span title="不良总数 150 · 计入不良 49">49<span class="muted" style="font-weight:400">/150</span></span></td><td class="num ok">99.64%</td></tr><tr><td>FPY</td><td>2026-11-28<span class="demo-tag">示例</span></td><td>检测数 / 投入数 18335 · 不良数 <span title="不良总数 183 · 计入不良 65">65<span class="muted" style="font-weight:400">/183</span></span></td><td class="num ok">99.65%</td></tr></tbody></table></div><div class="dt-panel"><div class="dt-ph">今天要处理<span class="sp"></span><span class="cnt">2</span></div><div class="todo-list"><div class="todo-item over"><button class="tick" data-done="mwzrvfxw8uktda" aria-label="done"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></button><div class="todo-main"><div class="t">SMT 新进员工 · 印刷工序上岗培训</div><div class="m"><span class="chip">人员培训</span><span>逾期 2d</span><span>· 工艺科</span></div></div><button class="btn btn-sm" data-goto="task">打开</button></div><div class="todo-item"><button class="tick" data-done="mwzrvfxwju457b" aria-label="done"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></button><div class="todo-main"><div class="t">回流焊炉温曲线月度校验</div><div class="m"><span class="chip amber">设备状况</span><span>今天到期</span><span>· 设备科</span></div></div><button class="btn btn-sm" data-goto="task">打开</button></div></div><button class="btn btn-sm btn-primary btn-full" style="margin-top:.6rem" data-add="task">新建任务</button></div><div class="dt-panel"><div class="dt-ph">任务概览</div><div class="dt-stat"><div class="num">1<span class="unit">/ 5</span></div><div class="lbl">已完成</div></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem"><span class="chip">人员培训 · 2</span><span class="chip amber">设备状况 · 2</span></div></div></div></div><div class="demo-bar"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span class="grow">当前展示的是内置示例数据，不是真实生产数据，仅用于预览效果 · 56 条</span><button type="button" data-cleardemo="1">清空示例</button></div><div class="card" style="margin-top:.9rem;padding:.8rem .95rem"><div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap"><div class="ihead"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9.5v4M12 17h.01"></path></svg></div><div style="flex:1;min-width:9rem"><div style="font-size:var(--fs-ui);font-weight:800">不良报表 · 最新一天</div><div class="muted" style="font-size:var(--fs-ui)">2026-11-22 · 不良合计 191 / 计划投入 76,591</div></div><div style="text-align:right;line-height:1.15"><div style="font-size:1.3rem;font-weight:800">0.25<small>%</small></div><div class="muted" style="font-size:var(--fs-ui)">全期合计 0.56%</div></div><button class="btn btn-sm" data-goto="ref">打开</button></div></div></div></main>
 </div>
 
 <div class="modal" id="modal" data-page-node-id="CNCe98QjC0WkMFjWm2NHZK">
@@ -1275,8 +1413,8 @@ zh: {
   dueDate:'截止日期', priority:'优先级', status:'状态', overdueTag:'逾期',
   all:'全部', doing_tag:'进行中', finish:'完成', reopen:'撤销完成',
   lang:'语言', appearance:'外观（明/护/暗）', fontSize:'字体大小',
-  skinTitle:'外观主题', skinDesc:'仅换配色不改布局；大屏侧栏跟随主题，内容区保持青蓝',
-  skin1:'主题1 · 柔蓝', skin2:'主题2 · ngx紫蓝',
+  skinTitle:'外观主题', skinDesc:'仅换配色不改布局；侧栏与顶栏可切换深蓝 / ngx紫蓝 / 浅色白底，内容区配色不变',
+  skin1:'主题1 · 柔蓝', skin2:'主题2 · ngx紫蓝', skin3:'主题3 · 浅色白底',
   fontType:'字体类型', fontTypeDesc:'全站统一使用雅黑，字号只保留「正文」与「标题/强调」两档',
   fontSystem:'系统', fontYahei:'雅黑', fontSong:'宋体', fontMono:'等宽',
   accent:'主题色', accentDesc:'按钮、图表、导航会一起换色；深色主题下自动调亮',
@@ -1622,6 +1760,9 @@ zh: {
   nextRefresh:'下次自动刷新', refreshHint:'导入或写入新数据后点一下，重新读一遍本地数据并重算全部指标',
   autoRefreshHint:'每天 {t} 自动刷新 4 次（间隔 6 小时）', autoRefreshed:'已自动刷新',
   autoAfterEdit:'刚才在编辑，已补刷一次',
+  dtPlainVer:'纯色版', dtGateVer:'大屏版', dtObserve:'观察指标', dtNoData:'暂无数据',
+  dtRate:'达标率', dtOpenLine:'开线线体', dtAchieve:'达标分析', dtCore:'核心指标',
+  flHeadSub:'车间布局 · 线体 / 工站 / 设备状态', flAllOk:'全部线体正常',
 },
 en: {
   appName:'SMT Workspace', appSub:'Process Eng. · SMT',
@@ -1694,8 +1835,8 @@ en: {
   dueDate:'Due date', priority:'Priority', status:'Status', overdueTag:'Overdue',
   all:'All', doing_tag:'In progress', finish:'Complete', reopen:'Reopen',
   lang:'Language', appearance:'Appearance (light/eye/dark)', fontSize:'Font size',
-  skinTitle:'Appearance theme', skinDesc:'Colors only, layout unchanged; big-screen sidebar follows theme, content stays cyan-blue',
-  skin1:'Theme 1 · Soft blue', skin2:'Theme 2 · ngx purple',
+  skinTitle:'Appearance theme', skinDesc:'Colors only, layout unchanged; sidebar & topbar switch deep blue / ngx purple / light white, content colors unchanged',
+  skin1:'Theme 1 · Soft blue', skin2:'Theme 2 · ngx purple', skin3:'Theme 3 · Light white',
   fontType:'Font family', fontTypeDesc:'YaHei across the whole app; only two font sizes — body and heading/emphasis',
   fontSystem:'System', fontYahei:'YaHei', fontSong:'Serif', fontMono:'Mono',
   accent:'Accent colour', accentDesc:'Buttons, charts and nav change together; auto-brightened in dark mode',
@@ -2042,6 +2183,9 @@ en: {
   nextRefresh:'Next auto refresh', refreshHint:'After new data is added, click to reload local data and recalculate all metrics',
   autoRefreshHint:'Auto refresh 4 times a day at {t} (every 6 hours)', autoRefreshed:'Auto refreshed',
   autoAfterEdit:'You were editing — caught up now',
+  dtPlainVer:'Solid', dtGateVer:'Big Screen', dtObserve:'Watch', dtNoData:'No data',
+  dtRate:'Compliance', dtOpenLine:'Open Lines', dtAchieve:'Compliance', dtCore:'Core KPIs',
+  flHeadSub:'Floor layout · lines / stations / equipment', flAllOk:'All lines normal',
 },
 vi: {
   appName:'Bảng làm việc SMT', appSub:'Bộ phận kỹ thuật · SMT',
@@ -2114,8 +2258,8 @@ vi: {
   dueDate:'Hạn', priority:'Ưu tiên', status:'Trạng thái', overdueTag:'Quá hạn',
   all:'Tất cả', doing_tag:'Đang làm', finish:'Hoàn thành', reopen:'Mở lại',
   lang:'Ngôn ngữ', appearance:'Giao diện (sáng/đêm)', fontSize:'Cỡ chữ',
-  skinTitle:'Chủ đề giao diện', skinDesc:'Chỉ đổi màu, không đổi bố cục; thanh bên màn hình lớn theo chủ đề, nội dung giữ xanh dương',
-  skin1:'Chủ đề 1 · Xanh nhạt', skin2:'Chủ đề 2 · ngx tím xanh',
+  skinTitle:'Chủ đề giao diện', skinDesc:'Chỉ đổi màu, không đổi bố cục; thanh bên & thanh trên đổi xanh đậm / ngx tím xanh / nền trắng, nội dung giữ nguyên',
+  skin1:'Chủ đề 1 · Xanh nhạt', skin2:'Chủ đề 2 · ngx tím xanh', skin3:'Chủ đề 3 · Nền trắng',
   fontType:'Kiểu chữ', fontTypeDesc:'Toàn bộ dùng YaHei; chỉ còn hai cỡ chữ — nội dung và tiêu đề/nhấn mạnh',
   fontSystem:'Hệ thống', fontYahei:'YaHei', fontSong:'Serif', fontMono:'Mono',
   accent:'Màu chủ đạo', accentDesc:'Nút, biểu đồ, thanh điều hướng đổi màu theo; chế độ tối tự làm sáng',
@@ -2461,6 +2605,9 @@ vi: {
   nextRefresh:'Làm mới tự động tiếp', refreshHint:'Sau khi có dữ liệu mới, bấm để đọc lại dữ liệu cục bộ và tính lại toàn bộ chỉ số',
   autoRefreshHint:'Tự động làm mới 4 lần/ngày lúc {t} (cách 6 giờ)', autoRefreshed:'Đã tự động làm mới',
   autoAfterEdit:'Vừa nãy đang sửa — đã làm mới bù',
+  dtPlainVer:'Màu đơn', dtGateVer:'Màn hình lớn', dtObserve:'Theo dõi', dtNoData:'Chưa có dữ liệu',
+  dtRate:'Tỷ lệ đạt', dtOpenLine:'Số chuyền chạy', dtAchieve:'Phân tích đạt', dtCore:'Chỉ số chính',
+  flHeadSub:'Sơ đồ xưởng · chuyền / trạm / thiết bị', flAllOk:'Tất cả chuyền bình thường',
 }
 };
 
@@ -2544,7 +2691,7 @@ function normTaskRemind(r){
   return o;
 }
 /* 自动炉温监控 · 站位模板：全部线体共用一套检测列，可增加 / 左右移动 / 删除 */
-var OV_ST_PALETTE = ['#4ade80','#ff2626','#fb923c','#ff6b6b','#ffd166','#22d3ee','#38bdf8','#f472b6','#94a3b8','#facc15'];
+var OV_ST_PALETTE = ['#35f0a0','#ff2626','#fb923c','#ff6270','#ffd93d','#00e5ff','#38bdf8','#f472b6','#94a3b8','#facc15'];
 function defaultOvenStations(){
   return [
     {id:'run',   k:'ovSRun',   zh:'运行中',   en:'Running',         vi:'Đang chạy',          color:'#4ade80'},
@@ -2552,7 +2699,7 @@ function defaultOvenStations(){
     {id:'pwi',   k:'ovSPwi',   zh:'PWI异常',  en:'PWI alarm',       vi:'Lỗi PWI',            color:'#fb923c'},
     {id:'temp',  k:'ovSTemp',  zh:'炉温异常', en:'Oven temp alarm', vi:'Lỗi nhiệt lò',       color:'#ff6b6b'},
     {id:'speed', k:'ovSSpeed', zh:'链速异常', en:'Belt speed alarm',vi:'Lỗi tốc độ băng',    color:'#ffd166'},
-    {id:'other', k:'ovSOther', zh:'其他',     en:'Other',           vi:'Khác',               color:'#22d3ee'}
+    {id:'other', k:'ovSOther', zh:'其他',     en:'Other',           vi:'Khác',               color:'#00e5ff'}
   ];
 }
 function normOvenStations(arr){
@@ -2757,7 +2904,7 @@ var DB = { metrics:[], tasks:[], ref:[], refSeeded:false, refVer:0, refIsn:null,
   docPcbaSeeded:false, docPcbaVer:0,  /* PCBA 三级文件内置清单灌库标记 */
   docIpcSeeded:false, docIpcVer:0,    /* IPC 标准文件内置清单灌库标记 */
   settings:normSettings(), seeded:false, ver:DB_VER };
-var state = { page:'dashboard', period:{fpy:'day',miss:'day',spi:'day',mat:'day'},
+var state = { page:'dashboard', screenVer:'plain', period:{fpy:'day',miss:'day',spi:'day',mat:'day'},
   mdate:{},             /* 各指标页自己的锚点日期：空 = 今天；日/周/月三期都从它推导 */
   mtab:{fpy:'ov',miss:'ov',spi:'ov',mat:'ov'}, refPeriod:'day', corePeriod:'month',
   coreDate:'',          /* 核心指标的锚点日期：空 = 今天；日/周/月三期都从它推导 */
@@ -4411,7 +4558,7 @@ function svgRing(parts, opt){
     var frac = Math.min(1, v / 100);
     var dash = (frac * circ).toFixed(2);
     var gap = (circ - frac * circ).toFixed(2);
-    s += '<circle cx="' + C + '" cy="' + C + '" r="' + R + '" fill="none" stroke="' + (p.color || '#22d3ee')
+    s += '<circle cx="' + C + '" cy="' + C + '" r="' + R + '" fill="none" stroke="' + (p.color || '#00e5ff')
        + '" stroke-width="' + SW + '" stroke-dasharray="' + dash + ' ' + gap
        + '" stroke-dashoffset="' + (-(acc / 100) * circ).toFixed(2)
        + '" transform="rotate(-90 ' + C + ' ' + C + ')"/>';
@@ -4444,7 +4591,7 @@ function svgTechBars(items, opt){
     var bh = Math.max(0, ih * (v / mx));
     var x = PL + slot * i + (slot - bw) / 2, y = PT + ih - bh;
     s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1)
-       + '" rx="2" style="fill:' + (it.color || '#22d3ee') + ';opacity:.92"/>';
+       + '" rx="2" style="fill:' + (it.color || '#00e5ff') + ';opacity:.92"/>';
     s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" style="fill:#eaf7ff;font-size:var(--fs-ui);font-weight:700">' + esc(it.value) + '</text>';
     s += '<text x="' + (PL + slot * i + slot / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" style="fill:#8fb0c8;font-size:var(--fs-ui)">' + esc(trunc(it.label, 8)) + '</text>';
   });
@@ -4598,7 +4745,7 @@ function applyAccent(){
   /* 深蓝场景固定青蓝强调色，避免用户选的主题色以内联变量盖掉深蓝配色 */
   if (document.documentElement.getAttribute('data-scene') === 'deep'){
     ACCENT_VARS.forEach(delCssVar);
-    setMetaTheme('#22d3ee');
+    setMetaTheme('#00e5ff');
     return;
   }
   var key = (s.accent === 'custom' && /^#[0-9a-fA-F]{6}$/.test(s.accentColor || '')) ? 'custom'
@@ -4631,8 +4778,8 @@ function applyFont(){
 function applyTheme(){
   var s = DB.settings;
   document.documentElement.setAttribute('data-theme', s.theme || 'light');
-  /* 外观主题白名单：classic/ngx，非法值回退主题1 */
-  var SKIN_OK = { classic:1, ngx:1 };
+  /* 外观主题白名单：classic/ngx/light，非法值回退主题1 */
+  var SKIN_OK = { classic:1, ngx:1, light:1 };
   document.documentElement.setAttribute('data-skin', SKIN_OK[s.skin] ? s.skin : 'classic');
   document.documentElement.setAttribute('data-scale', s.scale || '100');
   document.documentElement.lang = s.lang === 'zh' ? 'zh-CN' : s.lang;
@@ -4712,13 +4859,222 @@ function refreshAll(){
   renderPage();
 }
 
+/* ================= 074 + 093 版式大屏（三页可切换，数据全部来自现有真实聚合函数） ================= */
+function gateVerSwitch(){
+  var on = state.screenVer === 'gate';
+  return '<span class="gate-vsw" title="切换版式">'
+    + '<button type="button" class="' + (on ? '' : 'on') + '" data-sver="plain">' + esc(T('dtPlainVer') || '纯色版') + '</button>'
+    + '<button type="button" class="' + (on ? 'on' : '') + '" data-sver="gate">' + esc(T('dtGateVer') || '大屏版') + '</button>'
+    + '</span>';
+}
+function gateLamp(lc, ttl, val, foot, blink){
+  return '<div class="gate-lamp" style="--lc:' + lc + '"><div class="lt">'
+    + '<span class="led' + (blink ? ' blink' : '') + '"></span><span class="lttl">' + esc(ttl) + '</span></div>'
+    + '<div class="lval">' + esc(val) + '</div><div class="lfoot">' + esc(foot) + '</div></div>';
+}
+function gateRing(pct, label, legs){
+  var R = 58, C = 2 * Math.PI * R, on = C * Math.max(0, Math.min(100, pct)) / 100;
+  var circles = '<circle cx="74" cy="74" r="' + R + '" fill="none" stroke="rgba(6,72,140,.85)" stroke-width="12"/>'
+    + '<circle cx="74" cy="74" r="' + R + '" fill="none" stroke="var(--g-cyan)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + on.toFixed(1) + ' ' + C.toFixed(1) + '"/>'
+    + '<circle cx="74" cy="74" r="42" fill="none" stroke="rgba(40,160,255,.35)" stroke-width="1" stroke-dasharray="3 4"/>';
+  var legHtml = (legs || []).map(function(x){
+    return '<div class="gate-leg-row" style="--lc:' + x.c + '"><i></i><span>' + esc(x.t) + '</span><b>' + esc(x.v) + '</b></div>';
+  }).join('');
+  return '<div class="gate-ring-row"><div class="gate-ring"><svg viewBox="0 0 148 148">' + circles + '</svg>'
+    + '<div class="rc"><div class="rv">' + pct + '%</div><div class="rl">' + esc(label) + '</div></div></div>'
+    + '<div class="gate-leg">' + legHtml + '</div></div>';
+}
+/* 仪表盘大屏版：093 状态灯 + 074 达标环形 + 核心指标密集柱状 + 达标率三环 */
+function gateDashHtml(){
+  var cp = state.corePeriod || 'month';
+  var cNow = dashCompliance(cp, 0), cPrev = dashCompliance(cp, -1);
+  var g = cNow.good, b = cNow.bad, n = cNow.none, pct = cNow.pct;
+  var dt = todayStr(), d = new Date();
+  var p2 = function(x){ return (x < 10 ? '0' : '') + x; };
+  var clocks = '<span class="dt-clock"><b>' + esc(mmdd(dt) + ' ' + weekdayName(dt)) + '</b> <i>' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + '</i></span>';
+  var lamps = '<div class="gate-lamps">'
+    + gateLamp('var(--g-green)', T('dtQualified'), g + ' / 3', T('dtChain') + ' ' + (g - cPrev.good >= 0 ? '+' : '') + (g - cPrev.good))
+    + gateLamp('var(--g-red)', T('dtUnQual'), b + ' / 3', T('dtChain') + ' ' + (b - cPrev.bad >= 0 ? '+' : '') + (b - cPrev.bad), b > 0)
+    + gateLamp('var(--g-yellow)', T('dtObserve') || '观察指标', n + ' / 3', T('dtNoData') || '暂无数据')
+    + gateLamp('var(--g-cyan)', T('dtRate') || '达标率', pct + '%', '达标 ' + g + ' · 未达标 ' + b)
+    + gateLamp('var(--g-blue)', T('dtOpenLine') || '开线线体', flStats().line, '当前线体总数')
+    + '</div>';
+  var ring = gateRing(pct, T('dtRate') || '达标率', [
+    { t: T('dtQualified'), v: g + ' · ' + Math.round(g / 3 * 100) + '%', c: 'var(--g-green)' },
+    { t: T('dtUnQual'), v: b + ' · ' + Math.round(b / 3 * 100) + '%', c: 'var(--g-red)' },
+    { t: T('dtObserve') || '观察', v: n + ' · ' + Math.round(n / 3 * 100) + '%', c: 'var(--g-yellow)' }
+  ]);
+  /* 核心指标密集柱状：从 periodSum 真实值 */
+  var mk = METRICS, bars = ['fpy', 'miss', 'spi', 'mat'].map(function(key){
+    var m = mk[key]; if (!m) return null;
+    var v = periodSum(key, cp, 0).rate;
+    var tgt = m.target;
+    var isPct = key !== 'mat';
+    var val = (v == null || isNaN(v)) ? 0 : v;
+    var ratio = isPct ? Math.min(100, Math.max(0, val / (tgt || 100) * 100)) : Math.min(100, val * 20);
+    var col = val == 0 ? 'var(--g-yellow)' : (isGood(key, val) ? 'var(--g-green)' : 'var(--g-red)');
+    var txt = isPct ? (val.toFixed(2) + '%') : (val + ' 起');
+    return { label: T(m.name) || key, ratio: ratio, txt: txt, col: col };
+  }).filter(Boolean);
+  var barHtml = bars.map(function(x){
+    return '<div class="gate-bar" style="--lc:' + x.col + '"><div class="bv">' + esc(x.txt) + '</div>'
+      + '<div class="bi" style="height:' + Math.max(3, x.ratio).toFixed(1) + '%"></div>'
+      + '<div class="bl">' + esc(x.label) + '</div></div>';
+  }).join('');
+  return '<div class="gate-screen">'
+    + '<div class="gate-top"><span class="gate-title">' + esc(T('dtTitle')) + '</span>'
+    +   '<span class="gate-sub">' + esc(coreSubLabel(cp)) + '</span><span class="gate-sp"></span>'
+    +   clocks + gateVerSwitch() + '</div>'
+    + lamps
+    + '<div class="gate-grid g3">'
+    +   '<div class="gate-panel"><div class="gate-ph">' + esc(T('dtAchieve')) + '</div><div class="gate-pb">' + ring + '</div></div>'
+    +   '<div class="gate-panel"><div class="gate-ph">' + esc(T('dtCore')) + '</div><div class="gate-pb"><div class="gate-bars">' + barHtml + '</div></div></div>'
+    +   '<div class="gate-panel"><div class="gate-ph">' + esc(T('dtData')) + '</div><div class="gate-pb">'
+    +     '<div class="gate-cards">'
+    +       '<div class="gate-card" style="--lc:var(--g-green)"><div class="ch"><i></i>' + esc(T('dtQualified')) + '</div><div class="cb"><b>' + g + '</b> / 3</div></div>'
+    +       '<div class="gate-card" style="--lc:var(--g-red)"><div class="ch"><i></i>' + esc(T('dtUnQual')) + '</div><div class="cb"><b>' + b + '</b> / 3</div></div>'
+    +       '<div class="gate-card" style="--lc:var(--g-cyan)"><div class="ch"><i></i>' + esc(T('dtRate') || '达标率') + '</div><div class="cb"><b>' + pct + '%</b></div></div>'
+    +       '<div class="gate-card" style="--lc:var(--g-blue)"><div class="ch"><i></i>' + esc(T('dtOpenLine') || '开线线体') + '</div><div class="cb"><b>' + flStats().line + '</b> 线</div></div>'
+    +     '</div>'
+    +   '</div></div>'
+    + '</div></div>';
+}
+/* SMT 车间大屏版：093 状态灯 + 074 线体正常率环形 + 26 线 × 9 工位点阵 + 各线异常柱状 */
+function gateFloorHtml(){
+  var s = flStats(), lines = flLines(4);
+  var okPct = s.line ? Math.round(s.ok / s.line * 100) : 0;
+  var lamps = '<div class="gate-lamps">'
+    + gateLamp('var(--g-blue)', T('flStatLine'), s.line, '4 楼物理线')
+    + gateLamp('var(--g-green)', T('flStatOk'), s.ok, '正常 / 点检', s.ok > 0)
+    + gateLamp('var(--g-red)', T('flStatBad'), s.bad, '异常 / 停机', s.bad > 0)
+    + gateLamp('var(--g-purple)', T('flStatIdle'), s.idle, '无产出待确认')
+    + gateLamp('var(--g-cyan)', T('flStatOk') + '率', okPct + '%', s.ok + ' / ' + s.line)
+    + '</div>';
+  var colOf = function(st){
+    return st === 'ng' ? 'var(--g-red)' : (st === 'stop' ? 'var(--g-yellow)'
+      : (st === 'chk' ? 'var(--g-purple)' : (st === 'nodata' ? 'var(--g-sub)' : 'var(--g-green)')));
+  };
+  var shortOf = function(def){
+    var s = FL_STATIONS[def];
+    if (!s) return '';
+    var lang = curLang();
+    return s[lang + 'S'] || s[lang] || s.zhS || s.zh;
+  };
+  var dotLines = lines.map(function(l){
+    var bad = l.agg.ng + l.agg.stop;
+    var cells = (l.stations || []).map(function(st){
+      var abn = st.status !== 'run' && st.status !== 'chk';
+      return '<div class="gate-dot' + (abn ? ' abn' : '') + '" style="--lc:' + colOf(st.status) + '" title="' + esc(l.name + ' · ' + st.def + ' · ' + st.status) + '">'
+        + '<div class="d"></div><div class="t">' + esc(shortOf(st.def)) + '</div></div>';
+    }).join('');
+    return '<div class="gate-dot-line"><div class="gate-dot-ln">' + esc(l.name)
+      + '<em style="color:' + (bad ? 'var(--g-red)' : 'var(--g-green)') + '">' + (bad ? bad + '!' : 'OK') + '</em></div>'
+      + '<div class="gate-dot-cells">' + cells + '</div>'
+      + '<div class="gate-dot-st" style="color:' + (bad ? 'var(--g-red)' : 'var(--g-green)') + '">' + (bad ? bad + ' 异常' : '正常') + '</div></div>';
+  }).join('');
+  var ring = gateRing(okPct, '线体正常率', [
+    { t: T('flStatOk'), v: s.ok + ' · ' + okPct + '%', c: 'var(--g-green)' },
+    { t: T('flStatBad'), v: s.bad + ' · ' + (s.line ? Math.round(s.bad / s.line * 100) : 0) + '%', c: 'var(--g-red)' },
+    { t: T('flStatIdle'), v: s.idle + ' · ' + (s.line ? Math.round(s.idle / s.line * 100) : 0) + '%', c: 'var(--g-purple)' }
+  ]);
+  /* 各线异常工位数柱状（真实聚合，取异常>0 的线） */
+  var badLines = lines.map(function(l){ return { nm:l.name, n:l.agg.ng + l.agg.stop }; }).filter(function(x){ return x.n > 0; });
+  var maxBad = badLines.length ? badLines[0].n : 1;
+  var bars = badLines.length ? badLines.slice(0, 12).map(function(x){
+    return '<div class="gate-bar" style="--lc:var(--g-red)"><div class="bv">' + x.n + '</div>'
+      + '<div class="bi" style="height:' + (x.n / maxBad * 100).toFixed(1) + '%"></div>'
+      + '<div class="bl">' + esc(x.nm) + '</div></div>';
+  }).join('') : '<div class="gate-empty">' + esc(T('flAllOk') || '全部线体正常') + '</div>';
+  var ts = flClockHtml();
+  return '<div class="gate-screen">'
+    + '<div class="gate-top"><span class="gate-title">' + esc(T('flTitle')) + '</span>'
+    +   '<span class="gate-sub">' + esc(T('flHeadSub') || '车间布局 · 线体 / 工站 / 设备状态') + '</span><span class="gate-sp"></span>'
+    +   ts + gateVerSwitch() + '</div>'
+    + lamps
+    + '<div class="gate-grid g3">'
+    +   '<div class="gate-panel"><div class="gate-ph">' + esc(T('flStatOk')) + ' · 环形仪表</div><div class="gate-pb">' + ring + '</div></div>'
+    +   '<div class="gate-panel"><div class="gate-ph">' + esc(T('flStatBad')) + ' · TOP 线体</div><div class="gate-pb"><div class="gate-bars">' + bars + '</div></div></div>'
+    +   '<div class="gate-panel"><div class="gate-ph">产线状态汇总</div><div class="gate-pb"><div class="gate-cards">'
+    +     '<div class="gate-card" style="--lc:var(--g-blue)"><div class="ch"><i></i>' + esc(T('flStatLine')) + '</div><div class="cb"><b>' + s.line + '</b> 线</div></div>'
+    +     '<div class="gate-card" style="--lc:var(--g-green)"><div class="ch"><i></i>' + esc(T('flStatOk')) + '</div><div class="cb"><b>' + s.ok + '</b> 线</div></div>'
+    +     '<div class="gate-card" style="--lc:var(--g-red)"><div class="ch"><i></i>' + esc(T('flStatBad')) + '</div><div class="cb"><b>' + s.bad + '</b> 线</div></div>'
+    +     '<div class="gate-card" style="--lc:var(--g-cyan)"><div class="ch"><i></i>治具 / 运行工站</div><div class="cb"><b>' + s.jigs + '</b> / ' + s.run + '</div></div>'
+    +   '</div></div></div>'
+    + '</div>'
+    + '<div class="gate-panel" style="margin-top:12px"><div class="gate-ph">' + esc(T('flLv4')) + ' · 工位点阵</div><div class="gate-pb"><div class="gate-dot-lines">' + dotLines + '</div></div></div>'
+    + '</div>';
+}
+/* 自动炉温监控大屏版：093 状态灯 + 074 在线率环形 + 26 线 × 站位矩阵 + 状态卡 */
+function gateOvenHtml(){
+  var lines = ovFilteredLines(), sts = ovenStations();
+  /* 真实状态：ovLineState(lineId) 返回 DB.oven.lines[id].state 的站位 id；无数据源返回 ""，绝不编造 */
+  var cnt = {}, hasData = 0;
+  sts.forEach(function(st){ cnt[st.id] = 0; });
+  lines.forEach(function(l){
+    var sid = ovLineState(l.id);
+    if (sid && cnt[sid] !== undefined){ cnt[sid]++; hasData++; }
+  });
+  var offN = cnt.off || 0, total = lines.length || 1;
+  var online = hasData ? Math.max(0, total - offN) : 0;
+  var rate = hasData ? Math.round(online / total * 100) : 0;
+  var colOf = function(id){
+    for (var i = 0; i < sts.length; i++) if (sts[i].id === id) return sts[i].color;
+    return "#8fc6f0";
+  };
+  var lamps = "<div class=\"gate-lamps\">"
+    + gateLamp("var(--g-blue)", T("flStatLine"), total, T("ovHeadSub"))
+    + gateLamp("var(--g-green)", T("ovSRun"), cnt.run || 0, T("ovSFRun"), (cnt.run || 0) > 0)
+    + gateLamp("var(--g-purple)", T("ovSOff"), offN, T("ovSFOff"))
+    + gateLamp("var(--g-red)", T("ovSTemp"), cnt.temp || 0, T("ovSFTemp"), (cnt.temp || 0) > 0)
+    + gateLamp("var(--g-cyan)", T("dtRate"), hasData ? (rate + "%") : "—", hasData ? (online + " / " + total) : T("ovCNA"))
+    + "</div>";
+  /* 26 线 × 站位点阵：无数据源时整行显示待接入，不猜状态 */
+  var dotLines = lines.map(function(l){
+    var sid = ovLineState(l.id);
+    var cells = sts.map(function(st){
+      var on = sid === st.id;
+      return "<div class=\"gate-dot" + (on ? " abn" : "") + "\" style=\"--lc:" + (on ? esc(st.color) : "rgba(90,160,224,.35)") + "\">"
+        + "<div class=\"d\"></div><div class=\"t\">" + esc(ovStLabel(st)) + "</div></div>";
+    }).join("");
+    return "<div class=\"gate-dot-line\" style=\"grid-template-columns:3.6rem 1fr auto\">"
+      + "<div class=\"gate-dot-ln\">" + esc(l.id) + "</div>"
+      + "<div class=\"gate-dot-cells\" style=\"grid-template-columns:repeat(" + sts.length + ",1fr)\">" + cells + "</div>"
+      + "<div class=\"gate-dot-st\" style=\"color:" + (sid ? esc(colOf(sid)) : "var(--g-sub)") + "\">"
+      + (sid ? esc(ovStLabel(sts.filter(function(x){return x.id===sid;})[0] || {zh:sid})) : esc(T("ovCNA"))) + "</div></div>";
+  }).join("");
+  var ring = gateRing(rate, hasData ? T("dtRate") : T("ovCNA"), sts.map(function(st){
+    return { t: ovStLabel(st), v: (cnt[st.id] || 0) + " · " + Math.round((cnt[st.id] || 0) / total * 100) + "%", c: st.color };
+  }));
+  var bars = sts.map(function(st){
+    return { t: ovStLabel(st), v: cnt[st.id] || 0, c: st.color };
+  });
+  var maxB = Math.max.apply(null, [1].concat(bars.map(function(x){ return x.v; })));
+  var barHtml = bars.map(function(x){
+    return "<div class=\"gate-bar\" style=\"--lc:" + esc(x.c) + "\"><div class=\"bv\">" + x.v + "</div>"
+      + "<div class=\"bi\" style=\"height:" + (x.v / maxB * 100).toFixed(1) + "%\"></div>"
+      + "<div class=\"bl\">" + esc(x.t) + "</div></div>";
+  }).join("");
+  return "<div class=\"gate-screen\">"
+    + "<div class=\"gate-top\"><span class=\"gate-title\">" + esc(T("ovTitle")) + "</span>"
+    +   "<span class=\"gate-sub\">" + esc(T("ovHeadSub")) + "</span><span class=\"gate-sp\"></span>"
+    +   gateVerSwitch() + "</div>"
+    + lamps
+    + "<div class=\"gate-grid g2\">"
+    +   "<div class=\"gate-panel\"><div class=\"gate-ph\">" + esc(T("ovCNA")) + " · " + esc(T("dtPie")) + "</div><div class=\"gate-pb\">" + ring + "</div></div>"
+    +   "<div class=\"gate-panel\"><div class=\"gate-ph\">状态分布 · 密集柱状</div><div class=\"gate-pb\"><div class=\"gate-bars\">" + barHtml + "</div></div></div>"
+    + "</div>"
+    + "<div class=\"gate-panel\" style=\"margin-top:12px\"><div class=\"gate-ph\">" + esc(T("ovHead")) + " · 站位矩阵</div><div class=\"gate-pb\"><div class=\"gate-dot-lines\">" + dotLines + "</div></div></div>"
+    + "</div>";
+}
+
 /* ================= 10. 路由 ================= */
 function renderPage(){
   var p = state.page, html = '';
   CH_REG = {};               /* 每次整页重建，旧图表的画布参数一并清掉，避免无限累积 */
-  if (p === 'dashboard') html = viewDashboard();
-  else if (p === 'floor') html = viewFloor();
-  else if (p === 'oven') html = viewOven();
+  var gate = state.screenVer === 'gate';
+  if (p === 'dashboard') html = gate ? gateDashHtml() : viewDashboard();
+  else if (p === 'floor') html = gate ? gateFloorHtml() : viewFloor();
+  else if (p === 'oven') html = gate ? gateOvenHtml() : viewOven();
   else if (p === 'kpi') html = viewKpi();
   else if (p === 'ref') html = viewRef();
   else if (METRICS[p]) html = viewMetric(p);
@@ -4732,6 +5088,7 @@ function renderPage(){
   /* 仪表盘 / 车间：整屏深蓝场景（只换颜色，不动布局）；离开这两页恢复原主题 */
   var deep = (p === 'dashboard' || p === 'floor' || p === 'oven');
   document.documentElement.setAttribute('data-scene', deep ? 'deep' : '');
+  document.documentElement.setAttribute('data-gate', (deep && gate) ? '1' : '');
   document.body.classList.toggle('dash-wide', deep);
   applyAccent();   /* scene 变了要重算主题色：深蓝页用青蓝，其它页用用户选的强调色 */
   /* 明细记录全屏：只在当前指标页生效，切到别的页面自动退出 */
@@ -5060,7 +5417,7 @@ function viewDashboard(){
     +   '<div class="dt-title">' + esc(T('dtTitle')) + '</div>'
     +   '<div class="dt-sub">' + esc(coreSubLabel(cp)) + '</div>'
     +   '<div class="dt-spacer"></div>'
-    +   coreDateBar() + corePeriodTabs()
+    +   gateVerSwitch() + coreDateBar() + corePeriodTabs()
     + '</div>'
     + '<div class="dt-scroll"><div class="dt-grid">'
 
@@ -10651,7 +11008,7 @@ function viewSettings(){
     +   '<div class="d">' + esc(T('displayNameDesc')) + '</div></div></div>'
     + '<div class="field" style="margin-top:.2rem"><input type="text" id="set_name" value="' + esc(s.name) + '" maxlength="16"></div>'
     + settingRow('lang', T('lang'), '', [['zh','中文'],['en','EN'],['vi','VI']], s.lang)
-    + settingRow('skin', T('skinTitle'), T('skinDesc'), [['classic',T('skin1')],['ngx',T('skin2')]], s.skin || 'classic')
+    + settingRow('skin', T('skinTitle'), T('skinDesc'), [['classic',T('skin1')],['ngx',T('skin2')],['light',T('skin3')]], s.skin || 'classic')
     + settingRow('theme', T('appearance'), '', [['light',T('light')],['eye',T('eye')],['dark',T('dark')]], s.theme)
     + settingRow('scale', T('fontSize'), '', [['100',T('normal')],['110',T('large')],['120',T('xlarge')]], s.scale)
     + '<div class="set-row"><div class="txt"><div class="n">' + esc(T('fontType')) + '</div>'
@@ -11071,8 +11428,15 @@ function handleGlobalClick(e){
     else if (la === 'host' || la === 'client') lanSetRole(la);
     return;
   }
-  var el = e.target.closest('[data-page],[data-goto],[data-done],[data-add],[data-del-rec],[data-del-fdet],[data-del-task],[data-edit-task],[data-edit-rec],[data-edit-fdet],[data-set],[data-close],[data-openlink],[data-tab-period],[data-ref-period],[data-core-period],[data-core-step],[data-core-now],[data-mperiod],[data-mstep],[data-mnow],[data-mtab],[data-filter],[data-cleardemo],[data-cleartbl],[data-imp],[data-impfile],[data-dsgo],[data-link-add],[data-link-edit],[data-link-del],[data-bi],[data-pic],[data-picnav],[data-fpic],[data-fpicnav],[data-fdet],[data-mattype],[data-floor],[data-exc],[data-goal-reset],[data-cat],[data-timp],[data-remind],[data-refresh],[data-install],[data-copyapp],[data-dtfs],[data-opensync],[data-openstep],[data-wxsync],[data-dsimport],[data-dsrefresh],[data-imp-add],[data-imp-edit],[data-imp-del],[data-imp-reset],[data-imp-save],[data-imp-url],[data-imp-cfg],[data-imp-upd],[data-imp-updsave],[data-badperiod],[data-docimp],[data-docact],[data-docclear],[data-docjump],[data-docdel],[data-oven]');
+  var el = e.target.closest('[data-page],[data-goto],[data-done],[data-add],[data-del-rec],[data-del-fdet],[data-del-task],[data-edit-task],[data-edit-rec],[data-edit-fdet],[data-set],[data-close],[data-openlink],[data-tab-period],[data-ref-period],[data-core-period],[data-core-step],[data-core-now],[data-mperiod],[data-mstep],[data-mnow],[data-mtab],[data-filter],[data-cleardemo],[data-cleartbl],[data-imp],[data-impfile],[data-dsgo],[data-link-add],[data-link-edit],[data-link-del],[data-bi],[data-pic],[data-picnav],[data-fpic],[data-fpicnav],[data-fdet],[data-mattype],[data-floor],[data-exc],[data-goal-reset],[data-cat],[data-timp],[data-remind],[data-refresh],[data-install],[data-copyapp],[data-dtfs],[data-opensync],[data-openstep],[data-wxsync],[data-dsimport],[data-dsrefresh],[data-imp-add],[data-imp-edit],[data-imp-del],[data-imp-reset],[data-imp-save],[data-imp-url],[data-imp-cfg],[data-imp-upd],[data-imp-updsave],[data-badperiod],[data-docimp],[data-docact],[data-docclear],[data-docjump],[data-docdel],[data-oven],[data-sver]');
   if (!el) return;
+
+  /* 版式切换：纯色版 / 074+093 大屏版（三页共享，切页保持） */
+  if (el.hasAttribute('data-sver')){
+    var sv = el.getAttribute('data-sver');
+    if (sv !== state.screenVer){ state.screenVer = sv; refreshAll(); }
+    return;
+  }
 
   /* 自动炉温监控看板 */
   if (el.hasAttribute('data-oven')){
@@ -12442,6 +12806,7 @@ function viewOven(){
     + ovTopHtml()
     + '<div class="ov-head"><h2>' + esc(T('ovHead')) + '</h2>'
     +   '<span class="ov-sub">' + esc(T('ovHeadSub')) + '</span><span class="ov-sp"></span>'
+    +   gateVerSwitch()
     +   '<button class="ov-btn pri" data-oven="setup">' + esc(T('ovSetupBtn')) + '</button>'
     +   '<button class="ov-btn" data-oven="refresh">' + esc(T('ovRefresh')) + '</button>'
     + '</div>'
@@ -12509,7 +12874,7 @@ function ovSetupModal(){
 }
 function ovStMgrModal(){
   var sts = ovenStations(), n = sts.length;
-  var col = /^#[0-9a-fA-F]{6}$/.test(String(state.ovStNewColor || '')) ? state.ovStNewColor : '#22d3ee';
+  var col = /^#[0-9a-fA-F]{6}$/.test(String(state.ovStNewColor || '')) ? state.ovStNewColor : '#00e5ff';
   var rows = sts.map(function(st, i){
     return '<div class="ov-st-row">'
       + '<span class="ov-st-no">' + (i + 1) + '</span>'
@@ -12565,7 +12930,7 @@ function ovStAction(oa){
     arr.push({ id:'u' + Date.now().toString(36), k:'', zh:z,
       en:($('ovStEn') && $('ovStEn').value || '').trim(),
       vi:($('ovStVi') && $('ovStVi').value || '').trim(),
-      color:state.ovStNewColor || '#22d3ee' });
+      color:state.ovStNewColor || '#00e5ff' });
     ovStApply(arr, true); toast(T('ovStSaved')); return;
   }
   if (act === 'stmove' || act === 'stbarmove'){
@@ -12614,6 +12979,7 @@ function viewFloor(){
     +     '<button class="fl-btn" data-floor="exc">' + esc(T('flExc'))
     +       (flExcOpenCntAll() ? ' <i class="fl-blink"></i>' : '') + '</button>'
     +     '<button class="fl-btn" data-floor="full">' + esc(T('flFull')) + '</button>'
+    +     gateVerSwitch()
     +   '</div>'
     + '</div>'
     + '<div class="fl-tabs">'
@@ -12994,7 +13360,7 @@ function init(){
 var APP_MODE = (location.protocol === 'http:' || location.protocol === 'https:') ? 'http' : 'file';
 /* 构建版本：每次改完页面手动改这里。设置页会拿它和服务器上文件的大小/时间对比，
    页面是旧的立刻能看出来（配合 SW v2 的强制刷新）。 */
-var APP_BUILD = 'PUBLIC-2026-12-26e';
+var APP_BUILD = 'PUBLIC-2026-12-29f';
 var APP_INFO = null;
 var APP_SRV_DOWN = false;   /* http 模式下连不上本地服务（正在看离线缓存） */
 var SW_REG = null;
