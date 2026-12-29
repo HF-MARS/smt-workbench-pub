@@ -198,6 +198,31 @@ body.drawer-open .drawer{transform:translateX(0)}
   height:2.2rem;border:1px solid var(--line);background:var(--card);color:var(--text-2);
   border-radius:.6rem;padding:0 .5rem;font-size:var(--fs-ui);font-weight:600;
 }
+/* ---------- 顶栏「品牌 + 班次进度 + 大时钟 + 全屏」(对齐参考看板 TV 顶栏) ---------- */
+.tb-brand{display:flex;align-items:center;gap:.65rem;min-width:0;flex:0 1 20rem}
+.tb-logo{width:2.55rem;height:2.55rem;flex:none;border-radius:.62rem;display:grid;place-items:center;
+  font-size:.68rem;font-weight:800;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(135deg,#5b8cff,#a886ff);box-shadow:0 4px 12px rgba(91,140,255,.35)}
+.tb-shift{flex:1 1 15rem;min-width:13rem;max-width:27rem}
+.tb-shift-top{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-ui);color:var(--text-3);margin-bottom:.32rem}
+.tb-chip{font-size:.66rem;font-weight:700;padding:.1rem .5rem;border-radius:2rem;white-space:nowrap;
+  background:rgba(53,240,160,.14);color:#35f0a0;border:1px solid rgba(53,240,160,.35)}
+.tb-shift-time{font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-shift-date{margin-left:auto;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-progress{height:.42rem;border-radius:.4rem;background:rgba(255,255,255,.12);overflow:hidden}
+.tb-progress i{display:block;height:100%;border-radius:.4rem;
+  background:linear-gradient(90deg,#00e5ff,#29b6ff);box-shadow:0 0 8px rgba(0,229,255,.45);transition:width .6s}
+.tb-shift-foot{display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-3);margin-top:.3rem;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-clock-box{flex:none;text-align:right;line-height:1.1}
+.tb-clock{font-family:var(--font-num,"Consolas","Menlo",monospace);font-size:1.65rem;font-weight:800;
+  letter-spacing:.03em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb-clock-date{font-size:.68rem;color:var(--text-3);margin-top:.2rem;white-space:nowrap}
+.tb-full{width:2.2rem;height:2.2rem;flex:none;border-radius:.55rem;border:1px solid var(--line-2);
+  background:transparent;color:var(--text-3);display:grid;place-items:center;cursor:pointer;transition:.18s}
+.tb-full:hover{color:var(--blue-600);border-color:var(--blue-500)}
+.tb-full svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:960px){ .tb-shift,.tb-clock-box{display:none} .tb-brand{flex:1 1 auto} }
 .main{flex:1;padding:1rem .9rem calc(2.5rem + env(safe-area-inset-bottom));max-width:82rem;width:100%;margin:0 auto}
 
 /* ---------- 通用组件 ---------- */
@@ -1169,6 +1194,16 @@ html .icon-btn:hover{background:rgba(91,140,255,.12) !important;color:#bcd0ff !i
 html .sel-mini{background:rgba(91,140,255,.14) !important;color:#eaf6ff !important;border-color:#227fd0 !important}
 html .sync-pill{background:#063d3a !important;color:#35f0a0 !important;border-color:#227fd0 !important}
 html .brand-logo{background:linear-gradient(135deg,#5b8cff,#a886ff) !important;box-shadow:0 4px 12px rgba(91,140,255,.35) !important}
+/* 顶栏班次进度 / 时钟 / 全屏按钮：深蓝默认 */
+html .tb-brand{color:#eaf7ff}
+html .tb-shift-top,html .tb-shift-foot,html .tb-clock-date{color:#8fc6f0 !important}
+html .tb-shift-time{color:#dceeff !important}
+html .tb-chip{background:rgba(53,240,160,.14) !important;color:#35f0a0 !important;border-color:rgba(53,240,160,.35) !important}
+html .tb-progress{background:rgba(255,255,255,.14) !important}
+html .tb-progress i{background:linear-gradient(90deg,#00e5ff,#29b6ff) !important;box-shadow:0 0 8px rgba(0,229,255,.45) !important}
+html .tb-clock{color:#eaf7ff !important}
+html .tb-full{color:#b5dcf8 !important;border-color:rgba(91,140,255,.28) !important}
+html .tb-full:hover{color:#bcd0ff !important;border-color:#227fd0 !important}
 /* 侧栏 / 顶栏配色组 2：浅色白底 · 柔蓝主色（对齐参考看板「明色白底」主题，只改侧栏与顶栏） */
 html[data-skin="light"] .topbar{background:#ffffff !important;border-bottom-color:#dfe6f2 !important}
 html[data-skin="light"] .drawer{background:#ffffff !important;border-right-color:#dfe6f2 !important;box-shadow:4px 0 28px rgba(22,34,60,.08) !important}
@@ -1184,6 +1219,16 @@ html[data-skin="light"] .icon-btn:hover{background:#eef2f9 !important;color:#1f4
 html[data-skin="light"] .sel-mini{background:#eef2f9 !important;color:#16223c !important;border-color:#dfe6f2 !important}
 html[data-skin="light"] .sync-pill{background:#e3f4ee !important;color:#0f7a5a !important;border-color:#c6e8dc !important}
 html[data-skin="light"] .brand-logo{background:linear-gradient(135deg,#2f63d6,#6b4fc4) !important;box-shadow:0 4px 12px rgba(47,99,214,.28) !important}
+/* 顶栏班次进度 / 时钟 / 全屏按钮：浅色白底 */
+html[data-skin="light"] .tb-brand{color:#16223c}
+html[data-skin="light"] .tb-shift-top,html[data-skin="light"] .tb-shift-foot,html[data-skin="light"] .tb-clock-date{color:#5b6b8a !important}
+html[data-skin="light"] .tb-shift-time{color:#16223c !important}
+html[data-skin="light"] .tb-chip{background:rgba(15,122,90,.12) !important;color:#0f7a5a !important;border-color:rgba(15,122,90,.3) !important}
+html[data-skin="light"] .tb-progress{background:#e8eef8 !important}
+html[data-skin="light"] .tb-progress i{background:linear-gradient(90deg,#2f63d6,#6b4fc4) !important;box-shadow:none !important}
+html[data-skin="light"] .tb-clock{color:#16223c !important}
+html[data-skin="light"] .tb-full{color:#43536f !important;border-color:#dfe6f2 !important}
+html[data-skin="light"] .tb-full:hover{color:#1f4aa8 !important;border-color:#2f63d6 !important}
 /* ===== 074 + 093 版式大屏（.gate-screen，仅三页切到「大屏版」时渲染；侧栏不受影响） ===== */
 .gate-screen{
   --font-num:"Consolas","Menlo",monospace;
@@ -1316,10 +1361,20 @@ html[data-skin="light"] .brand-logo{background:linear-gradient(135deg,#2f63d6,#6
     <button class="icon-btn" id="btnMenu" aria-label="菜单" data-page-node-id="jAMLTHGJAo68Bohr6GqVid">
       <svg viewBox="0 0 24 24" data-page-node-id="gR18WirzHM6WcirWlXRzrH"><path d="M4 7h16M4 12h16M4 17h16" data-page-node-id="WfSS6g3Y9qLWCbd5tk2u59"></path></svg>
     </button>
-    <div class="topbar-title" data-page-node-id="PJOdCnDp6yI9tMiIdc47Kp">
-      <h1 id="pageTitle" data-page-node-id="2QY6pXakddLphi3lzxCbcv">哥哥</h1>
-      <p id="pageSub" data-page-node-id="RDwD9jcMph88uK0GanNzn8">今日待办与关键指标概览</p>
+    <div class="tb-brand">
+      <div class="tb-logo">SMT</div>
+      <div class="topbar-title" data-page-node-id="PJOdCnDp6yI9tMiIdc47Kp">
+        <h1 id="pageTitle" data-page-node-id="2QY6pXakddLphi3lzxCbcv">哥哥</h1>
+        <p id="pageSub" data-page-node-id="RDwD9jcMph88uK0GanNzn8">今日待办与关键指标概览</p>
+      </div>
     </div>
+    <div class="tb-shift" data-no-i18n>
+      <div class="tb-shift-top"><span class="tb-chip" id="tbShift">白班</span><span class="tb-shift-time" id="tbShiftRange">08:00 ~ 20:00</span><span class="tb-shift-date" id="tbShiftDate"></span></div>
+      <div class="tb-progress"><i id="tbProg" style="width:0%"></i></div>
+      <div class="tb-shift-foot"><span id="tbElapsed"></span><span id="tbRemain"></span></div>
+    </div>
+    <div class="tb-clock-box" data-no-i18n><div class="tb-clock" id="tbClock">--:--:--</div><div class="tb-clock-date" id="tbClockDate"></div></div>
+    <button class="tb-full" id="tbFull" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
     <div class="topbar-right" data-page-node-id="rqSsHIBEdZD3cAwzVbRowU">
       <span class="sync-pill" id="syncPill" data-page-node-id="KB4p3GHCMnBQJ2AU81vTPC"><i data-page-node-id="NtXyZ4UvUPdv5b20Q6wGxC"></i><span id="syncTxt" data-page-node-id="g08DCWTg8AeDNwceR2Acgx">本地</span></span>
       <select class="sel-mini" id="langQuick" aria-label="language" data-page-node-id="9f8pHonxn7ysC1dlC6Pu0o">
@@ -4841,6 +4896,42 @@ function renderTopbar(){
   if (bn) bn.textContent = T('appName');
   var sel = $('langQuick');
   if (sel && sel.value !== DB.settings.lang) sel.value = DB.settings.lang;
+  updateTbHead();
+}
+/* 顶栏 TV 样式：品牌 + 班次进度 + 大时钟 + 全屏（班次口径复用 ovShift：08:00-20:00 白班） */
+function tbLocale(){
+  var L = curLang();
+  return L === 'vi' ? 'vi-VN' : (L === 'en' ? 'en-US' : 'zh-CN');
+}
+function updateTbHead(){
+  var sh = ovShift(), d = new Date(), loc = tbLocale();
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function set(id, v){ var el = $(id); if (el) el.textContent = v; }
+  set('tbShift', sh.name);
+  set('tbShiftRange', (sh.isDay ? '08:00 ~ 20:00' : '20:00 ~ 08:00'));
+  set('tbShiftDate', d.toLocaleDateString(loc, { year:'numeric', month:'2-digit', day:'2-digit' }));
+  var pg = $('tbProg'); if (pg) pg.style.width = sh.pct + '%';
+  set('tbElapsed', T('ovElapsed') + ' ' + sh.elapsed);
+  set('tbRemain', T('ovRemain') + ' ' + sh.remain);
+  var full = !!document.fullscreenElement;
+  set('tbClock', p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()));
+  set('tbClockDate', d.toLocaleDateString(loc, { year:'numeric', month:'2-digit', day:'2-digit', weekday:'short' }));
+  var fb = $('tbFull');
+  if (fb){ fb.title = T(full ? 'ovExitFull' : 'ovFull'); fb.setAttribute('aria-label', fb.title); }
+}
+var TB_CLOCK_TIMER = null;
+function startTbClock(){
+  if (TB_CLOCK_TIMER !== null) return;
+  var probe = $('tbClock');
+  /* 只有真实 DOM 才起定时器（冒烟测试的 mock 元素没有 ownerDocument，跳过） */
+  if (!probe || !probe.ownerDocument) return;
+  updateTbHead();
+  TB_CLOCK_TIMER = setInterval(updateTbHead, 1000);
+}
+function toggleTbFull(){
+  if (document.fullscreenElement){ if (document.exitFullscreen) document.exitFullscreen(); return; }
+  var el = document.documentElement;
+  if (el && el.requestFullscreen) el.requestFullscreen();
 }
 function setPage(p){
   /* 换页时退出明细记录全屏（不然回到原页还会是全屏，容易莫名其妙） */
@@ -13214,6 +13305,9 @@ function init(){
 
   $('btnMenu').addEventListener('click', toggleDrawer);
   $('overlay').addEventListener('click', function(){ document.body.classList.remove('drawer-open'); });
+  var tbFull = $('tbFull');
+  if (tbFull && tbFull.addEventListener) tbFull.addEventListener('click', toggleTbFull);
+  startTbClock();
   $('langQuick').addEventListener('change', function(){
     DB.settings.lang = this.value;
     saveDB();
@@ -13360,7 +13454,7 @@ function init(){
 var APP_MODE = (location.protocol === 'http:' || location.protocol === 'https:') ? 'http' : 'file';
 /* 构建版本：每次改完页面手动改这里。设置页会拿它和服务器上文件的大小/时间对比，
    页面是旧的立刻能看出来（配合 SW v2 的强制刷新）。 */
-var APP_BUILD = 'PUBLIC-2026-12-29f';
+var APP_BUILD = 'PUBLIC-2026-12-29g';
 var APP_INFO = null;
 var APP_SRV_DOWN = false;   /* http 模式下连不上本地服务（正在看离线缓存） */
 var SW_REG = null;
