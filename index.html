@@ -203,7 +203,7 @@ body.drawer-open .drawer{transform:translateX(0)}
 .tb-logo{width:2.55rem;height:2.55rem;flex:none;border-radius:.62rem;display:grid;place-items:center;
   font-size:.68rem;font-weight:800;letter-spacing:.02em;color:#fff;
   background:linear-gradient(135deg,#5b8cff,#a886ff);box-shadow:0 4px 12px rgba(91,140,255,.35)}
-.tb-shift{flex:1 1 15rem;min-width:13rem;max-width:27rem}
+.tb-shift{flex:1 1 15rem;min-width:13rem;max-width:none}
 .tb-shift-top{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-ui);color:var(--text-3);margin-bottom:.32rem}
 .tb-chip{font-size:.66rem;font-weight:700;padding:.1rem .5rem;border-radius:2rem;white-space:nowrap;
   background:rgba(53,240,160,.14);color:#35f0a0;border:1px solid rgba(53,240,160,.35)}
@@ -214,7 +214,7 @@ body.drawer-open .drawer{transform:translateX(0)}
   background:linear-gradient(90deg,#00e5ff,#29b6ff);box-shadow:0 0 8px rgba(0,229,255,.45);transition:width .6s}
 .tb-shift-foot{display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-3);margin-top:.3rem;
   font-variant-numeric:tabular-nums;white-space:nowrap}
-.tb-clock-box{flex:none;text-align:right;line-height:1.1}
+.tb-clock-box{flex:none;margin-left:auto;text-align:right;line-height:1.1}
 .tb-clock{font-family:var(--font-num,"Consolas","Menlo",monospace);font-size:1.65rem;font-weight:800;
   letter-spacing:.03em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tb-clock-date{font-size:.68rem;color:var(--text-3);margin-top:.2rem;white-space:nowrap}
@@ -224,6 +224,13 @@ body.drawer-open .drawer{transform:translateX(0)}
 .tb-full svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:960px){ .tb-shift,.tb-clock-box{display:none} .tb-brand{flex:1 1 auto} }
 .main{flex:1;padding:1rem .9rem calc(2.5rem + env(safe-area-inset-bottom));max-width:82rem;width:100%;margin:0 auto}
+/* 内容区铺满 / 还原（工艺KPI + 4 个质量指标页）：只铺满顶栏下方的内容宽度，顶栏与侧栏不受影响 */
+.pg-fs-btn{flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:var(--card-2);border:1px solid var(--line);color:var(--text-2);border-radius:.5rem;transition:.16s}
+.pg-fs-btn:hover{color:var(--blue-600);border-color:var(--blue-lite)}
+.pg-fs-btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pg-fs-btn svg{width:.9rem;height:.9rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.pg-fs-on .main{max-width:none;padding-left:.55rem;padding-right:.55rem}
 
 /* ---------- 通用组件 ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:1rem;transition:box-shadow .22s,background .25s,border-color .25s}
@@ -2974,6 +2981,7 @@ var state = { page:'dashboard', screenVer:'plain', period:{fpy:'day',miss:'day',
   docCat:{ pcba:'', ipc:'' },     /* 文件分类：文件类型筛选 */
   recFs:'',             /* 明细记录全屏：当前铺满屏幕的指标页 id，空 = 普通显示 */
   dtFs:'',              /* 仪表盘模块全屏：'kpi' 核心指标 / 'trend' 趋势盘，空 = 普通显示 */
+  pgFs:false,           /* 工艺KPI + 质量指标 4 页：内容区铺满（顶栏与侧栏不动），切页自动还原 */
   openDate:'',          /* 开线线体模块：看哪一天（空 = 今天） */
   floorZoom:1 };        /* 布局缩放（0.6 ~ 1.6） */
 
@@ -5187,6 +5195,10 @@ function renderPage(){
   /* 仪表盘模块全屏：只对仪表盘生效，换页自动退 */
   if (p !== 'dashboard') state.dtFs = '';
   document.body.classList.toggle('dt-fs-on', p === 'dashboard' && !!state.dtFs);
+  /* 内容区铺满：只对工艺KPI + 质量指标 4 页生效，换页自动还原 */
+  var PG_FS_OK = (p === 'kpi' || p === 'fpy' || p === 'miss' || p === 'spi' || p === 'mat');
+  if (!PG_FS_OK) state.pgFs = false;
+  document.body.classList.toggle('pg-fs-on', PG_FS_OK && state.pgFs);
   if (p === 'dashboard') startDtClock();
   if (p === 'floor') startFlClock();
   if (p === 'oven') startOvClock();
@@ -5386,6 +5398,15 @@ function dtFsBtn(key){
              : '<path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/>';
   var lb = on ? T('fsExit') : T('fsEnter');
   return '<button type="button" class="dt-exp' + (on ? ' on' : '') + '" data-dtfs="' + key + '"'
+    + ' title="' + esc(lb) + '" aria-label="' + esc(lb) + '"><svg viewBox="0 0 24 24">' + p + '</svg></button>';
+}
+/* 工艺KPI + 质量指标 4 页的「内容区铺满 / 还原」按钮：只让内容区铺满，顶栏与侧栏不动 */
+function pgFsBtn(){
+  var on = !!state.pgFs;
+  var p = on ? '<path d="M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5"/>'
+             : '<path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/>';
+  var lb = on ? T('fsExit') : T('fsEnter');
+  return '<button type="button" class="pg-fs-btn' + (on ? ' on' : '') + '" data-pgfs="1"'
     + ' title="' + esc(lb) + '" aria-label="' + esc(lb) + '"><svg viewBox="0 0 24 24">' + p + '</svg></button>';
 }
 function startDtClock(){
@@ -6135,7 +6156,7 @@ function viewKpi(){
 
   return '<div class="sec-bar" style="margin-bottom:.75rem">'
     + '<span class="sec-sub">' + esc(coreSubLabel(cp)) + '</span>'
-    + '<div style="flex:1"></div>' + coreDateBar() + corePeriodTabs() + refreshBar() + '</div>'
+    + '<div style="flex:1"></div>' + coreDateBar() + corePeriodTabs() + refreshBar() + pgFsBtn() + '</div>'
     + openLineCard()
     + '<div class="grid g-kpi">' + METRIC_ORDER.map(function(t){ return kpiCard(t, cp); }).join('') + '</div>'
     + '<div class="card" style="margin-top:.9rem"><div class="card-h"><h3>' + esc(T('kpiOverview')) + '</h3>'
@@ -6405,6 +6426,7 @@ function metricHead(type, mode){
       + (type === 'fpy' ? ''
           : '<button class="icon-btn" data-add="rec" title="' + esc(T('addRecord')) + '" aria-label="' + esc(T('addRecord')) + '">'
             + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>')
+      + pgFsBtn()
       + '</div></div>';
 }
 function viewMetric(type){
@@ -11519,7 +11541,7 @@ function handleGlobalClick(e){
     else if (la === 'host' || la === 'client') lanSetRole(la);
     return;
   }
-  var el = e.target.closest('[data-page],[data-goto],[data-done],[data-add],[data-del-rec],[data-del-fdet],[data-del-task],[data-edit-task],[data-edit-rec],[data-edit-fdet],[data-set],[data-close],[data-openlink],[data-tab-period],[data-ref-period],[data-core-period],[data-core-step],[data-core-now],[data-mperiod],[data-mstep],[data-mnow],[data-mtab],[data-filter],[data-cleardemo],[data-cleartbl],[data-imp],[data-impfile],[data-dsgo],[data-link-add],[data-link-edit],[data-link-del],[data-bi],[data-pic],[data-picnav],[data-fpic],[data-fpicnav],[data-fdet],[data-mattype],[data-floor],[data-exc],[data-goal-reset],[data-cat],[data-timp],[data-remind],[data-refresh],[data-install],[data-copyapp],[data-dtfs],[data-opensync],[data-openstep],[data-wxsync],[data-dsimport],[data-dsrefresh],[data-imp-add],[data-imp-edit],[data-imp-del],[data-imp-reset],[data-imp-save],[data-imp-url],[data-imp-cfg],[data-imp-upd],[data-imp-updsave],[data-badperiod],[data-docimp],[data-docact],[data-docclear],[data-docjump],[data-docdel],[data-oven],[data-sver]');
+  var el = e.target.closest('[data-page],[data-goto],[data-done],[data-add],[data-del-rec],[data-del-fdet],[data-del-task],[data-edit-task],[data-edit-rec],[data-edit-fdet],[data-set],[data-close],[data-openlink],[data-tab-period],[data-ref-period],[data-core-period],[data-core-step],[data-core-now],[data-mperiod],[data-mstep],[data-mnow],[data-mtab],[data-filter],[data-cleardemo],[data-cleartbl],[data-imp],[data-impfile],[data-dsgo],[data-link-add],[data-link-edit],[data-link-del],[data-bi],[data-pic],[data-picnav],[data-fpic],[data-fpicnav],[data-fdet],[data-mattype],[data-floor],[data-exc],[data-goal-reset],[data-cat],[data-timp],[data-remind],[data-refresh],[data-install],[data-copyapp],[data-dtfs],[data-pgfs],[data-opensync],[data-openstep],[data-wxsync],[data-dsimport],[data-dsrefresh],[data-imp-add],[data-imp-edit],[data-imp-del],[data-imp-reset],[data-imp-save],[data-imp-url],[data-imp-cfg],[data-imp-upd],[data-imp-updsave],[data-badperiod],[data-docimp],[data-docact],[data-docclear],[data-docjump],[data-docdel],[data-oven],[data-sver]');
   if (!el) return;
 
   /* 版式切换：纯色版 / 074+093 大屏版（三页共享，切页保持） */
@@ -11566,6 +11588,15 @@ function handleGlobalClick(e){
   if (el.hasAttribute('data-dtfs')){
     var dk = el.getAttribute('data-dtfs');
     state.dtFs = (state.dtFs === dk) ? '' : dk;
+    refreshAll();
+    refitChartsSoon();
+    return;
+  }
+
+  /* 工艺KPI + 质量指标 4 页：内容区铺满 / 还原（顶栏与侧栏不受影响） */
+  if (el.hasAttribute('data-pgfs')){
+    state.pgFs = !state.pgFs;
+    document.body.classList.toggle('pg-fs-on', state.pgFs);
     refreshAll();
     refitChartsSoon();
     return;
@@ -13338,6 +13369,8 @@ function init(){
     if ($('modal').classList.contains('on')){ closeModal(); return; }
     /* 仪表盘模块全屏时，Esc 先退出模块全屏 */
     if (state.dtFs){ state.dtFs = ''; refreshAll(); return; }
+    /* 内容区铺满时，Esc 退出铺满 */
+    if (state.pgFs){ state.pgFs = false; document.body.classList.remove('pg-fs-on'); refreshAll(); refitChartsSoon(); return; }
     /* 明细记录全屏时，Esc 退出全屏（不关别的） */
     if (state.recFs){ state.recFs = ''; refreshAll(); }
   });
@@ -13454,7 +13487,7 @@ function init(){
 var APP_MODE = (location.protocol === 'http:' || location.protocol === 'https:') ? 'http' : 'file';
 /* 构建版本：每次改完页面手动改这里。设置页会拿它和服务器上文件的大小/时间对比，
    页面是旧的立刻能看出来（配合 SW v2 的强制刷新）。 */
-var APP_BUILD = 'PUBLIC-2026-12-29g';
+var APP_BUILD = 'PUBLIC-2026-12-30h';
 var APP_INFO = null;
 var APP_SRV_DOWN = false;   /* http 模式下连不上本地服务（正在看离线缓存） */
 var SW_REG = null;
