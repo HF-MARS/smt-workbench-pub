@@ -11,7 +11,7 @@
    ============================================================ */
 'use strict';
 
-const VER = 'smt-wb-pub-v7';  /* 顶栏 TV 样式同步，老缓存自动换代 */
+const VER = 'smt-wb-pub-v8';  /* 顶栏铺满 + 内容区铺满，老缓存自动换代 */
 const PRECACHE = [
   './',
   './index.html',
