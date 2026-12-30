@@ -1526,7 +1526,7 @@ zh: {
   biAddBtn:'导入 BI 数据', biModalTitle:'导入 BI 良率数据',
   /* FPY 详细数据（白班 / 夜班 上下两个模块） */
   fdetBtn:'详细数据', fdetTitle:'导入详细数据 · 白班 / 夜班',
-  fdetDesc:'按 SMT 不良模版导入：序号 / line / 客户 / 产品 / 不良 / 位号 / 数量 / 不良图片 / 原因 / 图片 / 改善对策。可以一次选多个文件，文件名带「白班 / 夜班」（或 day / night）就自动分到对应班次，表里贴的图片也会一起读进来。详细数据只作查看，不参与 FPY 计算。',
+  fdetDesc:'按 SMT 不良模版导入：序号 / line / 客户 / 产品 / 不良 / 位号 / 数量 / 不良图片 / 原因 / 图片 / 改善对策。文件名带「白班 / 夜班」分班次；所在文件夹带「制程不良 / 材料（物料）不良」分不良类别（也可在下方直接指定），明细按白班制程 / 白班材料 / 夜班制程 / 夜班材料四组显示。表里贴的图片也会一起读进来。详细数据只作查看，不参与 FPY 计算。',
   fdetPick:'选择文件（可多选）', fdetFilesTip:'支持 .xlsx / .csv，一次最多 12 个文件',
   fdetDateLbl:'记录日期', fdetDateTip:'模版里没有日期列：这里选的日期就是这批记录的日子（文件名带 20261129 这类日期时以文件名为准）',
   fdetShiftLbl:'文件名认不出班次时按', fdetShiftAuto:'自动识别（按文件名）',
@@ -1539,6 +1539,11 @@ zh: {
   fdetSumQty:'合计 {n} pcs', fdetBiLink:'导入 BI 良率数据（投入数）',
   fdetImgNote:'图片来自模版「不良图片 / 图片」两列，只压缩存本地，随时点开看大图',
   fdetNoShiftWarn:'有 {n} 个文件认不出班次，已跳过（可在弹窗里指定白班 / 夜班）', fdetRepair:'维修记录',
+  fdetKindLbl:'不良类别（按文件夹名）', fdetKindAuto:'自动识别（按文件夹 / 文件名）',
+  fdetKindProc:'制程不良', fdetKindMat:'材料不良', fdetEmptyGrp:'这一组暂时没有详细数据',
+  fdetSyncBtn:'同步共享盘', fdetSyncAuto:'每天 08:30 自动更新', fdetSyncAt:'上次同步',
+  fdetSynced:'共享盘明细已同步（新增 {a} · 重复 {d}）', fdetSyncFail:'共享盘明细同步失败',
+  fdetSyncNeedHttp:'同步共享盘要通过本机服务打开（http），直接双击 html 时不可用',
   badLineTitle:'不良线别统计', badProdTitle:'不良产品统计',
   badSrc:'参照站 ISN 明细 · 排除 c4 工艺复判；一单多线各线都计',
   badEmpty:'本期没有不良明细数据', badSyncTip:'到「工具与备份 → 参照站数据」同步或导入最新 data.json',
@@ -1947,7 +1952,7 @@ en: {
   biAddBtn:'Import BI', biModalTitle:'Import BI yield data',
   /* FPY detail data (day / night, two stacked modules) */
   fdetBtn:'Detail data', fdetTitle:'Import detail data · Day / Night',
-  fdetDesc:'Import with the SMT defect template: No. / line / Customer / Product / Defect / Position / Qty / Defect photo / Cause / Photo / Action. Multiple files can be selected at once; a file name containing Day / Night (or 白班 / 夜班) goes to that shift automatically, and photos embedded in the sheet are read too. Detail data is view-only and never affects FPY.',
+  fdetDesc:'Import with the SMT defect template: No. / line / Customer / Product / Defect / Position / Qty / Defect photo / Cause / Photo / Action. File name containing 白班 / 夜班 (Day / Night) sets the shift; folder name containing 制程不良 / 材料(物料)不良 sets the defect class (or pick it below), shown in 4 groups: Day-Process / Day-Material / Night-Process / Night-Material. Embedded photos are read too. Detail data is view-only and never affects FPY.',
   fdetPick:'Choose files (multi-select)', fdetFilesTip:'.xlsx / .csv supported, up to 12 files at once',
   fdetDateLbl:'Record date', fdetDateTip:'The template has no date column, so this date is used for the batch (a YYYYMMDD date in the file name wins)',
   fdetShiftLbl:'If the file name has no shift, use', fdetShiftAuto:'Auto (from file name)',
@@ -1960,6 +1965,11 @@ en: {
   fdetSumQty:'Total {n} pcs', fdetBiLink:'Import BI yield data (input qty)',
   fdetImgNote:'Photos come from the “Defect photo / Photo” columns, compressed and stored locally — click to enlarge',
   fdetNoShiftWarn:'{n} file(s) have no shift in the name and were skipped (pick Day / Night in the dialog)', fdetRepair:'Repair records',
+  fdetKindLbl:'Defect class (by folder)', fdetKindAuto:'Auto (by folder / file name)',
+  fdetKindProc:'Process defect', fdetKindMat:'Material defect', fdetEmptyGrp:'No detail data in this group yet',
+  fdetSyncBtn:'Sync share', fdetSyncAuto:'Auto update daily at 08:30', fdetSyncAt:'Last sync',
+  fdetSynced:'Share detail synced (new {a} · dup {d})', fdetSyncFail:'Share detail sync failed',
+  fdetSyncNeedHttp:'Share sync needs the local server (http), unavailable when opening html directly',
   badLineTitle:'Defects by line', badProdTitle:'Defects by product',
   badSrc:'Reference site ISN details · c4 process review excluded; a WO on several lines counts on each',
   badEmpty:'No defect details in this period', badSyncTip:'Go to Tools & Backup → Reference site to sync or import the latest data.json',
@@ -2368,7 +2378,7 @@ vi: {
   biAddBtn:'Nhập dữ liệu BI', biModalTitle:'Nhập tỷ lệ BI',
   /* FPY dữ liệu chi tiết (ca ngày / ca đêm, hai khối trên dưới) */
   fdetBtn:'Dữ liệu chi tiết', fdetTitle:'Nhập dữ liệu chi tiết · Ngày / Đêm',
-  fdetDesc:'Nhập theo mẫu lỗi SMT: STT / line / Khách hàng / Sản phẩm / Lỗi / Vị trí / Số lượng / Ảnh lỗi / Nguyên nhân / Ảnh / Biện pháp. Có thể chọn nhiều file một lúc; tên file có「白班 / 夜班」(hoặc Day / Night) sẽ tự vào đúng ca, ảnh dán trong bảng cũng được đọc. Dữ liệu chi tiết chỉ để xem, không tham gia tính FPY.',
+  fdetDesc:'Nhập theo mẫu lỗi SMT: STT / line / Khách hàng / Sản phẩm / Lỗi / Vị trí / Số lượng / Ảnh lỗi / Nguyên nhân / Ảnh / Biện pháp. Tên file có「白班 / 夜班」xác định ca; tên thư mục có「制程不良 / 材料(物料)不良」xác định loại lỗi (hoặc chọn bên dưới), hiển thị thành 4 nhóm: Ngày-Công nghệ / Ngày-Vật liệu / Đêm-Công nghệ / Đêm-Vật liệu. Ảnh dán trong bảng cũng được đọc. Dữ liệu chi tiết chỉ để xem, không tham gia tính FPY.',
   fdetPick:'Chọn file (chọn nhiều)', fdetFilesTip:'Hỗ trợ .xlsx / .csv, tối đa 12 file một lần',
   fdetDateLbl:'Ngày ghi nhận', fdetDateTip:'Mẫu không có cột ngày: ngày chọn ở đây dùng cho cả lô (nếu tên file có YYYYMMDD thì lấy theo tên file)',
   fdetShiftLbl:'Nếu tên file không rõ ca, dùng', fdetShiftAuto:'Tự nhận (theo tên file)',
@@ -2381,6 +2391,11 @@ vi: {
   fdetSumQty:'Tổng {n} pcs', fdetBiLink:'Nhập dữ liệu tỷ lệ BI (số đầu vào)',
   fdetImgNote:'Ảnh lấy từ hai cột “Ảnh lỗi / Ảnh”, nén và lưu cục bộ — bấm để xem lớn',
   fdetNoShiftWarn:'{n} file không rõ ca nên đã bỏ qua (chọn Ngày / Đêm trong hộp thoại)', fdetRepair:'Bản ghi sửa chữa',
+  fdetKindLbl:'Loại lỗi (theo thư mục)', fdetKindAuto:'Tự nhận (theo thư mục / tên file)',
+  fdetKindProc:'Lỗi công nghệ', fdetKindMat:'Lỗi vật liệu', fdetEmptyGrp:'Nhóm này chưa có dữ liệu chi tiết',
+  fdetSyncBtn:'Đồng bộ ổ chia sẻ', fdetSyncAuto:'Tự cập nhật lúc 08:30 hằng ngày', fdetSyncAt:'Lần đồng bộ trước',
+  fdetSynced:'Đã đồng bộ chi tiết (mới {a} · trùng {d})', fdetSyncFail:'Đồng bộ chi tiết thất bại',
+  fdetSyncNeedHttp:'Đồng bộ cần mở qua máy chủ cục bộ (http), không dùng được khi mở trực tiếp file html',
   badLineTitle:'Lỗi theo chuyền', badProdTitle:'Lỗi theo sản phẩm',
   badSrc:'Chi tiết ISN từ site tham chiếu · loại trừ c4 (công nghệ phán xét); một WO chạy nhiều chuyền được tính ở từng chuyền',
   badEmpty:'Không có chi tiết lỗi trong kỳ này', badSyncTip:'Vào Công cụ & Sao lưu → Dữ liệu site tham chiếu để đồng bộ hoặc nhập data.json mới',
@@ -5735,6 +5750,7 @@ function doAutoRefresh(slot){
 function autoRefreshTick(now){
   openAutoSync(false);        /* 顺手把共享盘的 DPS 表捞一遍（15 分钟节流，静默，跟指标自动刷新开关无关） */
   wxAutoSync(false);          /* 企微物料明细：10 分钟节流，静默 */
+  fdetAutoSync();             /* 随线不良记录：每天 08:30 自动同步四个共享盘目录 */
   var cfg = normAutoRefresh(DB.settings && DB.settings.autoRefresh);
   if (!cfg.on) return;
   now = now || new Date();
@@ -6707,6 +6723,17 @@ function fdetShiftOfName(name){
   if (/白|day|ngày|ngay/.test(s)) return 'day';
   return '';
 }
+/* 类别从文件夹路径逐段认（越靠近文件的目录优先）：材料不良 / 制程不良；认不出返回 '' */
+function fdetKindOfPath(path){
+  var seg = String(path || '').replace(/\\/g, '/').split('/').reverse();
+  for (var i = 0; i < seg.length; i++){
+    var s = seg[i].toLowerCase();
+    if (/材料|物料|material|\bmat\b|vật liệu|vat lieu/.test(s)) return 'mat';
+    if (/制程|工艺|process|\bproc\b/.test(s)) return 'proc';
+  }
+  return '';
+}
+function fdetKindLabel(kind){ return T(kind === 'mat' ? 'fdetKindMat' : 'fdetKindProc'); }
 function fdetDateOfName(name){
   var m = String(name || '').match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})/);
   if (!m) return '';
@@ -6803,7 +6830,8 @@ async function fdetLoadImgs(buf, anchors, h, minRow, maxRow){
   return out;
 }
 function fdetKey(it){
-  return [it.date, it.shift, it.line, it.cust, it.model, it.defect, it.pos, it.qty, it.action].join('|');
+  /* kind（制程/材料）进去重键：同一个不良在两类里各记一次不算重复 */
+  return [it.date, it.shift, it.kind || 'proc', it.line, it.cust, it.model, it.defect, it.pos, it.qty, it.action].join('|');
 }
 function fdetSave(items){
   DB.fpyDet = Array.isArray(DB.fpyDet) ? DB.fpyDet : [];
@@ -6816,7 +6844,7 @@ function fdetSave(items){
     seen[k] = 1;
     var rec = {
       id: 'fd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      date: it.date, shift: it.shift, file: it.file || '',
+      date: it.date, shift: it.shift, kind: it.kind || 'proc', file: it.file || '',
       line: it.line, cust: it.cust, model: it.model, defect: it.defect, pos: it.pos,
       qty: it.qty, cause: it.cause, action: it.action,
       imgs: it.imgs || undefined
@@ -6839,11 +6867,13 @@ function fdetReadFile(file, ctx){
     var shift = fdetShiftOfName(file.name) || ctx.forcedShift;
     if (!shift){ ctx.noShift++; resolve(); return; }
     var date = fdetDateOfName(file.name) || ctx.date;
+    var kind = fdetKindOfPath(file.webkitRelativePath || '') || fdetKindOfPath(file.name)
+      || ctx.forcedKind || 'proc';
     function done(rows, imgsByRow){
       var parsed = fdetParseRows(rows || [], imgsByRow);
       if (!parsed || !parsed.items.length){ ctx.noRows++; resolve(); return; }
       parsed.items.forEach(function(it){
-        it.shift = shift; it.date = date; it.file = file.name;
+        it.shift = shift; it.date = date; it.kind = kind; it.file = file.name;
       });
       ctx.items = ctx.items.concat(parsed.items);
       ctx.files++;
@@ -6879,11 +6909,12 @@ function fdetImportFiles(files){
   var arr = [], i;
   for (i = 0; files && i < files.length && arr.length < 12; i++){ if (files[i]) arr.push(files[i]); }
   if (!arr.length) return;
-  var dEl = $('fdetDate'), sEl = $('fdetShift');
+  var dEl = $('fdetDate'), sEl = $('fdetShift'), kEl = $('fdetKind');
   var ctx = {
     items: [], files: 0, noShift: 0, noRows: 0, badExt: 0,
     date: normISODate(dEl && dEl.value) || fdetDefDate(),
-    forcedShift: (sEl && sEl.value === 'night') ? 'night' : ((sEl && sEl.value === 'day') ? 'day' : '')
+    forcedShift: (sEl && sEl.value === 'night') ? 'night' : ((sEl && sEl.value === 'day') ? 'day' : ''),
+    forcedKind: (kEl && (kEl.value === 'mat' || kEl.value === 'proc')) ? kEl.value : ''
   };
   var chain = Promise.resolve();
   arr.forEach(function(f){
@@ -6906,11 +6937,75 @@ function fdetImportFiles(files){
     toast(msg);
   });
 }
+/* ---- 共享盘四目录自动同步（白/夜班 × 制程/物料不良，每天 08:30 + 手动） ----
+   服务端 /api/fdet 读 \\共享盘服务器 四个目录，解析后返回带 shift/kind/date 的明细，
+   这里交给 fdetSave 按 fdetKey（含 kind）去重落库，绝不重复、不写 DB.metrics。 */
+var FDET_API = 'api/fdet';
+var FDET_SYNC_STATE = '';         /* '' | 'ok' | 'fail' | 'busy' */
+var FDET_SYNC_AT = 0;             /* 上次成功同步时间戳（毫秒） */
+var FDET_DAY_KEY = KEY + '_fdetsync_day';   /* 上次自动同步的日期 YYYY-MM-DD */
+var FDET_AUTO_HM = '08:30';       /* 每天固定自动更新时间 */
+
+/* 共享盘同步是否可用：公网静态托管版置 false（无 /api/fdet），隐藏按钮并跳过定时 */
+function fdetShareEnabled(){ return false; /* 公网静态版：无 /api/fdet */ }
+function fdetSyncState(){ return FDET_SYNC_STATE || ''; }
+function fdetSyncAgo(){
+  if (!FDET_SYNC_AT) return '';
+  var d = Math.round((Date.now() - FDET_SYNC_AT) / 60000);
+  if (d < 1) return T('wxJustNow');
+  if (d < 60) return d + T('wxMinAgo');
+  return Math.round(d / 60) + T('wxHourAgo');
+}
+function fdetSync(manual){
+  if (APP_MODE === 'file'){ if (manual) toast(T('fdetSyncNeedHttp')); return Promise.resolve(null); }
+  if (FDET_SYNC_STATE === 'busy') return Promise.resolve(null);
+  if (typeof fetch !== 'function') return Promise.resolve(null);
+  FDET_SYNC_STATE = 'busy';
+  var url = FDET_API + '?_=' + Date.now();
+  return fetch(url, { cache:'no-store' }).then(function(r){
+    return r.json().catch(function(){ throw new Error('HTTP ' + r.status); });
+  }).then(function(json){
+    if (!json || json.ok === false) throw new Error((json && json.error) || 'no data');
+    var items = (json.items || []).map(function(it){
+      /* 目录已定班次/类别；日期从标题行取，缺省退回弹窗默认日期，绝不编造 */
+      return {
+        date: normISODate(it.date) || fdetDefDate(),
+        shift: it.shift === 'night' ? 'night' : 'day',
+        kind: it.kind === 'mat' ? 'mat' : 'proc',
+        line: it.line || '', cust: it.cust || '', model: it.model || '',
+        defect: it.defect || '', pos: it.pos || '', qty: Math.max(0, Math.round(+it.qty || 0)),
+        cause: it.cause || '', action: it.action || '', file: it.file || ''
+      };
+    });
+    var r = items.length ? fdetSave(items) : { add:0, dup:0 };
+    saveDB(true);
+    FDET_SYNC_AT = Date.now();
+    FDET_SYNC_STATE = 'ok';
+    lsSet(FDET_DAY_KEY, todayStr());
+    if (manual){
+      toast(T('fdetSynced').replace('{a}', r.add).replace('{d}', r.dup)
+        + (json.monthDir ? ' · ' + json.monthDir : ''));
+      refreshAll();
+    } else if (r.add){
+      if (!isEditingNow()) refreshAll();
+    }
+    return r;
+  }).catch(function(e){
+    FDET_SYNC_STATE = 'fail';
+    if (manual) toast(T('fdetSyncFail') + '：' + (e && e.message ? e.message : e));
+    return null;
+  });
+}
+/* 每天 08:30 自动同步一次：过了点当天没同步过就跑；开机晚了首次打开会补一次 */
+function fdetAutoSync(){ /* 公网静态版：无 /api/fdet，跳过 08:30 同步 */ }
 function fdetModal(){
   var opts = ['<option value="auto" selected>' + esc(T('fdetShiftAuto')) + '</option>']
     .concat(SHIFTS.map(function(s){
       return '<option value="' + s.id + '">' + esc(shiftLabel(s.id)) + '</option>';
     })).join('');
+  var kOpts = '<option value="auto" selected>' + esc(T('fdetKindAuto')) + '</option>'
+    + '<option value="proc">' + esc(T('fdetKindProc')) + '</option>'
+    + '<option value="mat">' + esc(T('fdetKindMat')) + '</option>';
   openModal('<div class="modal-h"><h3>' + esc(T('fdetTitle')) + '</h3>'
     + '<button class="icon-btn" data-close="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>'
     + '<div class="muted" style="font-size:var(--fs-ui);line-height:1.7;margin-bottom:.7rem">' + esc(T('fdetDesc')) + '</div>'
@@ -6919,6 +7014,10 @@ function fdetModal(){
     +     '<input class="fdet-date" type="date" id="fdetDate" value="' + fdetDefDate() + '"></div>'
     +   '<div class="field"><label>' + esc(T('fdetShiftLbl')) + '</label>'
     +     '<select id="fdetShift">' + opts + '</select></div>'
+    + '</div>'
+    + '<div class="field-row" style="margin-top:.5rem">'
+    +   '<div class="field"><label>' + esc(T('fdetKindLbl')) + '</label>'
+    +     '<select id="fdetKind">' + kOpts + '</select></div>'
     + '</div>'
     + '<div class="muted" style="font-size:var(--fs-ui);margin:-.2rem 0 .8rem;line-height:1.6">' + esc(T('fdetDateTip')) + '</div>'
     + '<input type="file" id="fdetFiles" multiple accept=".xlsx,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none">'
@@ -6933,9 +7032,11 @@ function fdetModal(){
     + '<div style="display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap">'
     +   '<button class="btn" data-close="1" style="flex:1">' + esc(T('impCancelBtn')) + '</button></div>');
 }
-function fdetRowsOf(shift, from, to, all){
+function fdetKindOf(r){ return (r && r.kind === 'mat') ? 'mat' : 'proc'; }
+function fdetRowsOf(shift, from, to, all, kind){
   return (DB.fpyDet || []).filter(function(r){
     if (!r || r.shift !== shift) return false;
+    if (kind && fdetKindOf(r) !== kind) return false;
     if (all) return true;
     return r.date >= from && r.date <= to;
   }).sort(function(a, b){
@@ -6947,7 +7048,7 @@ function fdetRowsOf(shift, from, to, all){
 function fdetCountOf(shift, from, to){
   return (DB.fpyDet || []).filter(function(r){ return r && r.shift === shift && r.date >= from && r.date <= to; }).length;
 }
-function fdetModuleHtml(shift, list){
+function fdetModuleHtml(shift, list, kind){
   var bad = shift === 'night';
   var sum = 0;
   list.forEach(function(r){ sum += (+r.qty || 0); });
@@ -6974,14 +7075,15 @@ function fdetModuleHtml(shift, list){
       + '<button class="btn btn-sm btn-danger" data-del-fdet="' + esc(r.id) + '">' + esc(T('delLbl')) + '</button></td>'
       + '</tr>';
   }).join('');
+  var title = shiftLabel(shift) + (kind ? ' · ' + fdetKindLabel(kind) : '');
   var head = '<div class="fdet-modh">'
-    + '<span class="fdet-name ' + (bad ? 'fdet-night' : 'fdet-day') + '">' + esc(shiftLabel(shift)) + '</span>'
+    + '<span class="fdet-name ' + (bad ? 'fdet-night' : 'fdet-day') + '">' + esc(title) + '</span>'
     + '<span class="chip">' + list.length + '</span>'
     + (list.length ? '<span class="muted" style="font-size:var(--fs-ui)">' + esc(T('fdetSumQty').replace('{n}', sum)) + '</span>' : '')
     + '</div>';
   if (!list.length){
     return '<div class="fdet-mod">' + head
-      + '<div class="fdet-empty">' + esc(T('fdetEmptyShift')) + ' · ' + esc(T('fdetEmptyHint')) + '</div></div>';
+      + '<div class="fdet-empty">' + esc(kind ? T('fdetEmptyGrp') : T('fdetEmptyShift')) + ' · ' + esc(T('fdetEmptyHint')) + '</div></div>';
   }
   return '<div class="fdet-mod">' + head
     + '<div class="tbl-wrap"><table class="dtbl fdet-tbl">'
@@ -7029,8 +7131,11 @@ function fpyDetailBody(curR, list){
       +   esc(all ? T('fdetOut').replace('{n}', outCnt) : T('fdetOut').replace('{n}', outCnt)) + '</span>'
       + '<button class="btn btn-sm" data-fdet="all">' + esc(all ? T('fdetShowCur') : T('fdetShowAll')) + '</button></div>'
     : '';
-  return fdetModuleHtml('day', fdetRowsOf('day', from, to, all))
-    + fdetModuleHtml('night', fdetRowsOf('night', from, to, all))
+  /* 4 组：白班制程 / 白班材料 / 夜班制程 / 夜班材料（按哥哥口径，类别从文件夹名定） */
+  return fdetModuleHtml('day',   fdetRowsOf('day',   from, to, all, 'proc'), 'proc')
+    + fdetModuleHtml('day',   fdetRowsOf('day',   from, to, all, 'mat'),  'mat')
+    + fdetModuleHtml('night', fdetRowsOf('night', from, to, all, 'proc'), 'proc')
+    + fdetModuleHtml('night', fdetRowsOf('night', from, to, all, 'mat'),  'mat')
     + outHtml
     + fpyRepairBlock(list);
 }
@@ -7293,6 +7398,10 @@ function metricOverviewHtml(type){
             + esc(shiftLabel('night')) + ' ' + fdetCountOf('night', curR.from, curR.to)
           : list.length) + '</span>'
     +   (type === 'fpy' && (DB.fpyDet || []).length ? '<span class="chip">' + esc(T('fdetBtn')) + '</span>' : '')
+    +   (type === 'fpy' && fdetShareEnabled() && APP_MODE !== 'file'
+          ? '<span class="chip gray" title="' + esc(T('fdetSyncAuto')) + '">'
+            + esc(T('fdetSyncAuto')) + (FDET_SYNC_AT ? ' · ' + esc(fdetSyncAgo()) : '') + '</span>'
+          : '')
     +   (atpMode ? '<span class="chip">' + esc(T('atpTag')) + '</span>' : '')
     +   (matMode ? '<span class="chip">' + esc(T('matDetailTag')) + '</span>' : '')
     +   (rateMode ? '<span class="chip">' + esc(T('spiRateLbl')) + '</span>' : '')
@@ -7307,6 +7416,12 @@ function metricOverviewHtml(type){
               ? '<path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>'
               : '<path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"/>')
     +       '</svg></button>'
+    +     (type === 'fpy' && fdetShareEnabled() && APP_MODE !== 'file'
+            ? '<button class="btn btn-sm" data-add="fdetsync" title="' + esc(T('fdetSyncAuto')) + '"'
+              + ' aria-label="' + esc(T('fdetSyncBtn')) + '">'
+              + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>'
+              + esc(T('fdetSyncBtn')) + '</button>'
+            : '')
     +     '<button class="btn btn-primary btn-sm" data-add="' + impBtnKind(type) + '">'
     +       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>'
     +       esc(impBtnLabel(type)) + '</button>'
@@ -7713,6 +7828,10 @@ function fdetEditModal(id){
           return '<option value="' + s.id + '"' + (normShift(r.shift) === s.id ? ' selected' : '') + '>'
             + esc(shiftLabel(s.id)) + '</option>';
         }).join('')
+    +   '</select></div>'
+    +   '<div class="field"><label>' + esc(T('fdetKindLbl')) + '</label><select id="ed_kind">'
+    +     '<option value="proc"' + (fdetKindOf(r) === 'proc' ? ' selected' : '') + '>' + esc(T('fdetKindProc')) + '</option>'
+    +     '<option value="mat"' + (fdetKindOf(r) === 'mat' ? ' selected' : '') + '>' + esc(T('fdetKindMat')) + '</option>'
     +   '</select></div></div>'
     + '<div class="field-row">' + edInput(T('fdetLine'), 'line', r.line) + edInput(T('fdetCust'), 'cust', r.cust) + '</div>'
     + '<div class="field-row">' + edInput(T('fdetModel'), 'model', r.model) + edInput(T('fdetDefect'), 'defect', r.defect) + '</div>'
@@ -7730,6 +7849,8 @@ function fdetEditModal(id){
     r.date = d;
     var se = $('ed_shift');
     if (se && se.value) r.shift = se.value;
+    var ke = $('ed_kind');
+    if (ke && (ke.value === 'proc' || ke.value === 'mat')) r.kind = ke.value;
     r.line = edVal('line'); r.cust = edVal('cust'); r.model = edVal('model');
     r.defect = edVal('defect'); r.pos = edVal('pos');
     r.qty = Math.max(0, Math.round(edNum('qty')));
@@ -10251,7 +10372,7 @@ function dsReadOne(file, kind){
   });
 }
 /* 按模块调用各自的解析器；认不出返回 null（报告里会写原因） */
-function dsParse(kind, rows, name){
+function dsParse(kind, rows, name, path){
   if (kind === 'bi'){
     var w = detectBiWideSeg(rows);
     if (w){ var pw = parseBiWideRows(rows, w); if (pw.items.length) return pw; }
@@ -10279,7 +10400,8 @@ function dsParse(kind, rows, name){
     var f = fdetParseRows(rows, rows._imgs);
     if (!f || !f.items.length) return null;
     var sh = fdetShiftOfName(name) || 'day', dt = fdetDateOfName(name) || fdetDefDate();
-    f.items.forEach(function(it){ it.shift = sh; it.date = dt; it.file = name; });
+    var kd = fdetKindOfPath(path || '') || fdetKindOfPath(name) || 'proc';
+    f.items.forEach(function(it){ it.shift = sh; it.date = dt; it.kind = kd; it.file = name; });
     return { items: f.items, bad: [] };
   }
   return null;
@@ -10301,7 +10423,7 @@ function dsPackImport(files){
     chain = chain.then(function(){
       return dsReadOne(job.file, job.kind).then(function(got){
         if (!got){ dsReport.push({ path:job.path, kind:job.kind, n:0, why:T('impEmpty') }); return; }
-        var parsed = dsParse(job.kind, got.rows, job.file.name);
+        var parsed = dsParse(job.kind, got.rows, job.file.name, job.path);
         if (!parsed){ dsReport.push({ path:job.path, kind:job.kind, n:0, why:T('dsNoParse') }); return; }
         var items = parsed.items || [];
         dsPack[job.kind] = dsPack[job.kind].concat(items);
@@ -10375,7 +10497,7 @@ function dsRmtImport(silent){
       return dsRmtFile(f).then(function(file){
         return dsReadOne(file, kind).then(function(got){
           if (!got){ dsReport.push({ path:f.rel, kind:kind, n:0, why:T('impEmpty') }); return; }
-          var parsed = dsParse(kind, got.rows, f.name);
+          var parsed = dsParse(kind, got.rows, f.name, f.rel);
           if (!parsed){ dsReport.push({ path:f.rel, kind:kind, n:0, why:T('dsNoParse') }); return; }
           var items = parsed.items || [];
           dsPack[kind] = dsPack[kind].concat(items);
@@ -11946,6 +12068,7 @@ function handleGlobalClick(e){
     else if (kind === 'taskimp') taskImpModal();
     else if (kind === 'bi') openBiModal();
     else if (kind === 'fdet') fdetModal();
+    else if (kind === 'fdetsync'){ if (FDET_SYNC_STATE !== 'busy') fdetSync(true); }
     /* 明细记录全屏：同一页再点一次退出；换页自动退出（renderPage 里按 state.page 判定） */
     else if (kind === 'recfs'){
       state.recFs = (state.recFs === state.page) ? '' : state.page;
@@ -13487,7 +13610,7 @@ function init(){
 var APP_MODE = (location.protocol === 'http:' || location.protocol === 'https:') ? 'http' : 'file';
 /* 构建版本：每次改完页面手动改这里。设置页会拿它和服务器上文件的大小/时间对比，
    页面是旧的立刻能看出来（配合 SW v2 的强制刷新）。 */
-var APP_BUILD = 'PUBLIC-2026-12-30h';
+var APP_BUILD = 'PUBLIC-2026-12-30i';
 var APP_INFO = null;
 var APP_SRV_DOWN = false;   /* http 模式下连不上本地服务（正在看离线缓存） */
 var SW_REG = null;
