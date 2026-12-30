@@ -11,7 +11,7 @@
    ============================================================ */
 'use strict';
 
-const VER = 'smt-wb-pub-v8';  /* 顶栏铺满 + 内容区铺满，老缓存自动换代 */
+const VER = 'smt-wb-pub-v9';  /* FPY 明细4组 + 共享盘四目录同步，老缓存自动换代 */
 const PRECACHE = [
   './',
   './index.html',
